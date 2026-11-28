@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ogro Labs — We Build Apps</title>
+<meta name="description" content="Ogro Labs is an independent app studio from Dhaka, Bangladesh. Home of BornoDesk, PingKalm and Mirage.">
+<meta name="author" content="Ogro Labs">
+<meta name="theme-color" content="#0B1110">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#00A878; --green-dark:#007A56; --ink:#0B1110; --paper:#F5F7F2; --red:#E35B5B;
+  --bg:#0B1110; --surface:#141B19; --surface2:#1B2421; --text:#F5F7F2; --muted:#9FB3AA; --border:#26332E;
+}
+html[data-theme="light"]{ --bg:#F5F7F2; --surface:#FFFFFF; --surface2:#EDF1EC; --text:#0B1110; --muted:#5A6B62; --border:#D8E0D9; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--text)}
+.brand:hover{text-decoration:none}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.nav-links{display:flex;gap:18px;margin-left:auto}
+.nav-links a{color:var(--muted);font-weight:600;font-size:14px}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.toggles{display:flex;gap:8px}
+.tgl{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.tgl:hover{border-color:var(--green)}
+.hero{padding:84px 0 56px;text-align:center}
+.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.hero h1 .g{color:var(--green)}
+.hero p{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:18px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+section{padding:44px 0}
+h2{font-size:28px;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--green);color:#fff}
+.badge.soon{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.links a{font-weight:700;font-size:14px}
+.links a.btn{color:#fff}
+.links a.btn-ghost{color:var(--text)}
+.about p{color:var(--muted);max-width:720px}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center}
+.contact-box a{font-weight:700;font-size:18px}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:640px){ .nav-links{display:none} .hero{padding:56px 0 40px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./"><span class="mark">O</span><span>Ogro Labs</span></a>
+    <nav class="nav-links">
+      <a href="#apps" data-en="Apps" data-bn="অ্যাপ">Apps</a>
+      <a href="#about" data-en="About" data-bn="আমাদের সম্পর্কে">About</a>
+      <a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
+    </nav>
+    <div class="toggles">
+      <button class="tgl" id="langBtn" type="button">বাংলা</button>
+      <button class="tgl" id="themeBtn" type="button">☀️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1><span data-en="We build apps that make" data-bn="আমরা এমন অ্যাপ বানাই যা">We build apps that make</span><br><span class="g" data-en="everyday life easier." data-bn="দৈনন্দিন জীবন সহজ করে।">everyday life easier.</span></h1>
+    <p data-en="Ogro Labs is an independent app studio from Dhaka, Bangladesh. Small team, real products, no shortcuts." data-bn="Ogro Labs ঢাকা, বাংলাদেশের একটি স্বাধীন অ্যাপ স্টুডিও। ছোট টিম, আসল প্রোডাক্ট, কোনো শর্টকাট নয়।">Ogro Labs is an independent app studio from Dhaka, Bangladesh. Small team, real products, no shortcuts.</p>
+    <div class="cta-row">
+      <a class="btn btn-green" href="#apps"><span data-en="See our apps" data-bn="আমাদের অ্যাপ দেখুন">See our apps</span></a>
+      <a class="btn btn-ghost" href="#contact"><span data-en="Get in touch" data-bn="যোগাযোগ করুন">Get in touch</span></a>
+    </div>
+  </div>
+
+  <section id="apps">
+    <h2 data-en="Our apps" data-bn="আমাদের অ্যাপ">Our apps</h2>
+    <p class="sub" data-en="Everything we ship, in one place." data-bn="আমাদের সব অ্যাপ এক জায়গায়।">Everything we ship, in one place.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>BornoDesk <span class="badge" data-en="Flagship" data-bn="ফ্ল্যাগশিপ">Flagship</span></h3>
+        <p data-en="Your phone becomes your PC's keyboard, touchpad &amp; gamepad — over Wi-Fi, USB or Bluetooth. Free on Windows." data-bn="আপনার ফোন হয়ে যায় PC-র কিবোর্ড, টাচপ্যাড ও গেমপ্যাড — Wi-Fi, USB বা Bluetooth-এ। Windows-এ সম্পূর্ণ ফ্রি।">Your phone becomes your PC's keyboard, touchpad &amp; gamepad — over Wi-Fi, USB or Bluetooth. Free on Windows.</p>
+        <div class="links">
+          <a class="btn btn-green" href="https://shazidzone.github.io/bornodesk/" target="_blank" rel="noopener"><span data-en="Website" data-bn="ওয়েবসাইট">Website</span></a>
+          <a href="https://apps.microsoft.com/detail/9P1RF4FKT2SB" target="_blank" rel="noopener"><span data-en="Microsoft Store" data-bn="Microsoft Store">Microsoft Store</span></a>
+          <a href="https://github.com/shazidzone/bornodesk/releases/download/v1.0.2/BornoDesk-Android.apk"><span data-en="Android APK v1.0.2" data-bn="Android APK v1.0.2">Android APK v1.0.2</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>PingKalm</h3>
+        <p data-en="Take control of your notifications. Focus mode, smart filters and quiet hours — your attention, back in your hands." data-bn="নোটিফিকেশনের নিয়ন্ত্রণ নিন। ফোকাস মোড, স্মার্ট ফিল্টার আর কোয়াইট আওয়ার — আপনার মনোযোগ আবার আপনার হাতে।">Take control of your notifications. Focus mode, smart filters and quiet hours — your attention, back in your hands.</p>
+        <div class="links">
+          <a href="https://shazid.me/pingkalm" target="_blank" rel="noopener"><span data-en="Learn more" data-bn="আরও জানুন">Learn more</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Mirage <span class="badge soon" data-en="Coming soon" data-bn="শীঘ্রই আসছে">Coming soon</span></h3>
+        <p data-en="Touchless gesture control for your phone. Wave, hold and swipe in the air — no touch needed." data-bn="ফোনের জন্য স্পর্শহীন জেশ্চার কন্ট্রোল। বাতাসে হাত নাড়ান, ধরুন, সোয়াইপ করুন — ছোঁয়ার দরকার নেই।">Touchless gesture control for your phone. Wave, hold and swipe in the air — no touch needed.</p>
+        <div class="links">
+          <a href="#apps"><span data-en="Stay tuned" data-bn="চোখ রাখুন">Stay tuned</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <h3><span data-en="More on the way" data-bn="আরও আসছে">More on the way</span></h3>
+        <p data-en="We are always building the next thing. New apps from Ogro Labs are already in the works." data-bn="আমরা সবসময় পরের জিনিসটা বানাচ্ছি। Ogro Labs-এর নতুন অ্যাপ ইতিমধ্যে কাজ চলছে।">We are always building the next thing. New apps from Ogro Labs are already in the works.</p>
+        <div class="links">
+          <a href="#contact"><span data-en="Say hello" data-bn="হ্যালো বলুন">Say hello</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2 data-en="About Ogro Labs" data-bn="Ogro Labs সম্পর্কে">About Ogro Labs</h2>
+    <p data-en="Ogro Labs is a small independent studio. We design and build Android apps and Windows companions ourselves — from the first sketch to the Play Store listing. No investors, no noise: just products we are proud to put our name on." data-bn="Ogro Labs একটি ছোট স্বাধীন স্টুডিও। আমরা নিজেরাই Android অ্যাপ আর Windows companion ডিজাইন ও বানাই — প্রথম স্কেচ থেকে Play Store লিস্টিং পর্যন্ত। কোনো ইনভেস্টর নেই, কোনো হইচই নেই: শুধু সেই প্রোডাক্ট, যাতে নিজের নাম দিতে গর্ব হয়।">Ogro Labs is a small independent studio. We design and build Android apps and Windows companions ourselves — from the first sketch to the Play Store listing. No investors, no noise: just products we are proud to put our name on.</p>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2 data-en="Talk to us" data-bn="আমাদের সাথে কথা বলুন">Talk to us</h2>
+      <p class="sub" data-en="Questions, feedback, or a bug report — write to us." data-bn="প্রশ্ন, মতামত বা বাগ রিপোর্ট — আমাদের লিখুন।">Questions, feedback, or a bug report — write to us.</p>
+      <a href="mailto:support@shazid.me">support@shazid.me</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ogro Labs — <span data-en="Dhaka, Bangladesh" data-bn="ঢাকা, বাংলাদেশ">Dhaka, Bangladesh</span></span>
+    <span><a href="https://shazidzone.github.io/bornodesk/privacy.html" target="_blank" rel="noopener"><span data-en="BornoDesk Privacy Policy" data-bn="BornoDesk প্রাইভেসি পলিসি">BornoDesk Privacy Policy</span></a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var theme=localStorage.getItem('ogrolabs-theme')||'dark';
+  var lang=localStorage.getItem('ogrolabs-lang')||'en';
+  function applyTheme(t){ root.setAttribute('data-theme',t); localStorage.setItem('ogrolabs-theme',t); document.getElementById('themeBtn').textContent=(t==='dark')?'☀️':'🌙'; }
+  function applyLang(l){
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v=el.getAttribute(l==='bn'?'data-bn':'data-en'); if(v!==null) el.textContent=v;
+    });
+    document.documentElement.lang=(l==='bn')?'bn':'en';
+    document.getElementById('langBtn').textContent=(l==='bn')?'English':'বাংলা';
+    localStorage.setItem('ogrolabs-lang',l);
+  }
+  document.getElementById('themeBtn').addEventListener('click',function(){ applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'); });
+  document.getElementById('langBtn').addEventListener('click',function(){ applyLang(lang==='en'?'bn':'en'); lang=(lang==='en'?'bn':'en'); });
+  applyTheme(theme); applyLang(lang);
+})();
+</script>
+</body>
+</html>
