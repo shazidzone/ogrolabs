@@ -1,707 +1,1907 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light" data-lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build apps that make everyday life easier.">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F9FAF9">
   <title>Ogro Labs — We build apps that make everyday life easier.</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b3028'/%3E%3Cpath d='M19 32a13 13 0 1 0 26 0a13 13 0 1 0-26 0Z' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M40 17l7-2-1 8' fill='none' stroke='%2300A878' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111413'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23F4F6F5' stroke-width='2.6'/%3E%3Cpath d='M5 20.5 A13 5.2 -22 0 0 27 11.5' fill='none' stroke='%2300A878' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='25.5' cy='12.2' r='2' fill='%2300A878'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
-    (() => {
-      const root = document.documentElement;
-      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      let savedTheme = null;
-      let savedLang = null;
+    (function () {
       try {
-        savedTheme = localStorage.getItem('ogro_theme');
-        savedLang = localStorage.getItem('ogro_lang');
-      } catch (_) {}
-      root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (systemDark ? 'dark' : 'light');
-      root.dataset.lang = savedLang === 'bn' ? 'bn' : 'en';
-      root.lang = root.dataset.lang;
+        var root = document.documentElement;
+        var savedTheme = localStorage.getItem('ogro_theme');
+        var theme = 'light';
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+        root.setAttribute('data-theme', theme);
+        var savedLang = localStorage.getItem('ogro_lang');
+        if (savedLang === 'bn' || savedLang === 'en') {
+          root.setAttribute('data-lang', savedLang);
+          root.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
     })();
   </script>
   <style>
     :root {
-      color-scheme: light;
+      /* Brand */
       --brand: #00A878;
-      --brand-deep: #007e5b;
-      --ink: #17201d;
-      --muted: #68736e;
-      --muted-2: #87918c;
-      --bg: #f7f8f5;
-      --surface: #ffffff;
-      --surface-soft: #eef2ee;
-      --surface-tint: #e8f2ed;
-      --line: #e1e7e2;
-      --line-strong: #cfd8d2;
-      --nav: rgba(247, 248, 245, .94);
-      --shadow: 0 18px 48px rgba(23, 32, 29, .08);
-      --forest: #0b3028;
-      --forest-2: #102f28;
-      --on-forest: #f5f8f6;
-      --container: 1160px;
-      --header-height: 76px;
-      --radius-sm: 9px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
+      --brand-hover: #00946A;
+      --brand-ink-on-light: #007A57;
+      --brand-ink-on-dark: #1CC896;
+      --brand-tint: rgba(0, 168, 120, 0.10);
+      --brand-border: rgba(0, 168, 120, 0.28);
+
+      /* Light Neutral Ramp (Default) */
+      --bg: #F9FAF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F4F3;
+      --surface-hover: #ECEFEE;
+      --stage-bg: #111514;
+      --stage-surface: #181D1B;
+      --stage-border: rgba(244, 246, 245, 0.11);
+      --stage-text: #F2F4F3;
+      --stage-muted: #939E99;
+
+      /* Text */
+      --text: #111413;
+      --text-secondary: #49524F;
+      --text-muted: #68736F;
+      --accent-text: var(--brand-ink-on-light);
+
+      /* Borders & Shadows */
+      --border: rgba(17, 20, 19, 0.09);
+      --border-strong: rgba(17, 20, 19, 0.16);
+      --shadow-sm: 0 1px 2px rgba(17, 20, 19, 0.04);
+      --shadow-md: 0 10px 28px -12px rgba(17, 20, 19, 0.10), 0 1px 2px rgba(17, 20, 19, 0.04);
+
+      /* Primary Control */
+      --btn-primary-bg: #111413;
+      --btn-primary-hover: #222826;
+      --btn-primary-text: #FFFFFF;
+      --btn-brand-text: #041912;
+
+      /* Typography & Scale */
       --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-bn: 'Noto Sans Bengali', 'Inter', sans-serif;
-      --ease: cubic-bezier(.2, .7, .2, 1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1120px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --ink: #edf3ef;
-      --muted: #a4b1aa;
-      --muted-2: #7e8d85;
-      --bg: #111815;
-      --surface: #17211c;
-      --surface-soft: #1b2822;
-      --surface-tint: #1b3028;
-      --line: #2b3932;
-      --line-strong: #405047;
-      --nav: rgba(17, 24, 21, .94);
-      --shadow: 0 20px 54px rgba(0, 0, 0, .24);
-      --forest: #0a2d25;
-      --forest-2: #102f28;
-      --on-forest: #f5f8f6;
+
+    [data-theme="dark"] {
+      --bg: #0C0E0D;
+      --surface: #131716;
+      --surface-muted: #191E1C;
+      --surface-hover: #202624;
+      --stage-bg: #090B0A;
+      --stage-surface: #121615;
+      --stage-border: rgba(242, 244, 243, 0.10);
+      --stage-text: #F2F4F3;
+      --stage-muted: #8E9994;
+
+      --text: #F2F4F3;
+      --text-secondary: #A6B0AC;
+      --text-muted: #7C8783;
+      --accent-text: var(--brand-ink-on-dark);
+
+      --border: rgba(242, 244, 243, 0.09);
+      --border-strong: rgba(242, 244, 243, 0.17);
+      --shadow-sm: none;
+      --shadow-md: none;
+
+      --btn-primary-bg: #F2F4F3;
+      --btn-primary-hover: #FFFFFF;
+      --btn-primary-text: #0C0E0D;
+      --btn-brand-text: #041912;
     }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 22px); }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
-      min-width: 320px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-en);
-      font-size: 15px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      transition: background-color .22s ease, color .22s ease;
+      padding: 0;
     }
-    html[data-lang="bn"] body { font-family: var(--font-bn); line-height: 1.82; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 24px);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      font-family: var(--font-en);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      transition: background-color 0.24s var(--ease), color 0.24s var(--ease);
+    }
+
+    html[data-lang="bn"] body {
+      font-family: var(--font-bn);
+      line-height: 1.72;
+    }
+
     html[data-lang="bn"] h1,
     html[data-lang="bn"] h2,
     html[data-lang="bn"] h3,
-    html[data-lang="bn"] .eyebrow,
-    html[data-lang="bn"] .button,
-    html[data-lang="bn"] .nav-link { letter-spacing: 0; }
-    html[data-lang="bn"] h1 { line-height: 1.28; }
-    html[data-lang="bn"] h2 { line-height: 1.4; }
-    html[data-lang="bn"] .hero-tagline { line-height: 1.75; }
-    a { color: inherit; text-decoration: none; }
-    button { color: inherit; font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
-    ::selection { color: #fff; background: var(--brand); }
-    .container { width: min(var(--container), calc(100% - 56px)); margin-inline: auto; }
+    html[data-lang="bn"] .hero-tagline,
+    html[data-lang="bn"] .contact-email {
+      letter-spacing: 0 !important;
+    }
+
+    html[data-lang="bn"] h1 {
+      line-height: 1.18;
+    }
+
+    html[data-lang="bn"] h2 {
+      line-height: 1.28;
+    }
+
+    ::selection {
+      background: rgba(0, 168, 120, 0.22);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .skip-link {
-      position: fixed; z-index: 200; top: 12px; left: 12px; transform: translateY(-160%);
-      padding: 10px 14px; border-radius: 8px; background: var(--forest); color: #fff; font-weight: 600;
+      position: fixed;
+      top: -80px;
+      left: 16px;
+      z-index: 200;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: top 0.18s var(--ease);
     }
-    .skip-link:focus { transform: translateY(0); }
-    .site-header {
-      position: sticky; z-index: 100; top: 0; height: var(--header-height);
-      background: var(--nav); border-bottom: 1px solid var(--line);
+
+    .skip-link:focus {
+      top: 16px;
     }
-    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; font-size: 16px; font-weight: 700; letter-spacing: -.045em; }
-    .brand-mark { width: 34px; height: 34px; display: block; }
-    .desktop-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-    .nav-link { padding: 9px 13px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 550; transition: color .16s ease, background .16s ease; }
-    .nav-link:hover, .nav-link.is-active { color: var(--ink); background: var(--surface-soft); }
-    .nav-controls { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
-    .lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
-    .lang-option { min-width: 35px; padding: 5px 8px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
-    .lang-option[data-lang-choice="bn"] { font-family: var(--font-bn); }
-    .lang-option[aria-pressed="true"] { background: var(--surface-soft); color: var(--ink); }
-    .icon-button, .menu-button {
-      width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0;
-      border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); cursor: pointer;
-      transition: color .16s ease, border-color .16s ease, background .16s ease;
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .icon-button:hover, .menu-button:hover { color: var(--ink); border-color: var(--line-strong); background: var(--surface-soft); }
-    .icon-button svg, .menu-button svg { width: 17px; height: 17px; }
-    .sun-icon { display: none; }
-    html[data-theme="dark"] .sun-icon { display: block; }
-    html[data-theme="dark"] .moon-icon { display: none; }
-    .menu-button { display: none; }
-    .mobile-panel { display: none; }
-    .hero { padding: 92px 0 104px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(390px, .97fr); align-items: center; gap: 68px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; line-height: 1.4; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 13%, transparent); }
-    h1, h2, h3, p { margin-top: 0; }
-    .hero h1 { margin: 25px 0 20px; font-size: clamp(58px, 7.1vw, 92px); line-height: .98; letter-spacing: -.082em; font-weight: 650; }
-    .hero h1 span { color: var(--brand); }
-    .hero-tagline { max-width: 490px; margin-bottom: 32px; color: var(--muted); font-size: clamp(19px, 2vw, 23px); line-height: 1.52; letter-spacing: -.035em; font-weight: 450; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; }
-    .button {
-      min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      padding: 0 17px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 600;
-      line-height: 1.35; cursor: pointer; transition: transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
-    }
-    .button:hover { transform: translateY(-1px); }
-    .button svg { width: 15px; height: 15px; flex: 0 0 auto; }
-    .button-primary { background: var(--brand); color: #fff; }
-    .button-primary:hover { background: #00976c; }
-    .button-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
-    .button-secondary:hover { border-color: var(--brand); }
-    .hero-location { display: flex; align-items: center; gap: 8px; margin-top: 48px; color: var(--muted-2); font-size: 12px; font-weight: 500; }
-    .hero-location svg { width: 14px; height: 14px; }
-    .hero-art {
-      position: relative; min-height: 418px; overflow: hidden; display: grid; place-items: center;
-      border: 1px solid var(--line); border-radius: 18px; background: var(--surface-soft);
-      isolation: isolate;
-    }
-    .hero-art::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .52;
-      background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-      background-size: 34px 34px; mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    }
-    .hero-art::after {
-      content: ""; position: absolute; width: 330px; height: 330px; right: -142px; bottom: -174px;
-      border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 50%;
-      box-shadow: 0 0 0 28px color-mix(in srgb, var(--brand) 5%, transparent), 0 0 0 58px color-mix(in srgb, var(--brand) 4%, transparent);
-    }
-    .hero-art svg { width: min(94%, 520px); height: auto; overflow: visible; }
-    .art-stroke { fill: none; stroke: var(--muted-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .art-strong { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
-    .art-screen { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
-    .art-green { fill: var(--brand); }
-    .art-line { fill: none; stroke: var(--brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    .section { padding: 104px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 38px; }
-    .section-heading h2, .editorial-title { margin: 12px 0 0; font-size: clamp(34px, 4.3vw, 52px); line-height: 1.12; letter-spacing: -.065em; font-weight: 600; }
-    .section-intro { max-width: 310px; margin: 0 0 5px; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    .flagship {
-      position: relative; display: grid; grid-template-columns: 1fr .92fr; gap: 34px; align-items: center;
-      min-height: 380px; overflow: hidden; padding: 46px 48px; border: 1px solid #25443b; border-radius: 18px;
-      background: var(--forest); color: var(--on-forest);
-    }
-    .flagship-copy { position: relative; z-index: 2; }
-    .flagship .eyebrow { color: #a4bcb2; }
-    .flagship h3 { margin: 18px 0 12px; font-size: clamp(36px, 4.5vw, 52px); line-height: 1.06; letter-spacing: -.065em; font-weight: 600; }
-    .flagship-description { max-width: 390px; margin: 0 0 27px; color: #c1d0c9; font-size: 16px; line-height: 1.65; }
-    .flagship-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
-    .button-light { background: #f5f8f6; color: #17342b; }
-    .button-light:hover { background: #dfeae4; }
-    .button-outline-dark { border-color: #547067; color: #edf4ef; background: transparent; }
-    .button-outline-dark:hover { border-color: #a5c5b7; background: rgba(255,255,255,.06); }
-    .apk-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; color: #c1d0c9; font-size: 12px; font-weight: 550; text-underline-offset: 4px; text-decoration: underline; text-decoration-color: #68857a; }
-    .apk-link:hover { color: #fff; text-decoration-color: var(--brand); }
-    .flagship-visual { position: relative; min-width: 0; display: grid; place-items: center; min-height: 270px; }
-    .flagship-visual::before { content: ""; position: absolute; width: 300px; height: 300px; border: 1px solid rgba(219,240,229,.12); border-radius: 50%; }
-    .flagship-visual::after { content: ""; position: absolute; width: 215px; height: 215px; border: 1px solid rgba(219,240,229,.1); border-radius: 50%; }
-    .flagship-visual svg { position: relative; z-index: 1; width: min(100%, 430px); height: auto; }
-    .flagship-visual .device-outline { fill: #133b31; stroke: #80a99a; stroke-width: 1.7; }
-    .flagship-visual .device-detail { fill: none; stroke: #91b7a8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-    .flagship-visual .device-accent { fill: var(--brand); }
-    .flagship-visual .device-link { fill: none; stroke: #00c38b; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 3 7; }
-    .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    .app-card { min-height: 310px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-    .app-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
-    .app-art { position: relative; height: 148px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--surface-soft); border-bottom: 1px solid var(--line); }
-    .app-art svg { width: 176px; height: 118px; }
-    .ping-ring { fill: none; stroke: var(--brand); stroke-width: 1.5; }
-    .ping-muted { fill: none; stroke: var(--muted-2); stroke-width: 1.4; }
-    .ping-core { fill: var(--surface); stroke: var(--brand); stroke-width: 1.8; }
-    .mirage-line { fill: none; stroke: var(--muted-2); stroke-width: 1.7; stroke-linecap: round; }
-    .mirage-accent { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; }
-    .mirage-node { fill: var(--brand); }
-    .app-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px 25px 25px; }
-    .app-topline { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 8px; }
-    .app-topline h3 { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.045em; }
-    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
-    .status-soon .status-dot { background: #c18a37; }
-    .app-description { max-width: 440px; margin: 3px 0 18px; color: var(--muted); font-size: 14px; line-height: 1.72; }
-    .text-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--brand-deep); font-size: 13px; font-weight: 650; text-underline-offset: 4px; }
-    html[data-theme="dark"] .text-link { color: #39d5a5; }
-    .text-link svg { width: 14px; height: 14px; transition: transform .16s ease; }
-    .text-link:hover svg { transform: translateX(3px); }
-    .more-card {
-      display: flex; align-items: center; gap: 21px; margin-top: 18px; padding: 23px 26px;
-      border: 1px dashed var(--line-strong); border-radius: 14px; color: var(--muted); background: transparent;
-    }
-    .more-mark { width: 38px; height: 38px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--brand); }
-    .more-mark svg { width: 18px; height: 18px; }
-    .more-card h3 { margin: 0 0 2px; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
-    .more-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .about { padding: 112px 0; }
-    .about-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 90px; align-items: start; }
-    .about-copy { max-width: 650px; }
-    .about-copy p { margin: 1px 0 24px; font-size: clamp(19px, 2.1vw, 25px); line-height: 1.7; letter-spacing: -.025em; color: var(--ink); }
-    .privacy-link { display: inline-flex; align-items: center; gap: 8px; color: var(--brand-deep); font-size: 13px; font-weight: 650; text-underline-offset: 4px; }
-    html[data-theme="dark"] .privacy-link { color: #39d5a5; }
-    .privacy-link svg { width: 14px; height: 14px; }
-    .contact-section { padding: 18px 0 104px; }
-    .contact-panel {
-      display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 42px 48px;
-      border-radius: 16px; background: var(--forest); color: var(--on-forest);
-    }
-    .contact-panel .eyebrow { color: #a4bcb2; }
-    .contact-panel h2 { margin: 10px 0 4px; font-size: clamp(33px, 4vw, 46px); line-height: 1.15; letter-spacing: -.06em; font-weight: 600; }
-    .contact-panel p { margin: 0; color: #c1d0c9; font-size: 14px; }
-    .contact-action { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-size: clamp(15px, 1.7vw, 20px); font-weight: 550; text-decoration: underline; text-decoration-color: #6d9485; text-underline-offset: 6px; white-space: nowrap; }
-    .contact-action:hover { text-decoration-color: #fff; }
-    .contact-action svg { width: 17px; height: 17px; }
-    .site-footer { border-top: 1px solid var(--line); padding: 24px 0 28px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 500; }
-    .footer-brand svg { width: 21px; height: 21px; }
-    .footer-links { display: flex; align-items: center; gap: 22px; }
-    .footer-links a { color: var(--muted); font-size: 12px; font-weight: 550; text-underline-offset: 4px; }
-    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: 36px; }
-      .hero-art { min-height: 360px; }
-      .flagship { padding: 38px 34px; grid-template-columns: 1fr .8fr; }
-      .flagship-visual { min-height: 235px; }
-      .about-grid { gap: 48px; }
-    }
-    @media (max-width: 767px) {
-      :root { --header-height: 68px; }
-      .container { width: min(100% - 40px, var(--container)); }
-      .desktop-nav { display: none; }
-      .menu-button { display: inline-grid; }
-      .nav-inner { gap: 12px; }
-      .nav-controls { gap: 6px; }
-      .mobile-panel {
-        position: absolute; top: var(--header-height); left: 0; right: 0; z-index: 90;
-        padding: 12px 20px 20px; border-bottom: 1px solid var(--line); background: var(--bg);
-        box-shadow: 0 14px 24px rgba(15, 30, 23, .08);
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 32px;
       }
-      .mobile-panel.open { display: block; }
-      .mobile-nav-list { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
-      .mobile-nav-link { display: block; padding: 11px 12px; border-radius: 7px; color: var(--muted); font-size: 14px; font-weight: 550; }
-      .mobile-nav-link:hover, .mobile-nav-link.is-active { color: var(--ink); background: var(--surface-soft); }
-      .hero { padding: 68px 0 76px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-      .hero h1 { margin-top: 20px; font-size: clamp(58px, 12vw, 82px); }
-      .hero-tagline { max-width: 540px; margin-bottom: 25px; font-size: 19px; }
-      .hero-location { margin-top: 29px; }
-      .hero-art { min-height: 320px; }
-      .hero-art svg { width: min(92%, 450px); }
-      .section { padding: 76px 0; }
-      .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 26px; }
-      .section-intro { max-width: 480px; }
-      .flagship { grid-template-columns: 1fr; gap: 10px; padding: 32px 27px 22px; }
-      .flagship-visual { min-height: 230px; margin-top: 4px; }
-      .flagship-visual::before { width: 245px; height: 245px; }
-      .flagship-visual::after { width: 175px; height: 175px; }
-      .flagship-visual svg { max-width: 390px; }
-      .apps-grid { gap: 13px; }
-      .app-content { padding: 20px 19px 22px; }
-      .app-topline { align-items: flex-start; flex-direction: column; gap: 7px; }
-      .app-description { font-size: 13px; }
-      .about { padding: 82px 0; }
-      .about-grid { grid-template-columns: 1fr; gap: 22px; }
-      .about-copy p { font-size: 20px; }
-      .contact-section { padding: 8px 0 76px; }
-      .contact-panel { align-items: flex-start; flex-direction: column; padding: 32px 28px; gap: 24px; }
     }
-    @media (max-width: 520px) {
-      .brand { gap: 8px; font-size: 15px; }
-      .brand-mark { width: 31px; height: 31px; }
-      .lang-option { min-width: 31px; padding: 5px 6px; }
-      .icon-button, .menu-button { width: 34px; height: 34px; }
-      .hero { padding-top: 58px; }
-      .hero h1 { font-size: clamp(52px, 14vw, 68px); letter-spacing: -.075em; }
-      .hero-art { min-height: 270px; border-radius: 14px; }
-      .hero-art svg { width: 100%; }
-      .section-heading h2, .editorial-title { font-size: 36px; }
-      .flagship { padding: 28px 21px 18px; border-radius: 14px; }
-      .flagship h3 { font-size: 39px; }
-      .flagship-description { font-size: 14px; }
-      .flagship-actions { gap: 8px; }
-      .flagship-actions .button { min-height: 42px; padding-inline: 12px; font-size: 12px; }
-      .apk-link { font-size: 11px; }
-      .apps-grid { grid-template-columns: 1fr; }
-      .app-card { min-height: 285px; }
-      .app-art { height: 138px; }
-      .app-topline { align-items: center; flex-direction: row; }
-      .more-card { align-items: flex-start; padding: 19px; gap: 14px; }
-      .contact-action { font-size: 15px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .footer-links { gap: 18px; }
+
+    /* ==================== NAVIGATION ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.24s var(--ease), border-color 0.24s var(--ease);
     }
+
+    .nav-bar {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background-color: var(--surface-muted);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      background-color: var(--surface-muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.3;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .lang-btn[data-set-lang="bn"] {
+      font-family: var(--font-bn);
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Icon Controls */
+    .control-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .control-btn:hover {
+      background-color: var(--surface-muted);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    [data-theme="dark"] .icon-sun { display: block; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    .mobile-toggle {
+      display: inline-flex;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      display: none;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu-link {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 0.16s var(--ease);
+    }
+
+    .mobile-menu-link:hover {
+      background-color: var(--surface-muted);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-lg {
+      height: 44px;
+      padding: 0 20px;
+      font-size: 0.9375rem;
+    }
+
+    .btn-brand {
+      background-color: var(--brand);
+      color: var(--btn-brand-text);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .btn-brand:hover {
+      background-color: var(--brand-hover);
+    }
+
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--btn-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-muted);
+      border-color: var(--text-muted);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--accent-text);
+      transition: opacity 0.16s var(--ease);
+    }
+
+    .text-link svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.16s var(--ease);
+    }
+
+    .text-link:hover {
+      opacity: 0.82;
+    }
+
+    .text-link:hover svg {
+      transform: translateX(2px);
+    }
+
+    /* ==================== SECTION RHYTHM ==================== */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 104px 0;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 44px;
+      max-width: 600px;
+    }
+
+    .section-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-index {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      color: var(--text);
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      text-wrap: balance;
+    }
+
+    /* ==================== 1. HERO ==================== */
+    .hero {
+      padding: 56px 0 72px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 84px 0 104px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 64px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .kicker-mark {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background-color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2.75rem, 6.4vw, 4.5rem);
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.25rem, 2.4vw, 1.5625rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      max-width: 460px;
+      margin-bottom: 36px;
+      text-wrap: balance;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Hero Architectural Visual Plate */
+    .hero-plate {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background-color: var(--stage-bg);
+      border: 1px solid var(--stage-border);
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .hero-plate-inner {
+      border-radius: 11px;
+      border: 1px solid var(--stage-border);
+      background-color: var(--stage-surface);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--stage-muted);
+      font-variant-numeric: tabular-nums;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--stage-border);
+    }
+
+    .plate-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--stage-text);
+    }
+
+    .plate-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--brand);
+    }
+
+    .hero-svg-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-svg-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .plate-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--stage-border);
+      font-size: 0.75rem;
+      color: var(--stage-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== 2. OUR APPS ==================== */
+    .portfolio {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Flagship BornoDesk Showcase */
+    .flagship-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    @media (min-width: 960px) {
+      .flagship-panel {
+        grid-template-columns: 1.05fr 1.15fr;
+      }
+    }
+
+    .flagship-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .flagship-info {
+        padding: 40px;
+      }
+    }
+
+    .app-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .app-status-flagship {
+      color: var(--accent-text);
+    }
+
+    .status-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-indicator.active {
+      background-color: var(--brand);
+    }
+
+    .flagship-name {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .flagship-desc {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+
+    .flagship-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* BornoDesk Schematic Stage */
+    .flagship-stage {
+      background-color: var(--stage-bg);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .flagship-stage {
+        border-top: none;
+        border-left: 1px solid var(--border);
+        padding: 36px;
+      }
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .schematic-caption {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--stage-border);
+    }
+
+    .schematic-mode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--stage-muted);
+      padding: 6px 8px;
+      border-radius: 6px;
+      background-color: var(--stage-surface);
+      border: 1px solid var(--stage-border);
+    }
+
+    .schematic-mode-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    /* Secondary Apps Grid */
+    .apps-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .apps-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+    }
+
+    .product-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .product-card-muted {
+      background-color: var(--surface-muted);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    .product-card-muted:hover {
+      border-style: solid;
+      background-color: var(--surface);
+    }
+
+    .product-visual {
+      width: 100%;
+      height: 112px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .product-card-muted .product-visual {
+      background-color: var(--bg);
+    }
+
+    .product-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .product-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-top: 10px;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .product-desc {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .product-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiet-note {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* ==================== 3. ABOUT ==================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .about-layout {
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+      }
+    }
+
+    .about-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .about-location {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .about-statement {
+      font-size: clamp(1.25rem, 2.3vw, 1.5625rem);
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .about-meta-row {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* ==================== 4. CONTACT ==================== */
+    .contact-panel {
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .contact-panel {
+        padding: 48px;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+      }
+    }
+
+    .contact-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-email-wrap {
+      margin-top: 8px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: clamp(1.375rem, 3.2vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 4px;
+      transition: color 0.16s var(--ease);
+    }
+
+    .contact-email:hover {
+      color: var(--accent-text);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .contact-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    /* ==================== 5. FOOTER ==================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .footer-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-nav a {
+      transition: color 0.16s var(--ease);
+    }
+
+    .footer-nav a:hover {
+      color: var(--text);
+    }
+
+    /* ==================== RESTRAINED ENTRANCE ==================== */
+    @keyframes subtleFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-copy,
+    .hero-plate {
+      animation: subtleFadeUp 0.48s var(--ease) both;
+    }
+
+    .hero-plate {
+      animation-delay: 0.08s;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <!-- Navigation -->
   <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="#home" aria-label="Ogro Labs — Home" data-i18n-aria="brandHome">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" rx="11" fill="#0b3028"/>
-          <circle cx="19" cy="20" r="10.1" fill="none" stroke="#fff" stroke-width="3.3"/>
-          <path d="M26.5 9.5l5.8-1.1-1.2 5.7" fill="none" stroke="#00c38b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <div class="container nav-bar">
+      <a href="#hero" class="brand" aria-label="Ogro Labs">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--stage-bg)"/>
+          <circle cx="16" cy="16" r="7.2" stroke="#F2F4F3" stroke-width="2.4"/>
+          <path d="M5.2 20.4 A12.5 5 -22 0 0 26.8 11.6" stroke="#00A878" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="25.2" cy="12.2" r="1.8" fill="#00A878"/>
         </svg>
         <span>Ogro Labs</span>
       </a>
-      <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria="mainNav">
-        <a class="nav-link" href="#home" data-i18n="navHome">Home</a>
-        <a class="nav-link" href="#apps" data-i18n="navApps">Our Apps</a>
-        <a class="nav-link" href="#about" data-i18n="navAbout">About</a>
-        <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="#apps" class="nav-link" data-i18n="nav_apps">Our Apps</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
       </nav>
+
       <div class="nav-controls">
-        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="languageControl">
-          <button class="lang-option" type="button" data-lang-choice="en" aria-pressed="true">EN</button>
-          <button class="lang-option" type="button" data-lang-choice="bn" aria-pressed="false">বাংলা</button>
+        <div class="lang-switch" id="lang-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="bn" aria-pressed="false">বাংলা</button>
         </div>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" data-i18n-aria="themeToDark" data-i18n-title="themeToDark">
-          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>
-          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+
+        <button type="button" class="control-btn" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
         </button>
-        <button class="menu-button" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobilePanel" data-i18n-aria="menuOpen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+        <button type="button" class="control-btn mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
         </button>
       </div>
     </div>
-    <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation" data-i18n-aria="mobileNav" hidden>
-      <ul class="mobile-nav-list">
-        <li><a class="mobile-nav-link" href="#home" data-i18n="navHome">Home</a></li>
-        <li><a class="mobile-nav-link" href="#apps" data-i18n="navApps">Our Apps</a></li>
-        <li><a class="mobile-nav-link" href="#about" data-i18n="navAbout">About</a></li>
-        <li><a class="mobile-nav-link" href="#contact" data-i18n="navContact">Contact</a></li>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <ul class="mobile-menu-list">
+        <li><a href="#hero" class="mobile-menu-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="#apps" class="mobile-menu-link" data-i18n="nav_apps">Our Apps</a></li>
+        <li><a href="#about" class="mobile-menu-link" data-i18n="nav_about">About</a></li>
+        <li><a href="#contact" class="mobile-menu-link" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">Independent app studio</span></div>
-          <h1 id="hero-title">Ogro <span>Labs</span></h1>
-          <p class="hero-tagline" data-i18n="tagline">We build apps that make everyday life easier.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#apps"><span data-i18n="exploreApps">Explore our apps</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <a class="button button-secondary" href="#contact"><span data-i18n="getInTouch">Get in touch</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-          </div>
-          <div class="hero-location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>Dhaka, Bangladesh</span>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 560 410" role="presentation">
-            <path d="M110 202C172 202 188 144 249 144s77 61 139 61 54-20 75-20" class="art-line" opacity=".8"/>
-            <circle cx="110" cy="202" r="5" class="art-green"/><circle cx="463" cy="185" r="5" class="art-green"/>
-            <rect x="105" y="92" width="290" height="196" rx="12" class="art-screen"/>
-            <path d="M105 112a12 12 0 0 1 12-20h266a12 12 0 0 1 12 12v18H105Z" fill="var(--surface-tint)"/>
-            <circle cx="124" cy="103" r="3" fill="var(--muted-2)" opacity=".7"/><circle cx="137" cy="103" r="3" fill="var(--muted-2)" opacity=".45"/><circle cx="150" cy="103" r="3" fill="var(--muted-2)" opacity=".28"/>
-            <rect x="126" y="137" width="247" height="128" rx="5" fill="var(--surface-soft)" stroke="var(--line)"/>
-            <path d="M155 163h83M155 177h58M155 191h102" class="art-stroke" opacity=".5"/>
-            <rect x="155" y="214" width="61" height="32" rx="4" fill="var(--surface)" stroke="var(--line-strong)"/>
-            <rect x="226" y="214" width="61" height="32" rx="4" fill="var(--surface)" stroke="var(--line-strong)"/>
-            <rect x="297" y="214" width="48" height="32" rx="4" fill="var(--surface)" stroke="var(--line-strong)"/>
-            <path d="M235 288v23m-47 0h95" class="art-stroke"/>
-            <rect x="408" y="178" width="85" height="159" rx="14" class="art-strong"/>
-            <rect x="415" y="192" width="71" height="127" rx="7" fill="var(--surface-soft)" stroke="var(--line)"/>
-            <path d="M438 185h25" class="art-stroke"/>
-            <circle cx="450" cy="326" r="3" fill="var(--muted-2)"/>
-            <path d="M425 220h42m-42 12h31m-31 12h37" class="art-stroke" opacity=".7"/>
-            <rect x="426" y="263" width="49" height="36" rx="4" fill="var(--surface)" stroke="var(--line-strong)"/>
-            <path d="M420 345h61" class="art-stroke" opacity=".55"/>
-            <circle cx="276" cy="143" r="14" fill="var(--surface)" stroke="var(--brand)" stroke-width="1.5"/>
-            <path d="M270 143h12m-6-6v12" class="art-line"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="apps" aria-labelledby="apps-title">
+  <main id="main-content">
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="appsEyebrow">The portfolio</span></div>
-            <h2 id="apps-title" data-i18n="appsTitle">Our Apps</h2>
-          </div>
-          <p class="section-intro" data-i18n="appsIntro">Explore the apps from Ogro Labs.</p>
-        </div>
-
-        <article class="flagship" aria-labelledby="bornodesk-title">
-          <div class="flagship-copy">
-            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="flagshipStatus">Flagship</span></div>
-            <h3 id="bornodesk-title">BornoDesk</h3>
-            <p class="flagship-description" data-i18n="bornodeskDescription">Your phone becomes your PC's keyboard, touchpad and gamepad.</p>
-            <div class="flagship-actions">
-              <a class="button button-light" href="https://shazidzone.github.io/bornodesk/" target="_blank" rel="noopener noreferrer"><span data-i18n="visitWebsite">Visit website</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-              <a class="button button-outline-dark" href="https://apps.microsoft.com/detail/9P1RF4FKT2SB" target="_blank" rel="noopener noreferrer" data-i18n="microsoftStore">Microsoft Store</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span class="kicker-mark" aria-hidden="true"></span>
+              <span data-i18n="hero_location">Dhaka, Bangladesh</span>
             </div>
-            <a class="apk-link" href="https://github.com/shazidzone/bornodesk/releases/download/v1.0.2/BornoDesk-Android.apk" target="_blank" rel="noopener noreferrer"><span data-i18n="downloadApk">Download Android APK (v1.0.2)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/></svg></a>
-          </div>
-          <div class="flagship-visual" aria-hidden="true">
-            <svg viewBox="0 0 450 270" role="presentation">
-              <path d="M102 113C153 46 210 52 250 105s77 66 113 20" class="device-link"/>
-              <circle cx="102" cy="113" r="4.5" class="device-accent"/><circle cx="363" cy="125" r="4.5" class="device-accent"/>
-              <rect x="66" y="56" width="218" height="143" rx="9" class="device-outline"/>
-              <rect x="75" y="65" width="200" height="124" rx="4" fill="#0c2922" stroke="#4f7568" stroke-width="1"/>
-              <path d="M112 98h80m-80 13h54m-54 13h97" class="device-detail" opacity=".72"/>
-              <rect x="112" y="145" width="47" height="25" rx="3" fill="#174537" stroke="#5f8e7c" stroke-width="1"/>
-              <rect x="166" y="145" width="47" height="25" rx="3" fill="#174537" stroke="#5f8e7c" stroke-width="1"/>
-              <path d="M175 199v13m-53 0h107" class="device-detail"/>
-              <rect x="310" y="93" width="74" height="137" rx="12" class="device-outline"/>
-              <rect x="317" y="106" width="60" height="108" rx="6" fill="#0c2922" stroke="#4f7568" stroke-width="1"/>
-              <path d="M336 100h22" class="device-detail"/>
-              <path d="M330 132h34m-34 10h25m-25 10h31" class="device-detail" opacity=".8"/>
-              <rect x="330" y="168" width="34" height="30" rx="4" fill="#174537" stroke="#5f8e7c" stroke-width="1"/>
-              <circle cx="347" cy="221" r="2.5" fill="#8eb5a5"/>
-              <circle cx="250" cy="105" r="14" fill="#123d31" stroke="#00c38b" stroke-width="1.5"/>
-              <path d="M244 105h12m-6-6v12" fill="none" stroke="#00c38b" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </article>
 
-        <div class="apps-grid">
-          <article class="app-card" aria-labelledby="pingkalm-title">
-            <div class="app-art" aria-hidden="true">
-              <svg viewBox="0 0 176 118" role="presentation">
-                <circle cx="88" cy="59" r="43" class="ping-ring" opacity=".3"/>
-                <circle cx="88" cy="59" r="31" class="ping-ring" opacity=".58"/>
-                <circle cx="88" cy="59" r="19" class="ping-core"/>
-                <path d="M88 31v10m0 36v10M60 59h10m36 0h10" class="ping-muted"/>
-                <path d="M78 60a10 10 0 0 0 18 6" class="ping-ring"/>
-                <circle cx="88" cy="59" r="3.5" fill="var(--brand)"/>
-                <path d="M48 27l9 9m62 45 9 9M128 27l-9 9M48 91l9-9" class="ping-muted" opacity=".5"/>
-              </svg>
+            <h1 class="hero-title" id="hero-heading">Ogro Labs</h1>
+
+            <p class="hero-tagline" data-i18n="hero_tagline">
+              We build apps that make everyday life easier.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#apps" class="btn btn-brand btn-lg">
+                <span data-i18n="hero_cta_apps">Explore our apps</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary btn-lg">
+                <span data-i18n="hero_cta_contact">Talk to us</span>
+              </a>
             </div>
-            <div class="app-content">
-              <div class="app-topline">
-                <h3 id="pingkalm-title">PingKalm</h3>
-                <span class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="available">Available</span></span>
+          </div>
+
+          <!-- Distinctive Architectural Studio Visual -->
+          <div class="hero-plate" aria-hidden="true">
+            <div class="hero-plate-inner">
+              <div class="plate-top">
+                <span class="plate-id">
+                  <span class="plate-dot"></span>
+                  <span>Ogro Labs</span>
+                </span>
+                <span data-i18n="hero_plate_label">Independent App Studio</span>
               </div>
-              <p class="app-description" data-i18n="pingkalmDescription">Focus mode that silences distractions and protects your attention.</p>
-              <a class="text-link" href="https://shazid.me/pingkalm" target="_blank" rel="noopener noreferrer"><span data-i18n="visitPingkalm">Visit PingKalm</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            </div>
-          </article>
 
-          <article class="app-card" aria-labelledby="mirage-title">
-            <div class="app-art" aria-hidden="true">
-              <svg viewBox="0 0 176 118" role="presentation">
-                <circle cx="88" cy="59" r="42" fill="none" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 7"/>
-                <path d="M51 67c10-29 24-40 39-32 13 7 17 29 30 29 7 0 12-5 17-14" class="mirage-line"/>
-                <path d="M66 79c8-12 17-17 27-15 11 2 17 10 27 7" class="mirage-accent"/>
-                <path d="M125 40l12 10-15 3" class="mirage-accent"/>
-                <circle cx="90" cy="59" r="4.5" class="mirage-node"/>
-                <circle cx="138" cy="50" r="3" class="mirage-node"/>
-              </svg>
-            </div>
-            <div class="app-content">
-              <div class="app-topline">
-                <h3 id="mirage-title">Mirage</h3>
-                <span class="status status-soon"><span class="status-dot" aria-hidden="true"></span><span data-i18n="comingSoon">Coming soon</span></span>
+              <div class="hero-svg-frame">
+                <svg viewBox="0 0 420 260" fill="none">
+                  <!-- Orthographic drafting grid -->
+                  <g stroke="rgba(242,244,243,0.06)" stroke-width="1">
+                    <line x1="0" y1="65" x2="420" y2="65"/>
+                    <line x1="0" y1="130" x2="420" y2="130"/>
+                    <line x1="0" y1="195" x2="420" y2="195"/>
+                    <line x1="70" y1="0" x2="70" y2="260"/>
+                    <line x1="140" y1="0" x2="140" y2="260"/>
+                    <line x1="210" y1="0" x2="210" y2="260"/>
+                    <line x1="280" y1="0" x2="280" y2="260"/>
+                    <line x1="350" y1="0" x2="350" y2="260"/>
+                  </g>
+
+                  <!-- Corner registration crosshairs -->
+                  <g stroke="rgba(242,244,243,0.28)" stroke-width="1">
+                    <path d="M18 24h10M23 19v10"/>
+                    <path d="M392 24h10M397 19v10"/>
+                    <path d="M18 236h10M23 231v10"/>
+                    <path d="M392 236h10M397 231v10"/>
+                  </g>
+
+                  <!-- Concentric precision geometry -->
+                  <circle cx="210" cy="130" r="96" stroke="rgba(242,244,243,0.10)" stroke-width="1" stroke-dasharray="3 5"/>
+                  <circle cx="210" cy="130" r="70" stroke="rgba(242,244,243,0.16)" stroke-width="1"/>
+
+                  <!-- Back orbital path -->
+                  <ellipse cx="210" cy="130" rx="134" ry="44" stroke="#00A878" stroke-width="1.5" opacity="0.32" transform="rotate(-20 210 130)"/>
+
+                  <!-- Architectural Ogro O Monogram -->
+                  <circle cx="210" cy="130" r="42" stroke="#F2F4F3" stroke-width="9"/>
+                  <circle cx="210" cy="130" r="24" stroke="rgba(242,244,243,0.14)" stroke-width="1"/>
+
+                  <!-- Front orbital path in Brand Green -->
+                  <path d="M84.1 175.8 A134 44 -20 0 0 335.9 84.2" stroke="#00A878" stroke-width="2.5" stroke-linecap="round"/>
+
+                  <!-- Precision Orbital Node & Axis Markers -->
+                  <circle cx="322" cy="89" r="5" fill="#00A878"/>
+                  <circle cx="322" cy="89" r="10" stroke="#00A878" stroke-width="1" opacity="0.45"/>
+                  <circle cx="98" cy="171" r="2.5" fill="rgba(242,244,243,0.55)"/>
+                  <circle cx="210" cy="34" r="2" fill="rgba(242,244,243,0.4)"/>
+                  <circle cx="210" cy="226" r="2" fill="rgba(242,244,243,0.4)"/>
+                </svg>
               </div>
-              <p class="app-description" data-i18n="mirageDescription">Touchless gesture control for your phone.</p>
-            </div>
-          </article>
-        </div>
 
-        <div class="more-card">
-          <div class="more-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
-          <div>
-            <h3 data-i18n="moreTitle">More on the way</h3>
-            <p data-i18n="moreDescription">More apps are on the way.</p>
+              <div class="plate-bottom">
+                <span>ogrolabs.dev</span>
+                <span>23.81° N · 90.41° E</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="aboutEyebrow">Who we are</span></div>
-          <h2 class="editorial-title" id="about-title" data-i18n="aboutTitle">About Ogro Labs</h2>
+    <!-- ==================== SECTION 2: OUR APPS ==================== -->
+    <section class="section" id="apps" aria-labelledby="apps-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-index" data-i18n="idx_01">01</span>
+            <span data-i18n="apps_kicker">Portfolio</span>
+          </div>
+          <h2 class="section-title" id="apps-heading" data-i18n="apps_title">Our Apps</h2>
+          <p class="section-lead" data-i18n="apps_lead">Small, focused software designed to make everyday computing calmer and simpler.</p>
         </div>
-        <div class="about-copy">
-          <p data-i18n="aboutDescription">Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build small, focused apps that solve real everyday problems.</p>
-          <a class="privacy-link" href="https://shazidzone.github.io/bornodesk/privacy.html" target="_blank" rel="noopener noreferrer"><span data-i18n="privacyPolicy">Privacy Policy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+        <div class="portfolio">
+          <!-- APP 1: BornoDesk (Flagship) -->
+          <article class="flagship-panel" aria-labelledby="app-bornodesk">
+            <div class="flagship-info">
+              <div>
+                <div class="app-status app-status-flagship">
+                  <span class="status-indicator active" aria-hidden="true"></span>
+                  <span data-i18n="status_flagship">Flagship</span>
+                </div>
+                <h3 class="flagship-name" id="app-bornodesk">BornoDesk</h3>
+                <p class="flagship-desc" data-i18n="bornodesk_desc">
+                  Your phone becomes your PC's keyboard, touchpad and gamepad.
+                </p>
+              </div>
+
+              <div class="flagship-actions">
+                <a href="https://shazidzone.github.io/bornodesk/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <span data-i18n="bornodesk_web">Visit website</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+                <a href="https://apps.microsoft.com/detail/9P1RF4FKT2SB" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span data-i18n="bornodesk_ms">Microsoft Store</span>
+                </a>
+                <a href="https://github.com/shazidzone/bornodesk/releases/download/v1.0.2/BornoDesk-Android.apk" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span data-i18n="bornodesk_apk">Download Android APK (v1.0.2)</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Original Technical Orthographic Schematic for BornoDesk -->
+            <div class="flagship-stage" aria-hidden="true">
+              <svg class="schematic-svg" viewBox="0 0 460 220" fill="none">
+                <!-- Background drafting hairline -->
+                <rect x="1" y="1" width="458" height="218" rx="10" fill="#121615" stroke="rgba(242,244,243,0.08)"/>
+                <line x1="230" y1="12" x2="230" y2="208" stroke="rgba(242,244,243,0.06)" stroke-dasharray="3 4"/>
+
+                <!-- Left: Phone Chassis with 3 Input Modules -->
+                <rect x="34" y="24" width="136" height="172" rx="14" fill="#0B0E0D" stroke="rgba(242,244,243,0.22)" stroke-width="1.25"/>
+                <rect x="86" y="32" width="32" height="3" rx="1.5" fill="rgba(242,244,243,0.24)"/>
+
+                <!-- Module 1: Touchpad Plane -->
+                <rect x="46" y="46" width="112" height="44" rx="6" fill="#161B19" stroke="rgba(242,244,243,0.12)"/>
+                <line x1="102" y1="54" x2="102" y2="82" stroke="rgba(242,244,243,0.08)"/>
+                <line x1="60" y1="68" x2="144" y2="68" stroke="rgba(242,244,243,0.08)"/>
+                <circle cx="102" cy="68" r="4" fill="#00A878"/>
+
+                <!-- Module 2: Keyboard Grid -->
+                <rect x="46" y="98" width="112" height="36" rx="6" fill="#161B19" stroke="rgba(242,244,243,0.12)"/>
+                <g fill="rgba(242,244,243,0.24)">
+                  <rect x="54" y="106" width="14" height="7" rx="1.5"/>
+                  <rect x="72" y="106" width="14" height="7" rx="1.5"/>
+                  <rect x="90" y="106" width="14" height="7" rx="1.5"/>
+                  <rect x="108" y="106" width="14" height="7" rx="1.5"/>
+                  <rect x="126" y="106" width="24" height="7" rx="1.5"/>
+                  <rect x="54" y="118" width="20" height="7" rx="1.5"/>
+                  <rect x="78" y="118" width="48" height="7" rx="1.5" fill="#00A878" opacity="0.7"/>
+                  <rect x="130" y="118" width="20" height="7" rx="1.5"/>
+                </g>
+
+                <!-- Module 3: Gamepad Layout -->
+                <rect x="46" y="142" width="112" height="42" rx="6" fill="#161B19" stroke="rgba(242,244,243,0.12)"/>
+                <path d="M74 155v16M66 163h16" stroke="rgba(242,244,243,0.52)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="132" cy="156" r="2.8" fill="#00A878"/>
+                <circle cx="139" cy="163" r="2.8" fill="rgba(242,244,243,0.45)"/>
+                <circle cx="125" cy="163" r="2.8" fill="rgba(242,244,243,0.45)"/>
+                <circle cx="132" cy="170" r="2.8" fill="rgba(242,244,243,0.45)"/>
+
+                <!-- Precision Signal Bridge -->
+                <line x1="178" y1="110" x2="246" y2="110" stroke="#00A878" stroke-width="1.5"/>
+                <circle cx="178" cy="110" r="3" fill="#00A878"/>
+                <path d="M208 105l6 5-6 5" stroke="#00A878" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="246" cy="110" r="3" fill="#00A878"/>
+
+                <!-- Right: Minimalist PC Display -->
+                <rect x="254" y="42" width="172" height="114" rx="10" fill="#0B0E0D" stroke="rgba(242,244,243,0.22)" stroke-width="1.25"/>
+                <line x1="255" y1="62" x2="425" y2="62" stroke="rgba(242,244,243,0.10)"/>
+                <circle cx="268" cy="52" r="2.5" fill="#00A878"/>
+                <circle cx="278" cy="52" r="2.5" fill="rgba(242,244,243,0.22)"/>
+                <circle cx="288" cy="52" r="2.5" fill="rgba(242,244,243,0.22)"/>
+
+                <!-- Active PC Canvas Grid -->
+                <rect x="268" y="76" width="84" height="64" rx="5" fill="#161B19" stroke="rgba(242,244,243,0.10)"/>
+                <rect x="278" y="88" width="44" height="5" rx="2.5" fill="rgba(242,244,243,0.34)"/>
+                <rect x="278" y="100" width="62" height="4" rx="2" fill="rgba(242,244,243,0.16)"/>
+                <rect x="278" y="110" width="52" height="4" rx="2" fill="rgba(242,244,243,0.16)"/>
+                <rect x="278" y="122" width="24" height="5" rx="2.5" fill="#00A878"/>
+
+                <rect x="360" y="76" width="52" height="64" rx="5" fill="#161B19" stroke="rgba(242,244,243,0.10)"/>
+                <path d="M386 96v24M374 108h24" stroke="rgba(242,244,243,0.18)" stroke-width="1"/>
+                <circle cx="386" cy="108" r="3.5" fill="#00A878"/>
+
+                <!-- Monitor Base -->
+                <path d="M326 156h28l4 18h-36l4-18z" fill="#161B19" stroke="rgba(242,244,243,0.16)"/>
+                <rect x="308" y="174" width="64" height="4" rx="2" fill="rgba(242,244,243,0.24)"/>
+              </svg>
+
+              <div class="schematic-caption">
+                <div class="schematic-mode">
+                  <span class="schematic-mode-dot"></span>
+                  <span data-i18n="bornodesk_mode_kbd">Keyboard</span>
+                </div>
+                <div class="schematic-mode">
+                  <span class="schematic-mode-dot"></span>
+                  <span data-i18n="bornodesk_mode_pad">Touchpad</span>
+                </div>
+                <div class="schematic-mode">
+                  <span class="schematic-mode-dot"></span>
+                  <span data-i18n="bornodesk_mode_game">Gamepad</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Portfolio Grid: PingKalm, Mirage, More on the way -->
+          <div class="apps-row">
+            <!-- APP 2: PingKalm -->
+            <article class="product-card" aria-labelledby="app-pingkalm">
+              <div>
+                <div class="product-visual" aria-hidden="true">
+                  <svg viewBox="0 0 280 112" fill="none">
+                    <!-- Incoming noise wave attenuated into calm straight focus line -->
+                    <path d="M24 56 Q34 32 44 56 T64 56 T84 56 T104 56 T120 56" stroke="var(--text-muted)" stroke-width="1.5" opacity="0.55" stroke-linecap="round"/>
+                    <line x1="132" y1="22" x2="132" y2="90" stroke="var(--border-strong)" stroke-width="1.5"/>
+                    <line x1="132" y1="56" x2="256" y2="56" stroke="#00A878" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="132" cy="56" r="4.5" fill="var(--bg)" stroke="#00A878" stroke-width="2"/>
+                    <circle cx="256" cy="56" r="3" fill="#00A878"/>
+                  </svg>
+                </div>
+
+                <div class="app-status">
+                  <span class="status-indicator active" aria-hidden="true"></span>
+                  <span data-i18n="status_available">Available</span>
+                </div>
+                <h3 class="product-name" id="app-pingkalm">PingKalm</h3>
+                <p class="product-desc" data-i18n="pingkalm_desc">
+                  Focus mode that silences distractions and protects your attention.
+                </p>
+              </div>
+
+              <div class="product-footer">
+                <a href="https://shazid.me/pingkalm" target="_blank" rel="noopener noreferrer" class="text-link">
+                  <span data-i18n="pingkalm_cta">Visit PingKalm</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- APP 3: Mirage -->
+            <article class="product-card" aria-labelledby="app-mirage">
+              <div>
+                <div class="product-visual" aria-hidden="true">
+                  <svg viewBox="0 0 280 112" fill="none">
+                    <!-- Minimalist phone silhouette with touchless proximity gesture planes -->
+                    <rect x="118" y="20" width="44" height="72" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                    <line x1="134" y1="27" x2="146" y2="27" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M98 42 C90 50 90 62 98 70" stroke="#00A878" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M84 34 C72 46 72 66 84 78" stroke="#00A878" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+                    <path d="M182 42 C190 50 190 62 182 70" stroke="#00A878" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M196 34 C208 46 208 66 196 78" stroke="#00A878" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+                    <circle cx="140" cy="56" r="3.5" fill="#00A878"/>
+                  </svg>
+                </div>
+
+                <div class="app-status">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="status_coming_soon">Coming soon</span>
+                </div>
+                <h3 class="product-name" id="app-mirage">Mirage</h3>
+                <p class="product-desc" data-i18n="mirage_desc">
+                  Touchless gesture control for your phone.
+                </p>
+              </div>
+
+              <div class="product-footer">
+                <span class="quiet-note" data-i18n="status_coming_soon">Coming soon</span>
+              </div>
+            </article>
+
+            <!-- ITEM 4: More on the way -->
+            <article class="product-card product-card-muted" aria-labelledby="app-more">
+              <div>
+                <div class="product-visual" aria-hidden="true">
+                  <svg viewBox="0 0 280 112" fill="none">
+                    <rect x="92" y="24" width="96" height="64" rx="6" stroke="var(--border-strong)" stroke-width="1.25" stroke-dasharray="4 4"/>
+                    <path d="M132 56h16M140 48v16" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M92 34V24h10" stroke="#00A878" stroke-width="1.75" stroke-linecap="round"/>
+                    <path d="M188 78v10h-10" stroke="#00A878" stroke-width="1.75" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="app-status">
+                  <span class="status-indicator" aria-hidden="true"></span>
+                  <span data-i18n="status_studio">Studio</span>
+                </div>
+                <h3 class="product-name" id="app-more" data-i18n="more_title">More on the way</h3>
+                <p class="product-desc" data-i18n="more_desc">
+                  More focused apps are in the works.
+                </p>
+              </div>
+
+              <div class="product-footer">
+                <a href="#contact" class="text-link">
+                  <span data-i18n="more_cta">Get in touch</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <!-- ==================== SECTION 3: ABOUT ==================== -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-layout">
+          <div class="about-sidebar">
+            <div class="section-meta">
+              <span class="section-index" data-i18n="idx_02">02</span>
+              <span data-i18n="about_kicker">Studio</span>
+            </div>
+            <h2 class="section-title" id="about-heading" data-i18n="about_title">About</h2>
+            <p class="about-location" data-i18n="hero_location">Dhaka, Bangladesh</p>
+          </div>
+
+          <div class="about-content">
+            <p class="about-statement" data-i18n="about_body">
+              Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build small, focused apps that solve real everyday problems.
+            </p>
+
+            <div class="about-meta-row">
+              <a href="https://shazidzone.github.io/bornodesk/privacy.html" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span data-i18n="privacy_policy">Privacy Policy</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/>
+                  <path d="M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: CONTACT ==================== -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-panel">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="contactEyebrow">Say hello</span></div>
-            <h2 id="contact-title" data-i18n="contactTitle">Contact</h2>
-            <p data-i18n="contactDescription">For questions or support, get in touch.</p>
+          <div class="contact-copy">
+            <div class="section-meta">
+              <span class="section-index" data-i18n="idx_03">03</span>
+              <span data-i18n="contact_kicker">Direct email</span>
+            </div>
+            <h2 class="section-title" id="contact-heading" data-i18n="contact_title">Contact</h2>
+            <p class="section-lead" data-i18n="contact_lead">
+              For support, feedback, or general inquiries, reach out directly by email.
+            </p>
+            <div class="contact-email-wrap">
+              <a href="mailto:support@shazid.me" class="contact-email">support@shazid.me</a>
+            </div>
           </div>
-          <a class="contact-action" href="mailto:support@shazid.me" aria-label="Email support@shazid.me" data-i18n-aria="emailSupport"><span>support@shazid.me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+
+          <div class="contact-actions">
+            <a href="mailto:support@shazid.me" class="btn btn-brand btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span data-i18n="contact_send">Send an email</span>
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="copy-email-text" data-i18n="contact_copy">Copy email</span>
+            </button>
+          </div>
+          <span class="sr-only" id="copy-announce" aria-live="polite"></span>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ==================== SECTION 5: FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0b3028"/><circle cx="19" cy="20" r="10.1" fill="none" stroke="#fff" stroke-width="3.3"/><path d="M26.5 9.5l5.8-1.1-1.2 5.7" fill="none" stroke="#00c38b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>© 2026 Ogro Labs — Dhaka, Bangladesh</span>
+      <div class="footer-identity">
+        <a href="#hero" aria-label="Ogro Labs">
+          <svg class="brand-mark" style="width:20px;height:20px" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="var(--stage-bg)"/>
+            <circle cx="16" cy="16" r="7.2" stroke="#F2F4F3" stroke-width="2.4"/>
+            <path d="M5.2 20.4 A12.5 5 -22 0 0 26.8 11.6" stroke="#00A878" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="25.2" cy="12.2" r="1.8" fill="#00A878"/>
+          </svg>
+        </a>
+        <p class="footer-copy">© 2026 Ogro Labs — Dhaka, Bangladesh</p>
       </div>
-      <div class="footer-links">
-        <a href="https://shazidzone.github.io/bornodesk/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="privacyPolicy">Privacy Policy</a>
-        <a href="mailto:support@shazid.me" data-i18n="contactLink">Contact</a>
-      </div>
+
+      <nav class="footer-nav" id="footer-nav" aria-label="Footer navigation">
+        <a href="#hero" data-i18n="nav_home">Home</a>
+        <a href="#apps" data-i18n="nav_apps">Our Apps</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <a href="https://shazidzone.github.io/bornodesk/privacy.html" target="_blank" rel="noopener noreferrer" data-i18n="privacy_policy">Privacy Policy</a>
+      </nav>
     </div>
   </footer>
 
   <script>
-    (() => {
-      const root = document.documentElement;
-      const translations = {
+    (function () {
+      var copy = {
         en: {
-          skip: 'Skip to content', brandHome: 'Ogro Labs — Home', mainNav: 'Main navigation', mobileNav: 'Mobile navigation',
-          languageControl: 'Language', themeToDark: 'Switch to dark mode', themeToLight: 'Switch to light mode',
-          menuOpen: 'Open navigation menu', menuClose: 'Close navigation menu',
-          navHome: 'Home', navApps: 'Our Apps', navAbout: 'About', navContact: 'Contact',
-          heroEyebrow: 'Independent app studio', tagline: 'We build apps that make everyday life easier.',
-          exploreApps: 'Explore our apps', getInTouch: 'Get in touch', appsEyebrow: 'The portfolio',
-          appsTitle: 'Our Apps', appsIntro: 'Explore the apps from Ogro Labs.', flagshipStatus: 'Flagship',
-          bornodeskDescription: "Your phone becomes your PC's keyboard, touchpad and gamepad.",
-          visitWebsite: 'Visit website', microsoftStore: 'Microsoft Store', downloadApk: 'Download Android APK (v1.0.2)',
-          available: 'Available', pingkalmDescription: 'Focus mode that silences distractions and protects your attention.',
-          visitPingkalm: 'Visit PingKalm', comingSoon: 'Coming soon', mirageDescription: 'Touchless gesture control for your phone.',
-          moreTitle: 'More on the way', moreDescription: 'More apps are on the way.',
-          aboutEyebrow: 'Who we are', aboutTitle: 'About Ogro Labs',
-          aboutDescription: 'Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build small, focused apps that solve real everyday problems.',
-          privacyPolicy: 'Privacy Policy', contactEyebrow: 'Say hello', contactTitle: 'Contact',
-          contactDescription: 'For questions or support, get in touch.', contactLink: 'Contact', emailSupport: 'Email support@shazid.me'
+          page_title: "Ogro Labs — We build apps that make everyday life easier.",
+          skip_link: "Skip to main content",
+          nav_home: "Home",
+          nav_apps: "Our Apps",
+          nav_about: "About",
+          nav_contact: "Contact",
+          nav_aria: "Primary navigation",
+          mobile_nav_aria: "Mobile navigation",
+          footer_nav_aria: "Footer navigation",
+          lang_aria: "Language switcher",
+          menu_aria: "Toggle navigation menu",
+          theme_to_dark: "Switch to dark theme",
+          theme_to_light: "Switch to light theme",
+          hero_location: "Dhaka, Bangladesh",
+          hero_tagline: "We build apps that make everyday life easier.",
+          hero_cta_apps: "Explore our apps",
+          hero_cta_contact: "Talk to us",
+          hero_plate_label: "Independent App Studio",
+          idx_01: "01",
+          idx_02: "02",
+          idx_03: "03",
+          apps_kicker: "Portfolio",
+          apps_title: "Our Apps",
+          apps_lead: "Small, focused software designed to make everyday computing calmer and simpler.",
+          status_flagship: "Flagship",
+          status_available: "Available",
+          status_coming_soon: "Coming soon",
+          status_studio: "Studio",
+          bornodesk_desc: "Your phone becomes your PC's keyboard, touchpad and gamepad.",
+          bornodesk_web: "Visit website",
+          bornodesk_ms: "Microsoft Store",
+          bornodesk_apk: "Download Android APK (v1.0.2)",
+          bornodesk_mode_kbd: "Keyboard",
+          bornodesk_mode_pad: "Touchpad",
+          bornodesk_mode_game: "Gamepad",
+          pingkalm_desc: "Focus mode that silences distractions and protects your attention.",
+          pingkalm_cta: "Visit PingKalm",
+          mirage_desc: "Touchless gesture control for your phone.",
+          more_title: "More on the way",
+          more_desc: "More focused apps are in the works.",
+          more_cta: "Get in touch",
+          about_kicker: "Studio",
+          about_title: "About",
+          about_body: "Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build small, focused apps that solve real everyday problems.",
+          privacy_policy: "Privacy Policy",
+          contact_kicker: "Direct email",
+          contact_title: "Contact",
+          contact_lead: "For support, feedback, or general inquiries, reach out directly by email.",
+          contact_send: "Send an email",
+          contact_copy: "Copy email",
+          contact_copied: "Copied",
+          contact_copied_sr: "Email address copied to clipboard"
         },
         bn: {
-          skip: 'মূল কনটেন্টে যান', brandHome: 'Ogro Labs — হোম', mainNav: 'প্রধান নেভিগেশন', mobileNav: 'মোবাইল নেভিগেশন',
-          languageControl: 'ভাষা', themeToDark: 'ডার্ক মোড চালু করুন', themeToLight: 'লাইট মোড চালু করুন',
-          menuOpen: 'নেভিগেশন মেনু খুলুন', menuClose: 'নেভিগেশন মেনু বন্ধ করুন',
-          navHome: 'হোম', navApps: 'আমাদের অ্যাপ', navAbout: 'পরিচিতি', navContact: 'যোগাযোগ',
-          heroEyebrow: 'স্বতন্ত্র অ্যাপ স্টুডিও', tagline: 'আমরা এমন অ্যাপ তৈরি করি, যা প্রতিদিনের জীবনকে আরও সহজ করে।',
-          exploreApps: 'আমাদের অ্যাপ দেখুন', getInTouch: 'যোগাযোগ করুন', appsEyebrow: 'আমাদের পণ্যসম্ভার',
-          appsTitle: 'আমাদের অ্যাপ', appsIntro: 'Ogro Labs-এর অ্যাপগুলো দেখে নিন।', flagshipStatus: 'প্রধান অ্যাপ',
-          bornodeskDescription: 'আপনার ফোনই হয়ে উঠবে পিসির কিবোর্ড, টাচপ্যাড ও গেমপ্যাড।',
-          visitWebsite: 'ওয়েবসাইট দেখুন', microsoftStore: 'Microsoft Store', downloadApk: 'Android APK ডাউনলোড (v1.0.2)',
-          available: 'ব্যবহারের জন্য উন্মুক্ত', pingkalmDescription: 'মনোযোগ ধরে রাখতে এবং বিরক্তিকর নোটিফিকেশন থামাতে ফোকাস মোড।',
-          visitPingkalm: 'PingKalm দেখুন', comingSoon: 'শিগগিরই আসছে', mirageDescription: 'ফোনের জন্য স্পর্শ ছাড়াই অঙ্গভঙ্গির মাধ্যমে নিয়ন্ত্রণ।',
-          moreTitle: 'আরও অ্যাপ আসছে', moreDescription: 'সামনে আরও অ্যাপ যুক্ত হবে।',
-          aboutEyebrow: 'আমাদের পরিচয়', aboutTitle: 'Ogro Labs সম্পর্কে',
-          aboutDescription: 'Ogro Labs বাংলাদেশের ঢাকা থেকে পরিচালিত একটি স্বতন্ত্র অ্যাপ স্টুডিও। আমরা দৈনন্দিন জীবনের বাস্তব সমস্যার সমাধানে ছোট ও নির্দিষ্ট কাজের অ্যাপ তৈরি করি।',
-          privacyPolicy: 'গোপনীয়তা নীতি', contactEyebrow: 'কথা বলুন', contactTitle: 'যোগাযোগ',
-          contactDescription: 'কোনো প্রশ্ন বা সহায়তার প্রয়োজন হলে যোগাযোগ করুন।', contactLink: 'যোগাযোগ', emailSupport: 'support@shazid.me ঠিকানায় ইমেইল পাঠান'
+          page_title: "Ogro Labs — আমরা এমন অ্যাপ তৈরি করি যা প্রতিদিনের জীবনকে আরও সহজ করে।",
+          skip_link: "মূল বিষয়বস্তুতে যান",
+          nav_home: "হোম",
+          nav_apps: "আমাদের অ্যাপস",
+          nav_about: "সম্পর্কে",
+          nav_contact: "যোগাযোগ",
+          nav_aria: "মূল নেভিগেশন",
+          mobile_nav_aria: "মোবাইল নেভিগেশন",
+          footer_nav_aria: "ফুটার নেভিগেশন",
+          lang_aria: "ভাষা পরিবর্তন করুন",
+          menu_aria: "নেভিগেশন মেনু খুলুন বা বন্ধ করুন",
+          theme_to_dark: "ডার্ক থিমে যান",
+          theme_to_light: "লাইট থিমে যান",
+          hero_location: "ঢাকা, বাংলাদেশ",
+          hero_tagline: "আমরা এমন অ্যাপ তৈরি করি যা প্রতিদিনের জীবনকে আরও সহজ করে।",
+          hero_cta_apps: "আমাদের অ্যাপ দেখুন",
+          hero_cta_contact: "যোগাযোগ করুন",
+          hero_plate_label: "স্বাধীন অ্যাপ স্টুডিও",
+          idx_01: "০১",
+          idx_02: "০২",
+          idx_03: "০৩",
+          apps_kicker: "পোর্টফোলিও",
+          apps_title: "আমাদের অ্যাপস",
+          apps_lead: "প্রতিদিনের কাজকে আরও সহজ ও গোছানো করতে তৈরি ছোট ও কার্যকর সফটওয়্যার।",
+          status_flagship: "ফ্ল্যাগশিপ",
+          status_available: "উপলব্ধ",
+          status_coming_soon: "শীঘ্রই আসছে",
+          status_studio: "স্টুডিও",
+          bornodesk_desc: "আপনার ফোন হয়ে উঠবে আপনার পিসির কিবোর্ড, টাচপ্যাড এবং গেমপ্যাড।",
+          bornodesk_web: "ওয়েবসাইট দেখুন",
+          bornodesk_ms: "মাইক্রোসফট স্টোর",
+          bornodesk_apk: "অ্যান্ড্রয়েড APK ডাউনলোড (v1.0.2)",
+          bornodesk_mode_kbd: "কিবোর্ড",
+          bornodesk_mode_pad: "টাচপ্যাড",
+          bornodesk_mode_game: "গেমপ্যাড",
+          pingkalm_desc: "ফোকাস মোড যা অপ্রয়োজনীয় বিঘ্ন দূর করে এবং আপনার মনোযোগ ধরে রাখে।",
+          pingkalm_cta: "PingKalm দেখুন",
+          mirage_desc: "স্পর্শ ছাড়াই জেসচারের মাধ্যমে আপনার ফোন নিয়ন্ত্রণ করুন।",
+          more_title: "আরও আসছে",
+          more_desc: "প্রতিদিনের কাজ সহজ করতে আরও নতুন অ্যাপ তৈরির কাজ চলছে।",
+          more_cta: "যোগাযোগ করুন",
+          about_kicker: "স্টুডিও",
+          about_title: "সম্পর্কে",
+          about_body: "Ogro Labs ঢাকা, বাংলাদেশের একটি স্বাধীন অ্যাপ স্টুডিও। আমরা ছোট ও নির্দিষ্ট লক্ষ্যভিত্তিক অ্যাপ তৈরি করি যা প্রতিদিনের বাস্তব সমস্যার সমাধান করে।",
+          privacy_policy: "গোপনীয়তা নীতি",
+          contact_kicker: "সরাসরি ইমেইল",
+          contact_title: "যোগাযোগ",
+          contact_lead: "সহায়তা, মতামত বা যেকোনো প্রশ্নের জন্য সরাসরি ইমেইল করুন।",
+          contact_send: "ইমেইল পাঠান",
+          contact_copy: "ইমেইল কপি করুন",
+          contact_copied: "কপি হয়েছে",
+          contact_copied_sr: "ইমেইল ঠিকানা ক্লিপবোর্ডে কপি হয়েছে"
         }
       };
 
-      const themeButton = document.getElementById('themeToggle');
-      const menuButton = document.getElementById('menuToggle');
-      const mobilePanel = document.getElementById('mobilePanel');
-      const themeColor = document.querySelector('meta[name="theme-color"]');
-      const themeColors = { light: '#f7f8f5', dark: '#111815' };
+      var root = document.documentElement;
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var themeToggle = document.getElementById('theme-toggle');
+      var mobileToggle = document.getElementById('mobile-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var primaryNav = document.getElementById('primary-nav');
+      var footerNav = document.getElementById('footer-nav');
+      var langGroup = document.getElementById('lang-group');
 
-      function updateThemeControl() {
-        const isDark = root.dataset.theme === 'dark';
-        const key = isDark ? 'themeToLight' : 'themeToDark';
-        const label = translations[root.dataset.lang][key];
-        themeButton.setAttribute('aria-label', label);
-        themeButton.setAttribute('title', label);
-        themeColor.setAttribute('content', themeColors[root.dataset.theme]);
+      var currentLang = root.getAttribute('data-lang') === 'bn' ? 'bn' : 'en';
+      var currentTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+      function updateThemeA11y() {
+        var dict = copy[currentLang];
+        var label = currentTheme === 'dark' ? dict.theme_to_light : dict.theme_to_dark;
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
       }
 
+      function applyTheme(theme, persist) {
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', currentTheme);
+        if (themeMeta) {
+          themeMeta.setAttribute('content', currentTheme === 'dark' ? '#0C0E0D' : '#F9FAF9');
+        }
+        if (persist) {
+          try { localStorage.setItem('ogro_theme', currentTheme); } catch (e) {}
+        }
+        updateThemeA11y();
+      }
+
+      function applyLanguage(lang, persist) {
+        currentLang = lang === 'bn' ? 'bn' : 'en';
+        root.setAttribute('data-lang', currentLang);
+        root.setAttribute('lang', currentLang);
+        if (persist) {
+          try { localStorage.setItem('ogro_lang', currentLang); } catch (e) {}
+        }
+
+        var dict = copy[currentLang];
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        primaryNav.setAttribute('aria-label', dict.nav_aria);
+        mobileMenu.setAttribute('aria-label', dict.mobile_nav_aria);
+        footerNav.setAttribute('aria-label', dict.footer_nav_aria);
+        langGroup.setAttribute('aria-label', dict.lang_aria);
+        mobileToggle.setAttribute('aria-label', dict.menu_aria);
+
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          var active = btn.getAttribute('data-set-lang') === currentLang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        updateThemeA11y();
+      }
+
+      // Initialize state
+      applyTheme(currentTheme, false);
+      applyLanguage(currentLang, false);
+
+      // Theme toggle
+      themeToggle.addEventListener('click', function () {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+      });
+
+      // Respect OS preference changes when user has not explicitly chosen a theme
+      if (window.matchMedia) {
+        var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        var handleSchemeChange = function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem('ogro_theme'); } catch (err) {}
+          if (saved !== 'dark' && saved !== 'light') {
+            applyTheme(e.matches ? 'dark' : 'light', false);
+          }
+        };
+        if (colorSchemeQuery.addEventListener) {
+          colorSchemeQuery.addEventListener('change', handleSchemeChange);
+        }
+      }
+
+      // Language toggle
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-set-lang'), true);
+        });
+      });
+
+      // Mobile menu
       function closeMobileMenu() {
-        mobilePanel.classList.remove('open');
-        mobilePanel.hidden = true;
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', translations[root.dataset.lang].menuOpen);
+        mobileMenu.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
       }
 
-      function setLanguage(language) {
-        const lang = language === 'bn' ? 'bn' : 'en';
-        root.dataset.lang = lang;
-        root.lang = lang;
-        document.querySelectorAll('[data-i18n]').forEach((element) => {
-          const key = element.dataset.i18n;
-          if (translations[lang][key] !== undefined) element.textContent = translations[lang][key];
+      mobileToggle.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          closeMobileMenu();
+          mobileToggle.focus();
+        }
+      });
+
+      // Active navigation state on scroll
+      var navLinks = document.querySelectorAll('.nav-links .nav-link');
+      var sectionIds = ['hero', 'apps', 'about', 'contact'];
+      var sectionNodes = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+      function updateActiveNav() {
+        var y = window.scrollY + 140;
+        var currentId = 'hero';
+        for (var i = 0; i < sectionNodes.length; i++) {
+          if (y >= sectionNodes[i].offsetTop) {
+            currentId = sectionNodes[i].id;
+          }
+        }
+        if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) {
+          currentId = 'contact';
+        }
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
         });
-        document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
-          const key = element.dataset.i18nAria;
-          if (translations[lang][key] !== undefined) element.setAttribute('aria-label', translations[lang][key]);
-        });
-        document.querySelectorAll('[data-i18n-title]').forEach((element) => {
-          const key = element.dataset.i18nTitle;
-          if (translations[lang][key] !== undefined) element.setAttribute('title', translations[lang][key]);
-        });
-        document.querySelectorAll('[data-lang-choice]').forEach((button) => {
-          button.setAttribute('aria-pressed', String(button.dataset.langChoice === lang));
-        });
-        document.title = lang === 'bn' ? 'Ogro Labs — আমরা এমন অ্যাপ তৈরি করি, যা প্রতিদিনের জীবনকে আরও সহজ করে।' : 'Ogro Labs — We build apps that make everyday life easier.';
-        document.querySelector('meta[name="description"]').setAttribute('content', lang === 'bn' ? 'Ogro Labs বাংলাদেশের ঢাকা থেকে পরিচালিত একটি স্বতন্ত্র অ্যাপ স্টুডিও। আমরা প্রতিদিনের জীবনকে আরও সহজ করে এমন অ্যাপ তৈরি করি।' : 'Ogro Labs is an independent app studio from Dhaka, Bangladesh. We build apps that make everyday life easier.');
-        updateThemeControl();
-        try { localStorage.setItem('ogro_lang', lang); } catch (_) {}
       }
 
-      document.querySelectorAll('[data-lang-choice]').forEach((button) => {
-        button.addEventListener('click', () => setLanguage(button.dataset.langChoice));
-      });
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
 
-      themeButton.addEventListener('click', () => {
-        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = nextTheme;
-        updateThemeControl();
-        try { localStorage.setItem('ogro_theme', nextTheme); } catch (_) {}
-      });
+      // Copy email button
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyText = document.getElementById('copy-email-text');
+      var copyAnnounce = document.getElementById('copy-announce');
+      var resetTimer = null;
 
-      menuButton.addEventListener('click', () => {
-        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-        if (isOpen) {
-          closeMobileMenu();
-        } else {
-          mobilePanel.hidden = false;
-          mobilePanel.classList.add('open');
-          menuButton.setAttribute('aria-expanded', 'true');
-          menuButton.setAttribute('aria-label', translations[root.dataset.lang].menuClose);
-        }
-      });
-      mobilePanel.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobileMenu));
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-          closeMobileMenu();
-          menuButton.focus();
-        }
-      });
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 767) closeMobileMenu();
-      });
+      function markCopied() {
+        copyText.textContent = copy[currentLang].contact_copied;
+        copyAnnounce.textContent = copy[currentLang].contact_copied_sr;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyText.textContent = copy[currentLang].contact_copy;
+          copyAnnounce.textContent = '';
+        }, 2000);
+      }
 
-      const sectionLinks = document.querySelectorAll('.desktop-nav a, .mobile-nav-link');
-      const sections = ['home', 'apps', 'about', 'contact'].map((id) => document.getElementById(id));
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            sectionLinks.forEach((link) => {
-              const active = link.getAttribute('href') === '#' + entry.target.id;
-              link.classList.toggle('is-active', active);
-              if (active) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
+      copyBtn.addEventListener('click', function () {
+        var email = 'support@shazid.me';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(markCopied).catch(function () {
+            fallbackCopy(email);
           });
-        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
-        sections.forEach((section) => observer.observe(section));
-      }
+        } else {
+          fallbackCopy(email);
+        }
+      });
 
-      setLanguage(root.dataset.lang);
-      updateThemeControl();
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
     })();
   </script>
 </body>
