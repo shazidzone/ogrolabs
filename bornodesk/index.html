@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BornoDesk by Ogro Labs — turn your Android phone into a keyboard, touchpad and gamepad for your Windows PC, with Bangla phonetic typing. Download the Windows Companion app and get support.">
+  <meta name="theme-color" content="#F9FAF9">
+  <title>BornoDesk — Android PC Remote + Bangla Phonetic Typing | Ogro Labs</title>
+  <link rel="icon" type="image/png" href="../ogro-labs-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var savedTheme = localStorage.getItem('ogro_theme');
+        var theme = 'light';
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+        root.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --brand: #00A878;
+      --brand-hover: #00946A;
+      --brand-ink-on-light: #007A57;
+      --brand-ink-on-dark: #1CC896;
+      --brand-tint: rgba(0, 168, 120, 0.10);
+      --brand-border: rgba(0, 168, 120, 0.28);
+      --bg: #F9FAF9;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F4F3;
+      --surface-hover: #ECEFEE;
+      --text: #111413;
+      --text-secondary: #49524F;
+      --text-muted: #68736F;
+      --accent-text: var(--brand-ink-on-light);
+      --border: rgba(17, 20, 19, 0.09);
+      --border-strong: rgba(17, 20, 19, 0.16);
+      --shadow-sm: 0 1px 2px rgba(17, 20, 19, 0.04);
+      --shadow-md: 0 10px 28px -12px rgba(17, 20, 19, 0.10), 0 1px 2px rgba(17, 20, 19, 0.04);
+      --btn-primary-bg: #111413;
+      --btn-primary-hover: #222826;
+      --btn-primary-text: #FFFFFF;
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-bn: 'Noto Sans Bengali', 'Inter', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container: 1120px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    [data-theme="dark"] {
+      --bg: #0C0E0D;
+      --surface: #131716;
+      --surface-muted: #191E1C;
+      --surface-hover: #202624;
+      --text: #F2F4F3;
+      --text-secondary: #A6B0AC;
+      --text-muted: #7C8783;
+      --accent-text: var(--brand-ink-on-dark);
+      --border: rgba(242, 244, 243, 0.09);
+      --border-strong: rgba(242, 244, 243, 0.17);
+      --shadow-sm: none;
+      --shadow-md: none;
+      --btn-primary-bg: #F2F4F3;
+      --btn-primary-hover: #FFFFFF;
+      --btn-primary-text: #0C0E0D;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-en); font-size: 16px; line-height: 1.65; }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 6px; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-link { padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: .95rem; font-weight: 500; }
+    .nav-link:hover { background: var(--surface-hover); color: var(--text); text-decoration: none; }
+    .control-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer; }
+    .control-btn svg { width: 18px; height: 18px; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; }
+    .eyebrow { display: inline-block; font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-text); background: var(--brand-tint); border: 1px solid var(--brand-border); border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; max-width: 18ch; }
+    .lede { font-size: 1.15rem; color: var(--text-secondary); max-width: 62ch; margin-bottom: 28px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--radius-md); font-weight: 600; font-size: .98rem; border: 1px solid transparent; cursor: pointer; transition: background .15s var(--ease), border-color .15s var(--ease); }
+    .btn:hover { text-decoration: none; }
+    .btn-brand { background: var(--brand); color: #041912; }
+    .btn-brand:hover { background: var(--brand-hover); }
+    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); }
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-hover); }
+    .fine { font-size: .9rem; color: var(--text-muted); }
+    .fine .badge { display: inline-block; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 600; color: var(--text-secondary); }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    h2 { font-size: 1.5rem; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .section-sub { color: var(--text-secondary); margin-bottom: 24px; max-width: 68ch; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--text-secondary); font-size: .95rem; }
+
+    /* Steps */
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; padding-top: 56px; box-shadow: var(--shadow-sm); }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: 16px; left: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #041912; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; }
+    .step h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .step p { color: var(--text-secondary); font-size: .95rem; }
+
+    /* Support */
+    .support-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); }
+    .support-box p { color: var(--text-secondary); max-width: 68ch; }
+    .support-box .contact-email { font-size: 1.15rem; font-weight: 600; }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; margin-top: 24px; }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; }
+    .footer-identity { display: flex; align-items: center; gap: 10px; }
+    .footer-copy { color: var(--text-muted); font-size: .9rem; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .footer-nav a { color: var(--text-secondary); font-size: .92rem; }
+    .footer-nav a:hover { color: var(--text); }
+    .disclaimer { margin-top: 20px; font-size: .85rem; color: var(--text-muted); max-width: 72ch; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand" aria-label="Ogro Labs">
+        <img class="brand-mark" src="../ogro-labs-logo.png" alt="" aria-hidden="true">
+        <span>Ogro Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#apps" class="nav-link">Our Apps</a>
+        <a href="/#about" class="nav-link">About</a>
+        <a href="/#contact" class="nav-link">Contact</a>
+      </nav>
+      <button type="button" class="control-btn" id="theme-toggle" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="hero">
+      <span class="eyebrow">BornoDesk · by Ogro Labs</span>
+      <h1>Your Android phone is your PC remote.</h1>
+      <p class="lede">BornoDesk turns your Android phone into a keyboard, touchpad and gamepad for your Windows PC — with Bangla phonetic typing, file transfer and media control, over Wi-Fi, USB or Bluetooth.</p>
+      <div class="btn-row">
+        <a class="btn btn-brand" href="https://apps.microsoft.com/detail/9P1RF4FKT2SB" target="_blank" rel="noopener">Download for Windows — Microsoft Store</a>
+        <a class="btn btn-primary" href="https://github.com/shazidzone/bornodesk/releases/download/v1.0.2/BornoDesk-Android.apk">Get the Android app (v1.0.2)</a>
+      </div>
+      <p class="fine">Prefer a direct installer? <a href="https://github.com/shazidzone/bornodesk/releases/download/v1.0.0/BornoDeskSetup.exe">Download BornoDeskSetup.exe</a> &nbsp;·&nbsp; <span class="badge">Google Play — Coming Soon</span></p>
+    </div>
+
+    <section aria-label="What BornoDesk does">
+      <h2>One phone, the whole PC.</h2>
+      <p class="section-sub">Everything runs between your phone and your own PC — no account, no cloud in the middle.</p>
+      <div class="grid">
+        <div class="card"><h3>Touchpad &amp; Mouse</h3><p>Laptop-grade touchpad with gestures, scrolling, right-click and drag.</p></div>
+        <div class="card"><h3>Bangla Phonetic Typing</h3><p>Type Bangla on your PC with an offline Avro-style phonetic keyboard.</p></div>
+        <div class="card"><h3>PC Gamepad</h3><p>On-screen controls plus tilt steering for racing and action games.</p></div>
+        <div class="card"><h3>File Transfer</h3><p>Send files between phone and PC at high speed, over your local connection.</p></div>
+        <div class="card"><h3>Media &amp; Volume</h3><p>Control playback and volume from your phone, in real time.</p></div>
+        <div class="card"><h3>Presentation Clicker</h3><p>Advance slides with a laser pointer and timer, straight from your phone.</p></div>
+      </div>
+    </section>
+
+    <section aria-label="Setup guide">
+      <h2>Set up in 3 steps.</h2>
+      <p class="section-sub">Pair once, then connect in seconds whenever you need it.</p>
+      <div class="steps">
+        <div class="step"><h3>Install BornoDesk Companion on Windows PC</h3><p>Get it free from the Microsoft Store, or with the direct .exe installer above.</p></div>
+        <div class="step"><h3>Open BornoDesk on Android</h3><p>Install the Android app and open it on your phone.</p></div>
+        <div class="step"><h3>Scan QR code to connect</h3><p>Scan the QR code shown on your PC to connect over Wi-Fi, USB, or Bluetooth.</p></div>
+      </div>
+    </section>
+
+    <section aria-label="Free usage">
+      <h2>Free to start.</h2>
+      <p class="section-sub">BornoDesk is free for 30 minutes of connected use every day. Watch one short rewarded video to unlock 24 hours of unlimited use — the Windows Companion app is completely free.</p>
+    </section>
+
+    <section aria-label="Support">
+      <h2>Support</h2>
+      <div class="support-box">
+        <p>Questions, a bug to report, or help setting up? Write to us — we answer every mail.</p>
+        <p style="margin-top:12px;"><a class="contact-email" href="mailto:support@shazid.me">support@shazid.me</a></p>
+        <p style="margin-top:12px;">Read the <a href="/bornodesk/privacy">Privacy Policy</a> and the <a href="/bornodesk/privacy#terms">Terms of Service</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-identity">
+        <a href="/" aria-label="Ogro Labs"><img class="brand-mark" style="width:20px;height:20px" src="../ogro-labs-logo.png" alt="" aria-hidden="true"></a>
+        <p class="footer-copy">© 2026 Ogro Labs — Dhaka, Bangladesh</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/#apps">Our Apps</a>
+        <a href="/bornodesk/privacy">Privacy Policy</a>
+        <a href="/bornodesk/privacy#terms">Terms of Service</a>
+        <a href="mailto:support@shazid.me">Support</a>
+      </nav>
+    </div>
+    <div class="container">
+      <p class="disclaimer">BornoDesk is developed by Ogro Labs. Windows is a trademark of Microsoft Corporation. Independent app, not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        try {
+          var root = document.documentElement;
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('ogro_theme', next);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
