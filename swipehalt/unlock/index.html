@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swipehalt — Hard Lock Unlock Request</title>
+<meta name="description" content="Request a Hard Lock unlock PIN for Swipehalt by Ogro Labs.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/ogro-labs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#0A0B10; --bg1:#12151C; --card:#171B24; --border:#262B38;
+    --teal:#4FD1C5; --violet:#A78BFA; --coral:#F27B7B;
+    --text:#F2F4F8; --muted:#9AA3B5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 100%);
+    color:var(--text);
+    font-family:'Inter','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    padding:24px 16px 48px;
+  }
+  .wrap{max-width:640px;margin:0 auto}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--violet));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-name{font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  .brand-sub{color:var(--muted);font-size:.82rem;margin-top:-2px}
+  .lang-toggle{
+    display:flex;background:var(--card);border:1px solid var(--border);
+    border-radius:999px;padding:4px;gap:4px;flex:0 0 auto;
+  }
+  .lang-toggle button{
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font:inherit;font-size:.88rem;font-weight:600;
+    padding:6px 14px;border-radius:999px;transition:all .18s ease;
+  }
+  .lang-toggle button.active{background:linear-gradient(135deg,var(--teal),var(--violet));color:#0A0B10}
+  h1{font-size:clamp(1.55rem,5vw,2.1rem);font-weight:800;line-height:1.25;margin-bottom:8px}
+  .lede{color:var(--muted);font-size:1rem;margin-bottom:22px}
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:22px;margin-bottom:16px;
+  }
+  .card h2{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+  .card .hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}
+  label:first-of-type{margin-top:0}
+  .field-hint{color:var(--muted);font-size:.84rem;font-weight:400;margin-top:2px}
+  input[type="text"], select, textarea{
+    width:100%;background:#10131B;color:var(--text);
+    border:1px solid var(--border);border-radius:14px;
+    padding:13px 14px;font:inherit;font-size:1rem;
+    outline:none;transition:border-color .15s ease, box-shadow .15s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239AA3B5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  textarea{resize:vertical;min-height:96px}
+  input:focus, select:focus, textarea:focus{
+    border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,209,197,.18);
+  }
+  input.invalid, select.invalid, textarea.invalid{
+    border-color:var(--coral);box-shadow:0 0 0 3px rgba(242,123,123,.15);
+  }
+  .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.4px}
+  .field-error{color:var(--coral);font-size:.86rem;margin-top:6px;display:none}
+  .field-error.show{display:block}
+  .char-count{color:var(--muted);font-size:.82rem;text-align:right;margin-top:4px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;
+    padding:15px 20px;border-radius:16px;margin-top:22px;
+    background:linear-gradient(135deg,var(--teal),var(--violet));color:#0A0B10;
+    transition:opacity .15s ease, transform .1s ease;
+  }
+  .btn:hover{opacity:.93}
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-secondary{
+    width:auto;margin-top:12px;padding:10px 18px;font-size:.92rem;border-radius:12px;
+    background:transparent;color:var(--teal);border:1px solid var(--teal);
+  }
+  .btn-secondary:hover{background:rgba(79,209,197,.08);opacity:1}
+  .spinner{
+    width:18px;height:18px;border-radius:50%;flex:0 0 auto;
+    border:2.5px solid rgba(10,11,16,.3);border-top-color:#0A0B10;
+    animation:spin .7s linear infinite;display:none;
+  }
+  .btn.loading .spinner{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .status{
+    border-radius:16px;padding:16px 18px;margin-top:18px;font-size:.96rem;display:none;
+  }
+  .status.show{display:block}
+  .status.success{background:rgba(79,209,197,.1);border:1px solid var(--teal);color:var(--text)}
+  .status.error{background:rgba(242,123,123,.1);border:1px solid var(--coral);color:var(--text)}
+  .status strong{display:block;margin-bottom:4px}
+  .extract-msg{font-size:.9rem;margin-top:10px;display:none}
+  .extract-msg.ok{color:var(--teal);display:block}
+  .extract-msg.fail{color:var(--coral);display:block}
+  footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:28px;line-height:1.8}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0A0B10" stroke-width="2.6" stroke-linecap="round">
+          <line x1="9" y1="5" x2="9" y2="19"></line>
+          <line x1="15" y1="5" x2="15" y2="19"></line>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Swipehalt</span>
+        <div class="brand-sub">Ogro Labs</div>
+      </span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="lang-en" class="active">EN</button>
+      <button type="button" id="lang-bn">বাংলা</button>
+    </div>
+  </div>
+
+  <h1 data-i18n="title">Hard Lock Unlock Request</h1>
+  <p class="lede" data-i18n="lede">Fill in your request below. If you opened this page from the Swipehalt app, your details are already filled in.</p>
+
+  <section class="card">
+    <h2 data-i18n="pasteTitle">Paste copied request</h2>
+    <p class="hint" data-i18n="pasteHint">Copied your request from the app instead? Paste it here and we will fill the form for you.</p>
+    <textarea id="pasteBox" rows="3" data-i18n-ph="pastePh" placeholder="Paste the text copied from Swipehalt here…"></textarea>
+    <button type="button" class="btn btn-secondary" id="extractBtn" data-i18n="extractBtn">Extract details</button>
+    <p class="extract-msg" id="extractMsg"></p>
+  </section>
+
+  <form class="card" id="unlockForm" novalidate>
+    <label for="installId"><span data-i18n="fInstallId">Install ID</span>
+      <div class="field-hint" data-i18n="fInstallIdHint">16 characters, from the app</div>
+    </label>
+    <input type="text" id="installId" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0123456789abcdef">
+    <p class="field-error" id="err-installId"></p>
+
+    <label for="requestCode"><span data-i18n="fCode">Request Code</span>
+      <div class="field-hint" data-i18n="fCodeHint">Format: SH-NNNN-CC</div>
+    </label>
+    <input type="text" id="requestCode" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SH-4928-KY">
+    <p class="field-error" id="err-requestCode"></p>
+
+    <label for="action" data-i18n="fAction">Unlock Action</label>
+    <select id="action">
+      <option value="" data-i18n="actionPh">Choose an action…</option>
+      <option value="UNLOCK_RELIEF_30M" data-i18n="actionRelief">30-minute emergency relief</option>
+      <option value="UNLOCK_END_LOCK" data-i18n="actionEnd">End Hard Lock</option>
+    </select>
+    <p class="field-error" id="err-action"></p>
+
+    <label for="contact"><span data-i18n="fContact">Where should we send your 6-digit PIN?</span>
+      <div class="field-hint" data-i18n="fContactHint">Email or WhatsApp/Telegram contact</div>
+    </label>
+    <input type="text" id="contact" autocomplete="email" data-i18n-ph="contactPh" placeholder="you@example.com or +8801…">
+    <p class="field-error" id="err-contact"></p>
+
+    <label for="reason"><span data-i18n="fReason">Why do you need to unlock right now?</span>
+      <div class="field-hint" data-i18n="fReasonHint">At least 15 characters — take a breath and be honest.</div>
+    </label>
+    <textarea id="reason" rows="4"></textarea>
+    <div class="char-count"><span id="reasonCount">0</span> / 15+</div>
+    <p class="field-error" id="err-reason"></p>
+
+    <button type="submit" class="btn" id="submitBtn">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="submitLabel" data-i18n="submit">Send unlock request</span>
+    </button>
+
+    <div class="status" id="statusBox" role="status" aria-live="polite"></div>
+  </form>
+
+  <footer>
+    © 2026 Ogro Labs · Swipehalt<br>
+    <a href="../privacy/" data-i18n="fPrivacy">Privacy Policy</a> · <a href="mailto:support@shazid.me">support@shazid.me</a>
+  </footer>
+
+</div>
+
+<script>
+const ENDPOINT = 'https://shazid.me/api/swipehalt-unlock';
+const INSTALL_ID_RE = /^[0-9a-f]{16}$/i;
+const REQUEST_CODE_RE = /^SH-\d{4}-[0-9A-HJKMNP-TV-Z]{2}$/i;
+const ACTIONS = ['UNLOCK_RELIEF_30M', 'UNLOCK_END_LOCK'];
+
+const I18N = {
+  en: {
+    title: "Hard Lock Unlock Request",
+    lede: "Fill in your request below. If you opened this page from the Swipehalt app, your details are already filled in.",
+    pasteTitle: "Paste copied request",
+    pasteHint: "Copied your request from the app instead? Paste it here and we will fill the form for you.",
+    pastePh: "Paste the text copied from Swipehalt here…",
+    extractBtn: "Extract details",
+    extractOk: "Details extracted and filled in below.",
+    extractFail: "Could not find request details in that text. Please fill the form manually.",
+    fInstallId: "Install ID",
+    fInstallIdHint: "16 characters, from the app",
+    fCode: "Request Code",
+    fCodeHint: "Format: SH-NNNN-CC",
+    fAction: "Unlock Action",
+    actionPh: "Choose an action…",
+    actionRelief: "30-minute emergency relief",
+    actionEnd: "End Hard Lock",
+    fContact: "Where should we send your 6-digit PIN?",
+    fContactHint: "Email or WhatsApp/Telegram contact",
+    contactPh: "you@example.com or +8801…",
+    fReason: "Why do you need to unlock right now?",
+    fReasonHint: "At least 15 characters — take a breath and be honest.",
+    submit: "Send unlock request",
+    sending: "Sending…",
+    successTitle: "Request sent",
+    successBody: "Request sent. Your code expires 2 hours after creation in the app. Once approved, enter the 6-digit PIN inside Swipehalt → Apps → Hard Lock → Request Web Unlock.",
+    errorGeneric: "Something went wrong and your request was not sent. Please check your connection and try again.",
+    errInstallId: "Enter your 16-character Install ID (letters a–f and numbers).",
+    errCode: "Enter a valid request code, like SH-4928-KY.",
+    errAction: "Please choose an unlock action.",
+    errContact: "Please tell us where to send your PIN.",
+    errReason: "Please write at least 15 characters.",
+    fPrivacy: "Privacy Policy"
+  },
+  bn: {
+    title: "Hard Lock আনলক অনুরোধ",
+    lede: "নিচে আপনার অনুরোধ পূরণ করুন। Swipehalt অ্যাপ থেকে এই পেজ খুলে থাকলে আপনার তথ্য আগেই পূরণ করা আছে।",
+    pasteTitle: "কপি করা অনুরোধ পেস্ট করুন",
+    pasteHint: "অ্যাপ থেকে অনুরোধ কপি করে এনেছেন? এখানে পেস্ট করুন, আমরা ফর্মটি পূরণ করে দেবো।",
+    pastePh: "Swipehalt থেকে কপি করা লেখা এখানে পেস্ট করুন…",
+    extractBtn: "তথ্য বের করুন",
+    extractOk: "তথ্য বের করে নিচে পূরণ করা হয়েছে।",
+    extractFail: "ওই লেখায় অনুরোধের তথ্য পাওয়া যায়নি। অনুগ্রহ করে ফর্মটি নিজে পূরণ করুন।",
+    fInstallId: "Install ID",
+    fInstallIdHint: "১৬ অক্ষর, অ্যাপ থেকে",
+    fCode: "রিকোয়েস্ট কোড",
+    fCodeHint: "ফরম্যাট: SH-NNNN-CC",
+    fAction: "আনলক অ্যাকশন",
+    actionPh: "একটি অ্যাকশন বেছে নিন…",
+    actionRelief: "৩০ মিনিটের জরুরি ছাড়",
+    actionEnd: "Hard Lock শেষ করুন",
+    fContact: "আপনার ৬-সংখ্যার PIN কোথায় পাঠাবো?",
+    fContactHint: "ইমেইল অথবা WhatsApp/Telegram যোগাযোগ",
+    contactPh: "you@example.com অথবা +8801…",
+    fReason: "এই মুহূর্তে আনলক কেন দরকার?",
+    fReasonHint: "কমপক্ষে ১৫ অক্ষর — একটু শ্বাস নিন, সৎভাবে লিখুন।",
+    submit: "আনলক অনুরোধ পাঠান",
+    sending: "পাঠানো হচ্ছে…",
+    successTitle: "অনুরোধ পাঠানো হয়েছে",
+    successBody: "অনুরোধ পাঠানো হয়েছে। অ্যাপে তৈরি হওয়ার ২ ঘণ্টা পর আপনার কোডের মেয়াদ শেষ হবে। অনুমোদন পেলে Swipehalt → Apps → Hard Lock → Request Web Unlock-এ গিয়ে ৬-সংখ্যার PIN দিন।",
+    errorGeneric: "কিছু একটা সমস্যা হয়েছে, আপনার অনুরোধ পাঠানো যায়নি। অনুগ্রহ করে সংযোগ দেখে আবার চেষ্টা করুন।",
+    errInstallId: "আপনার ১৬ অক্ষরের Install ID দিন (a–f অক্ষর ও সংখ্যা)।",
+    errCode: "সঠিক রিকোয়েস্ট কোড দিন, যেমন SH-4928-KY।",
+    errAction: "অনুগ্রহ করে একটি আনলক অ্যাকশন বেছে নিন।",
+    errContact: "অনুগ্রহ করে জানান PIN কোথায় পাঠাবো।",
+    errReason: "অনুগ্রহ করে কমপক্ষে ১৫ অক্ষর লিখুন।",
+    fPrivacy: "গোপনীয়তা নীতি"
+  }
+};
+
+let lang = 'en';
+const $ = id => document.getElementById(id);
+const t = key => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+function applyLang(next){
+  lang = next === 'bn' ? 'bn' : 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (I18N[lang][key] !== undefined) el.textContent = I18N[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (I18N[lang][key] !== undefined) el.placeholder = I18N[lang][key];
+  });
+  $('lang-en').classList.toggle('active', lang === 'en');
+  $('lang-bn').classList.toggle('active', lang === 'bn');
+  try { localStorage.setItem('swipehalt-lang', lang); } catch (e) {}
+}
+
+$('lang-en').addEventListener('click', () => applyLang('en'));
+$('lang-bn').addEventListener('click', () => applyLang('bn'));
+
+// --- Auto-fill from URL query parameters (opened from the app) ---
+function fillFromParams(){
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id') || params.get('installId');
+  const code = params.get('code');
+  const action = params.get('action');
+  if (id && INSTALL_ID_RE.test(id.trim())) {
+    $('installId').value = id.trim().toLowerCase();
+  }
+  if (code && code.trim()) {
+    $('requestCode').value = code.trim().toUpperCase();
+  }
+  if (action && ACTIONS.includes(action.trim().toUpperCase())) {
+    $('action').value = action.trim().toUpperCase();
+  }
+}
+
+// --- "Paste copied request" helper ---
+function extractFromText(text){
+  let found = false;
+  const codeMatch = text.match(/SH-\d{4}-[0-9A-HJKMNP-TV-Z]{2}/i);
+  if (codeMatch) {
+    $('requestCode').value = codeMatch[0].toUpperCase();
+    found = true;
+  }
+  const actionMatch = text.match(/UNLOCK_RELIEF_30M|UNLOCK_END_LOCK/i);
+  if (actionMatch) {
+    $('action').value = actionMatch[0].toUpperCase();
+    found = true;
+  }
+  const idMatch = text.match(/\b[0-9a-f]{16}\b/i);
+  if (idMatch) {
+    $('installId').value = idMatch[0].toLowerCase();
+    found = true;
+  }
+  return found;
+}
+
+function runExtract(){
+  const msg = $('extractMsg');
+  const ok = extractFromText($('pasteBox').value || '');
+  msg.textContent = ok ? t('extractOk') : t('extractFail');
+  msg.className = 'extract-msg ' + (ok ? 'ok' : 'fail');
+  if (ok) clearFieldErrors();
+}
+
+$('extractBtn').addEventListener('click', runExtract);
+$('pasteBox').addEventListener('paste', () => setTimeout(runExtract, 0));
+
+// --- Validation ---
+function setFieldError(fieldId, message){
+  const input = $(fieldId);
+  const err = $('err-' + fieldId);
+  if (message) {
+    input.classList.add('invalid');
+    err.textContent = message;
+    err.classList.add('show');
+  } else {
+    input.classList.remove('invalid');
+    err.textContent = '';
+    err.classList.remove('show');
+  }
+}
+
+function clearFieldErrors(){
+  ['installId', 'requestCode', 'action', 'contact', 'reason'].forEach(id => setFieldError(id, ''));
+}
+
+function validate(){
+  const installId = $('installId').value.trim().toLowerCase();
+  const code = $('requestCode').value.trim().toUpperCase();
+  const action = $('action').value;
+  const contact = $('contact').value.trim();
+  const reason = $('reason').value.trim();
+  let valid = true;
+
+  if (!INSTALL_ID_RE.test(installId)) { setFieldError('installId', t('errInstallId')); valid = false; }
+  else setFieldError('installId', '');
+
+  if (!REQUEST_CODE_RE.test(code)) { setFieldError('requestCode', t('errCode')); valid = false; }
+  else setFieldError('requestCode', '');
+
+  if (!ACTIONS.includes(action)) { setFieldError('action', t('errAction')); valid = false; }
+  else setFieldError('action', '');
+
+  if (contact.length < 3) { setFieldError('contact', t('errContact')); valid = false; }
+  else setFieldError('contact', '');
+
+  if (reason.length < 15) { setFieldError('reason', t('errReason')); valid = false; }
+  else setFieldError('reason', '');
+
+  return valid ? { installId, code, action, contact, reason } : null;
+}
+
+$('reason').addEventListener('input', () => {
+  $('reasonCount').textContent = String($('reason').value.trim().length);
+});
+$('requestCode').addEventListener('input', e => {
+  e.target.value = e.target.value.toUpperCase();
+});
+
+// --- Submission ---
+function setLoading(loading){
+  const btn = $('submitBtn');
+  btn.disabled = loading;
+  btn.classList.toggle('loading', loading);
+  $('submitLabel').textContent = loading ? t('sending') : t('submit');
+}
+
+function showStatus(kind, title, body){
+  const box = $('statusBox');
+  box.className = 'status show ' + kind;
+  box.innerHTML = '';
+  const strong = document.createElement('strong');
+  strong.textContent = title;
+  box.appendChild(strong);
+  box.appendChild(document.createTextNode(body));
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+$('unlockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = validate();
+  if (!payload) return;
+
+  setLoading(true);
+  $('statusBox').className = 'status';
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      showStatus('success', t('successTitle'), t('successBody'));
+      $('unlockForm').reset();
+      $('reasonCount').textContent = '0';
+    } else {
+      showStatus('error', '⚠', (data && data.error) || t('errorGeneric'));
+    }
+  } catch (err) {
+    showStatus('error', '⚠', t('errorGeneric'));
+  } finally {
+    setLoading(false);
+  }
+});
+
+// --- Init ---
+let saved = 'en';
+try { saved = localStorage.getItem('swipehalt-lang') || 'en'; } catch (e) {}
+applyLang(saved);
+fillFromParams();
+</script>
+</body>
+</html>
