@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swipehalt Admin — Ogro Labs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/ogro-labs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#0A0B10; --bg1:#12151C; --card:#171B24; --border:#262B38;
+    --teal:#4FD1C5; --violet:#A78BFA; --coral:#F27B7B;
+    --text:#F2F4F8; --muted:#9AA3B5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 100%);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    line-height:1.6;min-height:100vh;padding:24px 16px 56px;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--violet));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-name{font-weight:800;font-size:1.15rem}
+  .brand-sub{color:var(--muted);font-size:.82rem;margin-top:-2px}
+  h1{font-size:1.6rem;font-weight:800;margin-bottom:6px}
+  .lede{color:var(--muted);margin-bottom:22px;font-size:.98rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px}
+  .card h2{font-size:1.08rem;font-weight:700;margin-bottom:6px}
+  .card .hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  label{display:block;font-weight:600;font-size:.93rem;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .field-hint{color:var(--muted);font-size:.83rem;font-weight:400;margin-top:2px}
+  input[type="text"], input[type="password"], select, textarea{
+    width:100%;background:#10131B;color:var(--text);
+    border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px;font:inherit;font-size:.98rem;outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239AA3B5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  input:focus, select:focus, textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,209,197,.18)}
+  .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.3px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.95rem;
+    padding:12px 18px;border-radius:14px;margin-top:16px;
+    background:linear-gradient(135deg,var(--teal),var(--violet));color:#0A0B10;
+    transition:opacity .15s ease;
+  }
+  .btn:hover{opacity:.93}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+  .btn-ghost:hover{background:rgba(79,209,197,.08);opacity:1}
+  .btn-approve{background:var(--teal);color:#0A0B10;margin-top:0;padding:10px 16px}
+  .btn-reject{background:transparent;color:var(--coral);border:1px solid var(--coral);margin-top:0;padding:10px 16px}
+  .btn-reject:hover{background:rgba(242,123,123,.08);opacity:1}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .status-line{font-size:.9rem;margin-top:12px;display:none}
+  .status-line.ok{color:var(--teal);display:block}
+  .status-line.err{color:var(--coral);display:block}
+  .pill{
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.4px;
+    border-radius:999px;padding:2px 10px;text-transform:uppercase;vertical-align:middle;
+  }
+  .pill.pending{background:rgba(167,139,250,.16);color:var(--violet);border:1px solid var(--violet)}
+  .pill.approved{background:rgba(79,209,197,.14);color:var(--teal);border:1px solid var(--teal)}
+  .pill.rejected{background:rgba(242,123,123,.12);color:var(--coral);border:1px solid var(--coral)}
+  .pill.warn{background:rgba(242,123,123,.12);color:var(--coral);border:1px solid var(--coral);text-transform:none;letter-spacing:0}
+  .req{
+    background:#10131B;border:1px solid var(--border);border-radius:16px;
+    padding:16px;margin-bottom:12px;
+  }
+  .req-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .req-code{font-weight:800;font-size:1.05rem}
+  .req-meta{color:var(--muted);font-size:.88rem;line-height:1.7;word-break:break-word}
+  .req-meta strong{color:var(--text)}
+  .req-reason{color:#D7DCE6;margin:8px 0 12px;white-space:pre-wrap;word-break:break-word}
+  .req-result{font-size:.92rem;margin-top:10px;display:none}
+  .req-result.ok{color:var(--teal);display:block}
+  .req-result.err{color:var(--coral);display:block}
+  .pin-big{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:800;letter-spacing:6px;color:var(--teal)}
+  .toggle-row{display:flex;align-items:center;gap:12px;margin-top:16px}
+  .toggle-row input{width:20px;height:20px;accent-color:var(--teal)}
+  .hidden{display:none !important}
+  .empty{color:var(--muted);text-align:center;padding:18px 0}
+  footer{color:var(--muted);font-size:.86rem;text-align:center;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0A0B10" stroke-width="2.6" stroke-linecap="round">
+          <line x1="9" y1="5" x2="9" y2="19"></line>
+          <line x1="15" y1="5" x2="15" y2="19"></line>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Swipehalt Admin</span>
+        <div class="brand-sub">Ogro Labs · Hard Lock unlock</div>
+      </span>
+    </div>
+    <button type="button" class="btn btn-ghost hidden" id="logoutBtn" style="margin-top:0">Log out</button>
+  </div>
+
+  <!-- Login -->
+  <section class="card" id="loginCard">
+    <h2>Admin login</h2>
+    <p class="hint">Enter the admin password to manage unlock requests.</p>
+    <label for="adminPassword">Admin password</label>
+    <input type="password" id="adminPassword" autocomplete="current-password" placeholder="••••••••">
+    <button type="button" class="btn" id="loginBtn">Log in</button>
+    <p class="status-line" id="loginMsg"></p>
+  </section>
+
+  <div id="adminPanel" class="hidden">
+    <h1>Unlock requests</h1>
+    <p class="lede">Approve or reject Hard Lock unlock requests. Approving computes the PIN on the server and emails it to the user from support@shazid.me.</p>
+
+    <!-- Requests queue -->
+    <section class="card">
+      <div class="btn-row" style="justify-content:space-between">
+        <h2 style="margin-bottom:0">Pending &amp; recent requests</h2>
+        <button type="button" class="btn btn-ghost" id="refreshBtn" style="margin-top:0">Refresh</button>
+      </div>
+      <div id="requestList" style="margin-top:16px"></div>
+      <p class="status-line" id="listMsg"></p>
+    </section>
+
+    <!-- Settings -->
+    <section class="card">
+      <h2>Telegram &amp; secret settings</h2>
+      <p class="hint" id="settingsStatus">Loading status…</p>
+
+      <label for="setBotToken">Telegram Bot Token
+        <div class="field-hint">Leave blank to keep the current token. Stored server-side only.</div>
+      </label>
+      <input type="password" id="setBotToken" autocomplete="off" placeholder="123456:ABC-DEF…">
+
+      <label for="setChatId">Admin Chat ID
+        <div class="field-hint">Your Telegram chat ID — Approve/Reject buttons are only honored from this chat.</div>
+      </label>
+      <input type="text" id="setChatId" class="mono" autocomplete="off" placeholder="e.g. 123456789">
+
+      <label for="setAppSecret">App Secret (hardLockSecretHex)
+        <div class="field-hint">64+ hex chars, must match the Android app. Stored server-side only, never shown again. Leave blank to keep current.</div>
+      </label>
+      <input type="password" id="setAppSecret" class="mono" autocomplete="off" placeholder="64+ hex characters">
+
+      <div class="toggle-row">
+        <input type="checkbox" id="setStrict">
+        <label for="setStrict" style="margin:0">Strict check-char rejection
+          <div class="field-hint">On: forged/invalid codes are rejected at submit. Off: flagged for manual review. Turn on only after a real app code passes.</div>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="saveSettingsBtn">Save settings</button>
+        <button type="button" class="btn btn-ghost" id="registerWebhookBtn">Register Webhook &amp; Send Test Message</button>
+      </div>
+      <p class="status-line" id="settingsMsg"></p>
+    </section>
+
+    <!-- Manual PIN generator -->
+    <section class="card">
+      <h2>Manual PIN fallback generator</h2>
+      <p class="hint">Generate a PIN manually if an offline PIN is ever needed. Computed on the server; nothing is stored.</p>
+
+      <label for="manInstallId">Install ID</label>
+      <input type="text" id="manInstallId" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0123456789abcdef">
+
+      <label for="manCode">Request Code</label>
+      <input type="text" id="manCode" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SH-4928-KY">
+
+      <label for="manAction">Unlock Action</label>
+      <select id="manAction">
+        <option value="UNLOCK_RELIEF_30M">30-minute emergency relief</option>
+        <option value="UNLOCK_END_LOCK">End Hard Lock</option>
+      </select>
+
+      <button type="button" class="btn" id="manualPinBtn">Generate PIN</button>
+      <div id="manualResult" style="margin-top:16px"></div>
+      <p class="status-line" id="manualMsg"></p>
+    </section>
+  </div>
+
+  <footer>© 2026 Ogro Labs · Swipehalt Admin</footer>
+</div>
+
+<script>
+const API = 'https://shazid.me/api/swipehalt-admin';
+const $ = id => document.getElementById(id);
+let adminToken = '';
+try { adminToken = sessionStorage.getItem('swipehalt-admin-token') || ''; } catch (e) {}
+
+async function api(payload){
+  const res = await fetch(API, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + adminToken
+    },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json().catch(() => ({}));
+  return { status: res.status, data };
+}
+
+function showMsg(id, text, ok){
+  const el = $(id);
+  el.textContent = text;
+  el.className = 'status-line ' + (ok ? 'ok' : 'err');
+}
+
+function esc(s){
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function actionLabel(a){
+  return a === 'UNLOCK_RELIEF_30M' ? '30-minute emergency relief'
+       : a === 'UNLOCK_END_LOCK' ? 'End Hard Lock' : a;
+}
+
+function fmtTime(ts){
+  if (!ts) return '—';
+  return new Date(ts).toLocaleString('en-GB', { hour12: true });
+}
+
+// --- Login / logout ---
+async function tryLogin(token){
+  adminToken = token;
+  const { status, data } = await api({ action: 'list' });
+  if (status === 200 && data.ok) {
+    try { sessionStorage.setItem('swipehalt-admin-token', adminToken); } catch (e) {}
+    $('loginCard').classList.add('hidden');
+    $('adminPanel').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    renderAll(data);
+    return true;
+  }
+  adminToken = '';
+  return false;
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  const pw = $('adminPassword').value;
+  if (!pw) { showMsg('loginMsg', 'Enter the admin password.', false); return; }
+  $('loginBtn').disabled = true;
+  const ok = await tryLogin(pw);
+  $('loginBtn').disabled = false;
+  if (!ok) showMsg('loginMsg', 'Invalid admin password (or admin not configured on server).', false);
+});
+$('adminPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') $('loginBtn').click();
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  adminToken = '';
+  try { sessionStorage.removeItem('swipehalt-admin-token'); } catch (e) {}
+  $('adminPanel').classList.add('hidden');
+  $('logoutBtn').classList.add('hidden');
+  $('loginCard').classList.remove('hidden');
+  $('adminPassword').value = '';
+});
+
+// --- Rendering ---
+function renderSettings(s){
+  const parts = [
+    'Bot token: ' + (s.hasBotToken ? '✅ configured' : '❌ missing'),
+    'Admin chat: ' + (s.chatId ? '✅ ' + s.chatId : '❌ missing'),
+    'App secret: ' + (s.hasAppSecret ? '✅ configured (' + s.secretSource + ')' : '❌ NOT configured — approvals blocked'),
+    'Strict check-chars: ' + (s.strictCheckChars ? 'ON' : 'off (flag only)'),
+    'Webhook: ' + (s.webhookRegisteredAt ? '✅ registered ' + fmtTime(s.webhookRegisteredAt) : '❌ not registered yet')
+  ];
+  $('settingsStatus').textContent = parts.join(' · ');
+  if (s.chatId && !$('setChatId').value) $('setChatId').value = s.chatId;
+  $('setStrict').checked = Boolean(s.strictCheckChars);
+}
+
+function renderRequests(requests){
+  const list = $('requestList');
+  if (!requests || requests.length === 0) {
+    list.innerHTML = '<p class="empty">No unlock requests yet.</p>';
+    return;
+  }
+  const sorted = [...requests].sort((a, b) => {
+    const rank = r => r.status === 'PENDING' ? 0 : 1;
+    return rank(a) - rank(b) || b.createdAt - a.createdAt;
+  });
+  list.innerHTML = sorted.map(r => {
+    const pill = '<span class="pill ' + r.status.toLowerCase() + '">' + r.status + '</span>';
+    const warn = r.checkChars === 'invalid'
+      ? ' <span class="pill warn">⚠ check chars mismatch</span>'
+      : r.checkChars === 'unchecked'
+        ? ' <span class="pill warn">⚠ code unverified</span>' : '';
+    const decided = r.decidedAt
+      ? '<br>Decided: ' + esc(fmtTime(r.decidedAt)) + ' via ' + esc(r.decidedVia || '—') +
+        (r.status === 'APPROVED' ? ' · PIN email: ' + (r.emailSent ? '✅ sent' : '❌ failed' + (r.emailError ? ' (' + esc(r.emailError) + ')' : '')) : '')
+      : '';
+    const buttons = r.status === 'PENDING'
+      ? '<div class="btn-row">' +
+          '<button type="button" class="btn btn-approve" data-decide="approve" data-id="' + esc(r.requestId) + '">✅ Approve &amp; Send PIN</button>' +
+          '<button type="button" class="btn btn-reject" data-decide="reject" data-id="' + esc(r.requestId) + '">❌ Reject</button>' +
+        '</div>'
+      : '';
+    return '<div class="req" id="req-' + esc(r.requestId) + '">' +
+      '<div class="req-head"><span class="req-code mono">' + esc(r.code) + '</span><span>' + pill + warn + '</span></div>' +
+      '<div class="req-meta">' +
+        '<strong>Action:</strong> ' + esc(actionLabel(r.action)) + ' (' + esc(r.action) + ')<br>' +
+        '<strong>Install ID:</strong> <span class="mono">' + esc(r.installId) + '</span><br>' +
+        '<strong>User email:</strong> ' + esc(r.userEmail) + '<br>' +
+        '<strong>Received:</strong> ' + esc(fmtTime(r.createdAt)) + decided +
+      '</div>' +
+      '<p class="req-reason">' + esc(r.reason) + '</p>' +
+      buttons +
+      '<p class="req-result" id="result-' + esc(r.requestId) + '"></p>' +
+    '</div>';
+  }).join('');
+
+  list.querySelectorAll('[data-decide]').forEach(btn => {
+    btn.addEventListener('click', () => decide(btn.getAttribute('data-id'), btn.getAttribute('data-decide'), btn));
+  });
+}
+
+function renderAll(data){
+  renderSettings(data.settings || {});
+  renderRequests(data.requests || []);
+}
+
+async function refresh(){
+  const { status, data } = await api({ action: 'list' });
+  if (status === 200 && data.ok) {
+    renderAll(data);
+    showMsg('listMsg', 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour12: true }) + '.', true);
+  } else {
+    showMsg('listMsg', (data && data.error) || 'Could not load requests.', false);
+  }
+}
+$('refreshBtn').addEventListener('click', refresh);
+
+// --- Approve / Reject ---
+async function decide(requestId, decision, btn){
+  const card = $('req-' + requestId);
+  card.querySelectorAll('button').forEach(b => b.disabled = true);
+  const resultEl = $('result-' + requestId);
+  const { data } = await api({ action: decision, requestId });
+  if (data.ok && data.status === 'APPROVED') {
+    resultEl.className = 'req-result ok';
+    resultEl.innerHTML = data.emailSent
+      ? '✅ Approved — PIN emailed to the user.'
+      : '✅ Approved — PIN email failed' + (data.emailError ? ' (' + esc(data.emailError) + ')' : '') +
+        '. Forward manually: <span class="pin-big">' + esc(data.pin || '') + '</span>';
+  } else if (data.ok && data.status === 'REJECTED') {
+    resultEl.className = 'req-result ok';
+    resultEl.textContent = '❌ Rejected.';
+  } else {
+    resultEl.className = 'req-result err';
+    resultEl.textContent = '⚠ ' + ((data && data.error) || 'Action failed.');
+    card.querySelectorAll('button').forEach(b => b.disabled = false);
+    return;
+  }
+  setTimeout(refresh, 1200);
+}
+
+// --- Settings ---
+$('saveSettingsBtn').addEventListener('click', async () => {
+  const payload = {
+    action: 'saveSettings',
+    botToken: $('setBotToken').value.trim(),
+    chatId: $('setChatId').value.trim(),
+    appSecret: $('setAppSecret').value.trim(),
+    strictCheckChars: $('setStrict').checked
+  };
+  $('saveSettingsBtn').disabled = true;
+  const { data } = await api(payload);
+  $('saveSettingsBtn').disabled = false;
+  if (data.ok) {
+    $('setBotToken').value = '';
+    $('setAppSecret').value = '';
+    renderSettings(data.settings || {});
+    showMsg('settingsMsg', '✅ Settings saved.', true);
+  } else {
+    showMsg('settingsMsg', '⚠ ' + ((data && data.error) || 'Could not save settings.'), false);
+  }
+});
+
+$('registerWebhookBtn').addEventListener('click', async () => {
+  $('registerWebhookBtn').disabled = true;
+  const { data } = await api({ action: 'registerWebhook' });
+  $('registerWebhookBtn').disabled = false;
+  if (data.ok) {
+    showMsg('settingsMsg', '✅ Webhook registered' + (data.testSent ? ' — test message sent to your Telegram.' : ' (test message could not be sent).'), true);
+    refresh();
+  } else {
+    showMsg('settingsMsg', '⚠ ' + ((data && data.error) || 'Webhook registration failed.'), false);
+  }
+});
+
+// --- Manual PIN generator ---
+$('manualPinBtn').addEventListener('click', async () => {
+  const payload = {
+    action: 'manualPin',
+    installId: $('manInstallId').value.trim(),
+    code: $('manCode').value.trim(),
+    pinAction: $('manAction').value
+  };
+  $('manualPinBtn').disabled = true;
+  const { data } = await api(payload);
+  $('manualPinBtn').disabled = false;
+  if (data.ok) {
+    $('manualResult').innerHTML =
+      '<div class="pin-big">' + esc(data.pin) + '</div>' +
+      '<p class="field-hint" style="margin-top:6px">Check chars: ' +
+      (data.checkCharsValid ? '✅ valid code' : '⚠️ do NOT match — possible forged/typo code') + '</p>';
+    showMsg('manualMsg', '', true);
+    $('manualMsg').className = 'status-line';
+  } else {
+    $('manualResult').innerHTML = '';
+    showMsg('manualMsg', '⚠ ' + ((data && data.error) || 'Could not generate PIN.'), false);
+  }
+});
+$('manCode').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase(); });
+
+// --- Init: restore session ---
+if (adminToken) {
+  tryLogin(adminToken).then(ok => {
+    if (!ok) { try { sessionStorage.removeItem('swipehalt-admin-token'); } catch (e) {} }
+  });
+}
+</script>
+</body>
+</html>

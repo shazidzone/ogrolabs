@@ -54,10 +54,26 @@
   }
   .card h2{font-size:1.05rem;font-weight:700;margin-bottom:6px}
   .card .hint{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .summary-head h2{margin-bottom:0}
+  .edit-toggle{
+    border:1px solid var(--border);background:transparent;color:var(--teal);
+    font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+    padding:6px 12px;border-radius:999px;flex:0 0 auto;
+  }
+  .edit-toggle:hover{border-color:var(--teal)}
+  .summary-rows{display:grid;gap:12px}
+  .summary-row{
+    background:#10131B;border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px;
+  }
+  .summary-row .k{color:var(--muted);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+  .summary-row .v{font-weight:700;margin-top:2px;word-break:break-all}
+  .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.4px}
   label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}
   label:first-of-type{margin-top:0}
   .field-hint{color:var(--muted);font-size:.84rem;font-weight:400;margin-top:2px}
-  input[type="text"], select, textarea{
+  input[type="text"], input[type="email"], select, textarea{
     width:100%;background:#10131B;color:var(--text);
     border:1px solid var(--border);border-radius:14px;
     padding:13px 14px;font:inherit;font-size:1rem;
@@ -75,7 +91,6 @@
   input.invalid, select.invalid, textarea.invalid{
     border-color:var(--coral);box-shadow:0 0 0 3px rgba(242,123,123,.15);
   }
-  .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.4px}
   .field-error{color:var(--coral);font-size:.86rem;margin-top:6px;display:none}
   .field-error.show{display:block}
   .char-count{color:var(--muted);font-size:.82rem;text-align:right;margin-top:4px}
@@ -111,6 +126,7 @@
   .extract-msg{font-size:.9rem;margin-top:10px;display:none}
   .extract-msg.ok{color:var(--teal);display:block}
   .extract-msg.fail{color:var(--coral);display:block}
+  .hidden{display:none !important}
   footer{color:var(--muted);font-size:.88rem;text-align:center;margin-top:28px;line-height:1.8}
   footer a{color:var(--muted)}
   footer a:hover{color:var(--teal)}
@@ -139,42 +155,69 @@
   </div>
 
   <h1 data-i18n="title">Hard Lock Unlock Request</h1>
-  <p class="lede" data-i18n="lede">Fill in your request below. If you opened this page from the Swipehalt app, your details are already filled in.</p>
+  <p class="lede" data-i18n="lede">Your request details are ready below. Just add your email and reason — once approved, your 6-digit PIN will be emailed to you.</p>
 
-  <section class="card">
-    <h2 data-i18n="pasteTitle">Paste copied request</h2>
-    <p class="hint" data-i18n="pasteHint">Copied your request from the app instead? Paste it here and we will fill the form for you.</p>
-    <textarea id="pasteBox" rows="3" data-i18n-ph="pastePh" placeholder="Paste the text copied from Swipehalt here…"></textarea>
-    <button type="button" class="btn btn-secondary" id="extractBtn" data-i18n="extractBtn">Extract details</button>
-    <p class="extract-msg" id="extractMsg"></p>
+  <!-- Summary card (shown when opened from the app with valid query params) -->
+  <section class="card hidden" id="summaryCard">
+    <div class="summary-head">
+      <h2 data-i18n="summaryTitle">Your request</h2>
+      <button type="button" class="edit-toggle" id="editToggle" data-i18n="editManually">Edit manually</button>
+    </div>
+    <div class="summary-rows">
+      <div class="summary-row">
+        <div class="k" data-i18n="fCode">Request Code</div>
+        <div class="v mono" id="sumCode">—</div>
+      </div>
+      <div class="summary-row">
+        <div class="k" data-i18n="fAction">Unlock Action</div>
+        <div class="v" id="sumAction">—</div>
+      </div>
+      <div class="summary-row">
+        <div class="k" data-i18n="fInstallId">Install ID</div>
+        <div class="v mono" id="sumInstallId">—</div>
+      </div>
+    </div>
   </section>
 
+  <!-- Manual entry (paste helper + identity fields) -->
+  <div id="manualSection">
+    <section class="card">
+      <h2 data-i18n="pasteTitle">Paste copied request</h2>
+      <p class="hint" data-i18n="pasteHint">Copied your request from the app instead? Paste it here and we will fill the form for you.</p>
+      <textarea id="pasteBox" rows="3" data-i18n-ph="pastePh" placeholder="Paste the text copied from Swipehalt here…"></textarea>
+      <button type="button" class="btn btn-secondary" id="extractBtn" data-i18n="extractBtn">Extract details</button>
+      <p class="extract-msg" id="extractMsg"></p>
+    </section>
+
+    <section class="card">
+      <label for="installId"><span data-i18n="fInstallId">Install ID</span>
+        <div class="field-hint" data-i18n="fInstallIdHint">16 characters, from the app</div>
+      </label>
+      <input type="text" id="installId" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0123456789abcdef">
+      <p class="field-error" id="err-installId"></p>
+
+      <label for="requestCode"><span data-i18n="fCode">Request Code</span>
+        <div class="field-hint" data-i18n="fCodeHint">Format: SH-NNNN-CC</div>
+      </label>
+      <input type="text" id="requestCode" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SH-4928-KY">
+      <p class="field-error" id="err-requestCode"></p>
+
+      <label for="action" data-i18n="fAction">Unlock Action</label>
+      <select id="action">
+        <option value="" data-i18n="actionPh">Choose an action…</option>
+        <option value="UNLOCK_RELIEF_30M" data-i18n="actionRelief">30-minute emergency relief</option>
+        <option value="UNLOCK_END_LOCK" data-i18n="actionEnd">End Hard Lock</option>
+      </select>
+      <p class="field-error" id="err-action"></p>
+    </section>
+  </div>
+
   <form class="card" id="unlockForm" novalidate>
-    <label for="installId"><span data-i18n="fInstallId">Install ID</span>
-      <div class="field-hint" data-i18n="fInstallIdHint">16 characters, from the app</div>
+    <label for="userEmail"><span data-i18n="fEmail">Your Gmail / Email Address</span>
+      <div class="field-hint" data-i18n="fEmailHint">Your 6-digit PIN will be sent here once approved</div>
     </label>
-    <input type="text" id="installId" class="mono" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="0123456789abcdef">
-    <p class="field-error" id="err-installId"></p>
-
-    <label for="requestCode"><span data-i18n="fCode">Request Code</span>
-      <div class="field-hint" data-i18n="fCodeHint">Format: SH-NNNN-CC</div>
-    </label>
-    <input type="text" id="requestCode" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SH-4928-KY">
-    <p class="field-error" id="err-requestCode"></p>
-
-    <label for="action" data-i18n="fAction">Unlock Action</label>
-    <select id="action">
-      <option value="" data-i18n="actionPh">Choose an action…</option>
-      <option value="UNLOCK_RELIEF_30M" data-i18n="actionRelief">30-minute emergency relief</option>
-      <option value="UNLOCK_END_LOCK" data-i18n="actionEnd">End Hard Lock</option>
-    </select>
-    <p class="field-error" id="err-action"></p>
-
-    <label for="contact"><span data-i18n="fContact">Where should we send your 6-digit PIN?</span>
-      <div class="field-hint" data-i18n="fContactHint">Email or WhatsApp/Telegram contact</div>
-    </label>
-    <input type="text" id="contact" autocomplete="email" data-i18n-ph="contactPh" placeholder="you@example.com or +8801…">
-    <p class="field-error" id="err-contact"></p>
+    <input type="email" id="userEmail" autocomplete="email" placeholder="you@gmail.com">
+    <p class="field-error" id="err-userEmail"></p>
 
     <label for="reason"><span data-i18n="fReason">Why do you need to unlock right now?</span>
       <div class="field-hint" data-i18n="fReasonHint">At least 15 characters — take a breath and be honest.</div>
@@ -202,12 +245,15 @@
 const ENDPOINT = 'https://shazid.me/api/swipehalt-unlock';
 const INSTALL_ID_RE = /^[0-9a-f]{16}$/i;
 const REQUEST_CODE_RE = /^SH-\d{4}-[0-9A-HJKMNP-TV-Z]{2}$/i;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ACTIONS = ['UNLOCK_RELIEF_30M', 'UNLOCK_END_LOCK'];
 
 const I18N = {
   en: {
     title: "Hard Lock Unlock Request",
-    lede: "Fill in your request below. If you opened this page from the Swipehalt app, your details are already filled in.",
+    lede: "Your request details are ready below. Just add your email and reason — once approved, your 6-digit PIN will be emailed to you.",
+    summaryTitle: "Your request",
+    editManually: "Edit manually",
     pasteTitle: "Paste copied request",
     pasteHint: "Copied your request from the app instead? Paste it here and we will fill the form for you.",
     pastePh: "Paste the text copied from Swipehalt here…",
@@ -222,26 +268,27 @@ const I18N = {
     actionPh: "Choose an action…",
     actionRelief: "30-minute emergency relief",
     actionEnd: "End Hard Lock",
-    fContact: "Where should we send your 6-digit PIN?",
-    fContactHint: "Email or WhatsApp/Telegram contact",
-    contactPh: "you@example.com or +8801…",
+    fEmail: "Your Gmail / Email Address",
+    fEmailHint: "Your 6-digit PIN will be sent here once approved",
     fReason: "Why do you need to unlock right now?",
     fReasonHint: "At least 15 characters — take a breath and be honest.",
     submit: "Send unlock request",
     sending: "Sending…",
-    successTitle: "Request sent",
-    successBody: "Request sent. Your code expires 2 hours after creation in the app. Once approved, enter the 6-digit PIN inside Swipehalt → Apps → Hard Lock → Request Web Unlock.",
+    successTitle: "Request received!",
+    successBody: "Request received! Once approved, your 6-digit PIN will be emailed to {email}. Your code expires 2 hours from creation in the app.",
     errorGeneric: "Something went wrong and your request was not sent. Please check your connection and try again.",
     errInstallId: "Enter your 16-character Install ID (letters a–f and numbers).",
     errCode: "Enter a valid request code, like SH-4928-KY.",
     errAction: "Please choose an unlock action.",
-    errContact: "Please tell us where to send your PIN.",
+    errEmail: "Enter a valid email address — your PIN will be sent there.",
     errReason: "Please write at least 15 characters.",
     fPrivacy: "Privacy Policy"
   },
   bn: {
     title: "Hard Lock আনলক অনুরোধ",
-    lede: "নিচে আপনার অনুরোধ পূরণ করুন। Swipehalt অ্যাপ থেকে এই পেজ খুলে থাকলে আপনার তথ্য আগেই পূরণ করা আছে।",
+    lede: "আপনার অনুরোধের তথ্য নিচে তৈরি আছে। শুধু ইমেইল আর কারণ যোগ করুন — অনুমোদন পেলে আপনার ৬-সংখ্যার PIN ইমেইলে পাঠানো হবে।",
+    summaryTitle: "আপনার অনুরোধ",
+    editManually: "নিজে বদলান",
     pasteTitle: "কপি করা অনুরোধ পেস্ট করুন",
     pasteHint: "অ্যাপ থেকে অনুরোধ কপি করে এনেছেন? এখানে পেস্ট করুন, আমরা ফর্মটি পূরণ করে দেবো।",
     pastePh: "Swipehalt থেকে কপি করা লেখা এখানে পেস্ট করুন…",
@@ -256,28 +303,39 @@ const I18N = {
     actionPh: "একটি অ্যাকশন বেছে নিন…",
     actionRelief: "৩০ মিনিটের জরুরি ছাড়",
     actionEnd: "Hard Lock শেষ করুন",
-    fContact: "আপনার ৬-সংখ্যার PIN কোথায় পাঠাবো?",
-    fContactHint: "ইমেইল অথবা WhatsApp/Telegram যোগাযোগ",
-    contactPh: "you@example.com অথবা +8801…",
+    fEmail: "আপনার Gmail / ইমেইল ঠিকানা",
+    fEmailHint: "অনুমোদন পেলে আপনার ৬-সংখ্যার PIN এখানেই পাঠানো হবে",
     fReason: "এই মুহূর্তে আনলক কেন দরকার?",
     fReasonHint: "কমপক্ষে ১৫ অক্ষর — একটু শ্বাস নিন, সৎভাবে লিখুন।",
     submit: "আনলক অনুরোধ পাঠান",
     sending: "পাঠানো হচ্ছে…",
-    successTitle: "অনুরোধ পাঠানো হয়েছে",
-    successBody: "অনুরোধ পাঠানো হয়েছে। অ্যাপে তৈরি হওয়ার ২ ঘণ্টা পর আপনার কোডের মেয়াদ শেষ হবে। অনুমোদন পেলে Swipehalt → Apps → Hard Lock → Request Web Unlock-এ গিয়ে ৬-সংখ্যার PIN দিন।",
+    successTitle: "অনুরোধ পৌঁছেছে!",
+    successBody: "অনুরোধ পৌঁছেছে! অনুমোদন পেলে আপনার ৬-সংখ্যার PIN {email}-এ ইমেইল করা হবে। অ্যাপে তৈরি হওয়ার ২ ঘণ্টা পর আপনার কোডের মেয়াদ শেষ হবে।",
     errorGeneric: "কিছু একটা সমস্যা হয়েছে, আপনার অনুরোধ পাঠানো যায়নি। অনুগ্রহ করে সংযোগ দেখে আবার চেষ্টা করুন।",
     errInstallId: "আপনার ১৬ অক্ষরের Install ID দিন (a–f অক্ষর ও সংখ্যা)।",
     errCode: "সঠিক রিকোয়েস্ট কোড দিন, যেমন SH-4928-KY।",
     errAction: "অনুগ্রহ করে একটি আনলক অ্যাকশন বেছে নিন।",
-    errContact: "অনুগ্রহ করে জানান PIN কোথায় পাঠাবো।",
+    errEmail: "সঠিক ইমেইল ঠিকানা দিন — PIN ওখানেই পাঠানো হবে।",
     errReason: "অনুগ্রহ করে কমপক্ষে ১৫ অক্ষর লিখুন।",
     fPrivacy: "গোপনীয়তা নীতি"
   }
 };
 
 let lang = 'en';
+let summaryMode = false;
 const $ = id => document.getElementById(id);
 const t = key => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+function actionLabel(action){
+  return action === 'UNLOCK_RELIEF_30M' ? t('actionRelief')
+       : action === 'UNLOCK_END_LOCK' ? t('actionEnd') : action;
+}
+
+function refreshSummary(){
+  $('sumCode').textContent = $('requestCode').value || '—';
+  $('sumAction').textContent = actionLabel($('action').value) || '—';
+  $('sumInstallId').textContent = $('installId').value || '—';
+}
 
 function applyLang(next){
   lang = next === 'bn' ? 'bn' : 'en';
@@ -292,6 +350,7 @@ function applyLang(next){
   });
   $('lang-en').classList.toggle('active', lang === 'en');
   $('lang-bn').classList.toggle('active', lang === 'bn');
+  refreshSummary();
   try { localStorage.setItem('swipehalt-lang', lang); } catch (e) {}
 }
 
@@ -304,16 +363,29 @@ function fillFromParams(){
   const id = params.get('id') || params.get('installId');
   const code = params.get('code');
   const action = params.get('action');
-  if (id && INSTALL_ID_RE.test(id.trim())) {
-    $('installId').value = id.trim().toLowerCase();
-  }
-  if (code && code.trim()) {
-    $('requestCode').value = code.trim().toUpperCase();
-  }
-  if (action && ACTIONS.includes(action.trim().toUpperCase())) {
-    $('action').value = action.trim().toUpperCase();
+
+  const idOk = id && INSTALL_ID_RE.test(id.trim());
+  const codeOk = code && REQUEST_CODE_RE.test(code.trim().toUpperCase());
+  const actionOk = action && ACTIONS.includes(action.trim().toUpperCase());
+
+  if (idOk) $('installId').value = id.trim().toLowerCase();
+  if (code && code.trim()) $('requestCode').value = code.trim().toUpperCase();
+  if (actionOk) $('action').value = action.trim().toUpperCase();
+
+  // All three valid -> lock into the clean summary card.
+  if (idOk && codeOk && actionOk) {
+    summaryMode = true;
+    $('summaryCard').classList.remove('hidden');
+    $('manualSection').classList.add('hidden');
+    refreshSummary();
   }
 }
+
+$('editToggle').addEventListener('click', () => {
+  summaryMode = false;
+  $('summaryCard').classList.add('hidden');
+  $('manualSection').classList.remove('hidden');
+});
 
 // --- "Paste copied request" helper ---
 function extractFromText(text){
@@ -351,6 +423,7 @@ $('pasteBox').addEventListener('paste', () => setTimeout(runExtract, 0));
 function setFieldError(fieldId, message){
   const input = $(fieldId);
   const err = $('err-' + fieldId);
+  if (!input || !err) return;
   if (message) {
     input.classList.add('invalid');
     err.textContent = message;
@@ -363,33 +436,42 @@ function setFieldError(fieldId, message){
 }
 
 function clearFieldErrors(){
-  ['installId', 'requestCode', 'action', 'contact', 'reason'].forEach(id => setFieldError(id, ''));
+  ['installId', 'requestCode', 'action', 'userEmail', 'reason'].forEach(id => setFieldError(id, ''));
 }
 
 function validate(){
   const installId = $('installId').value.trim().toLowerCase();
   const code = $('requestCode').value.trim().toUpperCase();
   const action = $('action').value;
-  const contact = $('contact').value.trim();
+  const userEmail = $('userEmail').value.trim();
   const reason = $('reason').value.trim();
   let valid = true;
 
-  if (!INSTALL_ID_RE.test(installId)) { setFieldError('installId', t('errInstallId')); valid = false; }
-  else setFieldError('installId', '');
+  if (!INSTALL_ID_RE.test(installId)) {
+    setFieldError('installId', t('errInstallId'));
+    valid = false;
+    if (summaryMode) $('editToggle').click();
+  } else setFieldError('installId', '');
 
-  if (!REQUEST_CODE_RE.test(code)) { setFieldError('requestCode', t('errCode')); valid = false; }
-  else setFieldError('requestCode', '');
+  if (!REQUEST_CODE_RE.test(code)) {
+    setFieldError('requestCode', t('errCode'));
+    valid = false;
+    if (summaryMode) $('editToggle').click();
+  } else setFieldError('requestCode', '');
 
-  if (!ACTIONS.includes(action)) { setFieldError('action', t('errAction')); valid = false; }
-  else setFieldError('action', '');
+  if (!ACTIONS.includes(action)) {
+    setFieldError('action', t('errAction'));
+    valid = false;
+    if (summaryMode) $('editToggle').click();
+  } else setFieldError('action', '');
 
-  if (contact.length < 3) { setFieldError('contact', t('errContact')); valid = false; }
-  else setFieldError('contact', '');
+  if (!EMAIL_RE.test(userEmail)) { setFieldError('userEmail', t('errEmail')); valid = false; }
+  else setFieldError('userEmail', '');
 
   if (reason.length < 15) { setFieldError('reason', t('errReason')); valid = false; }
   else setFieldError('reason', '');
 
-  return valid ? { installId, code, action, contact, reason } : null;
+  return valid ? { installId, code, action, userEmail, reason } : null;
 }
 
 $('reason').addEventListener('input', () => {
@@ -433,8 +515,8 @@ $('unlockForm').addEventListener('submit', async e => {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
-      showStatus('success', t('successTitle'), t('successBody'));
-      $('unlockForm').reset();
+      showStatus('success', t('successTitle'), t('successBody').replace('{email}', payload.userEmail));
+      $('reason').value = '';
       $('reasonCount').textContent = '0';
     } else {
       showStatus('error', '⚠', (data && data.error) || t('errorGeneric'));
