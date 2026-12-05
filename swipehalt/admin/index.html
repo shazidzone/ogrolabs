@@ -401,13 +401,27 @@ function renderAll(data){
 async function refresh(){
   const { status, data } = await api({ action: 'list' });
   if (status === 200 && data.ok) {
-    renderAll(data);
+    // Requests + status only: never wipe unsaved AI provider edits.
+    renderSettings(data.settings || {});
+    renderRequests(data.requests || []);
     showMsg('listMsg', 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour12: true }) + '.', true);
   } else {
     showMsg('listMsg', (data && data.error) || 'Could not load requests.', false);
   }
 }
 $('refreshBtn').addEventListener('click', refresh);
+
+// Auto-refresh so Telegram decisions show up without a manual reload.
+setInterval(() => {
+  if (adminToken && !document.hidden && !$('adminPanel').classList.contains('hidden')) {
+    refresh();
+  }
+}, 30000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && adminToken && !$('adminPanel').classList.contains('hidden')) {
+    refresh();
+  }
+});
 
 // --- Approve / Reject ---
 async function decide(requestId, decision, btn){
