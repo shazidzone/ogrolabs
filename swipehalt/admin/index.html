@@ -80,6 +80,18 @@
   .pill.approved{background:rgba(79,209,197,.14);color:var(--teal);border:1px solid var(--teal)}
   .pill.rejected{background:rgba(242,123,123,.12);color:var(--coral);border:1px solid var(--coral)}
   .pill.warn{background:rgba(242,123,123,.12);color:var(--coral);border:1px solid var(--coral);text-transform:none;letter-spacing:0}
+  .pill.ai-ok{background:rgba(79,209,197,.14);color:var(--teal);border:1px solid var(--teal);text-transform:none;letter-spacing:0}
+  .pill.ai-esc{background:rgba(167,139,250,.16);color:var(--violet);border:1px solid var(--violet);text-transform:none;letter-spacing:0}
+  .ai-note{color:var(--muted);font-size:.88rem;margin:-6px 0 12px}
+  .provider{
+    background:#10131B;border:1px solid var(--border);border-radius:16px;
+    padding:16px;margin-bottom:12px;
+  }
+  .provider-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .provider-head strong{font-size:.98rem}
+  .btn-small{padding:8px 14px;font-size:.88rem;margin-top:0}
+  .btn-danger{background:transparent;color:var(--coral);border:1px solid var(--coral)}
+  .btn-danger:hover{background:rgba(242,123,123,.08);opacity:1}
   .req{
     background:#10131B;border:1px solid var(--border);border-radius:16px;
     padding:16px;margin-bottom:12px;
@@ -175,6 +187,33 @@
         <button type="button" class="btn btn-ghost" id="registerWebhookBtn">Register Webhook &amp; Send Test Message</button>
       </div>
       <p class="status-line" id="settingsMsg"></p>
+    </section>
+
+    <!-- AI auto-review -->
+    <section class="card">
+      <h2>🤖 AI auto-review</h2>
+      <p class="hint">When a request arrives, AI reads the reason. Genuine reason → PIN is emailed instantly. Doubtful → it comes to you on Telegram with the AI's note. Add any OpenAI-compatible provider (Groq, Gemini, OpenRouter, DeepSeek…); they are tried top to bottom. Only the action + reason are sent to the provider — never the user's email or code. API keys are stored server-side only.</p>
+
+      <label for="aiMode">AI mode</label>
+      <select id="aiMode">
+        <option value="off">Off — every request waits for you</option>
+        <option value="shadow">Shadow — AI verdict shown, you still tap Approve</option>
+        <option value="auto">Auto — AI approves genuine reasons instantly</option>
+      </select>
+
+      <div id="providerList" style="margin-top:16px"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="addProviderBtn">+ Add provider</button>
+        <button type="button" class="btn" id="saveAiBtn">Save AI settings</button>
+      </div>
+      <p class="field-hint" style="margin-top:10px">
+        Base URLs — Groq: <span class="mono">https://api.groq.com/openai/v1</span> ·
+        Gemini: <span class="mono">https://generativelanguage.googleapis.com/v1beta/openai</span> ·
+        OpenRouter: <span class="mono">https://openrouter.ai/api/v1</span> ·
+        DeepSeek: <span class="mono">https://api.deepseek.com/v1</span>
+      </p>
+      <p class="status-line" id="aiMsg"></p>
     </section>
 
     <!-- Manual PIN generator -->
@@ -310,8 +349,21 @@ function renderRequests(requests){
       ? ' <span class="pill warn">⚠ check chars mismatch</span>'
       : r.checkChars === 'unchecked'
         ? ' <span class="pill warn">⚠ code unverified</span>' : '';
+    const aiBadge = r.ai
+      ? r.ai.verdict === 'approve'
+        ? ' <span class="pill ai-ok">🤖 AI: genuine</span>'
+        : r.ai.verdict === 'escalate'
+          ? ' <span class="pill ai-esc">🤖 AI: needs you</span>'
+          : ' <span class="pill warn">🤖 AI failed</span>'
+      : '';
+    const aiNote = r.ai
+      ? '<p class="ai-note">🤖 ' + esc(r.ai.explanation || '') +
+        (r.ai.provider || r.ai.model
+          ? ' <span class="mono">(' + esc([r.ai.provider, r.ai.model].filter(Boolean).join(' · ')) + ')</span>'
+          : '') + '</p>'
+      : '';
     const decided = r.decidedAt
-      ? '<br>Decided: ' + esc(fmtTime(r.decidedAt)) + ' via ' + esc(r.decidedVia || '—') +
+      ? '<br>Decided: ' + esc(fmtTime(r.decidedAt)) + ' via ' + esc(r.decidedVia === 'ai' ? '🤖 AI auto-approve' : (r.decidedVia || '—')) +
         (r.status === 'APPROVED' ? ' · PIN email: ' + (r.emailSent ? '✅ sent' : '❌ failed' + (r.emailError ? ' (' + esc(r.emailError) + ')' : '')) : '')
       : '';
     const buttons = r.status === 'PENDING'
@@ -321,7 +373,7 @@ function renderRequests(requests){
         '</div>'
       : '';
     return '<div class="req" id="req-' + esc(r.requestId) + '">' +
-      '<div class="req-head"><span class="req-code mono">' + esc(r.code) + '</span><span>' + pill + warn + '</span></div>' +
+      '<div class="req-head"><span class="req-code mono">' + esc(r.code) + '</span><span>' + pill + warn + aiBadge + '</span></div>' +
       '<div class="req-meta">' +
         '<strong>Action:</strong> ' + esc(actionLabel(r.action)) + ' (' + esc(r.action) + ')<br>' +
         '<strong>Install ID:</strong> <span class="mono">' + esc(r.installId) + '</span><br>' +
@@ -329,6 +381,7 @@ function renderRequests(requests){
         '<strong>Received:</strong> ' + esc(fmtTime(r.createdAt)) + decided +
       '</div>' +
       '<p class="req-reason">' + esc(r.reason) + '</p>' +
+      aiNote +
       buttons +
       '<p class="req-result" id="result-' + esc(r.requestId) + '"></p>' +
     '</div>';
@@ -341,6 +394,7 @@ function renderRequests(requests){
 
 function renderAll(data){
   renderSettings(data.settings || {});
+  renderAi(data.settings || {});
   renderRequests(data.requests || []);
 }
 
@@ -410,6 +464,94 @@ $('registerWebhookBtn').addEventListener('click', async () => {
     refresh();
   } else {
     showMsg('settingsMsg', '⚠ ' + ((data && data.error) || 'Webhook registration failed.'), false);
+  }
+});
+
+// --- AI auto-review settings ---
+let providerSeq = 0;
+
+function providerRow(p){
+  providerSeq += 1;
+  const uid = 'prov-' + providerSeq;
+  return '<div class="provider" data-provider-id="' + esc(p.id || '') + '">' +
+    '<div class="provider-head"><strong>' + esc(p.name || 'New provider') + '</strong>' +
+      '<span class="btn-row" style="margin:0">' +
+        (p.id ? '<button type="button" class="btn btn-ghost btn-small" data-test-provider>Test</button>' : '') +
+        '<button type="button" class="btn btn-danger btn-small" data-remove-provider>Remove</button>' +
+      '</span></div>' +
+    '<label>Name</label>' +
+    '<input type="text" data-field="name" value="' + esc(p.name || '') + '" placeholder="e.g. Groq" autocomplete="off">' +
+    '<label>Base URL <span class="field-hint">(OpenAI-compatible; /chat/completions is added)</span></label>' +
+    '<input type="text" data-field="baseUrl" class="mono" value="' + esc(p.baseUrl || '') + '" placeholder="https://api.groq.com/openai/v1" autocomplete="off" autocapitalize="none" spellcheck="false">' +
+    '<label>Model</label>' +
+    '<input type="text" data-field="model" class="mono" value="' + esc(p.model || '') + '" placeholder="e.g. llama-3.3-70b-versatile" autocomplete="off" autocapitalize="none" spellcheck="false">' +
+    '<label>API Key <span class="field-hint">' + (p.hasApiKey ? '(saved — leave blank to keep)' : '(stored server-side only)') + '</span></label>' +
+    '<input type="password" data-field="apiKey" class="mono" value="" placeholder="' + (p.hasApiKey ? '•••••••• saved' : 'sk-…') + '" autocomplete="off">' +
+    '<div class="toggle-row">' +
+      '<input type="checkbox" id="' + uid + '-enabled" data-field="enabled"' + (p.enabled === false ? '' : ' checked') + '>' +
+      '<label for="' + uid + '-enabled" style="margin:0">Enabled</label>' +
+    '</div>' +
+    '<p class="status-line" data-provider-msg></p>' +
+  '</div>';
+}
+
+function bindProviderRows(){
+  $('providerList').querySelectorAll('[data-remove-provider]').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.provider').remove());
+  });
+  $('providerList').querySelectorAll('[data-test-provider]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.provider');
+      const msg = card.querySelector('[data-provider-msg]');
+      btn.disabled = true;
+      msg.className = 'status-line ok';
+      msg.textContent = 'Testing with a sample genuine reason…';
+      const { data } = await api({ action: 'testAiProvider', providerId: card.getAttribute('data-provider-id') });
+      btn.disabled = false;
+      if (data.ok) {
+        msg.className = 'status-line ok';
+        msg.textContent = '✅ Works — sample verdict: ' + data.verdict + (data.explanation ? ' (' + data.explanation + ')' : '');
+      } else {
+        msg.className = 'status-line err';
+        msg.textContent = '⚠ ' + ((data && data.error) || 'Test failed.');
+      }
+    });
+  });
+}
+
+function renderAi(s){
+  $('aiMode').value = s.aiMode || 'off';
+  const providers = s.aiProviders || [];
+  $('providerList').innerHTML = providers.length
+    ? providers.map(providerRow).join('')
+    : '<p class="empty">No AI provider yet — add one below.</p>';
+  bindProviderRows();
+}
+
+$('addProviderBtn').addEventListener('click', () => {
+  const list = $('providerList');
+  if (list.querySelector('.empty')) list.innerHTML = '';
+  list.insertAdjacentHTML('beforeend', providerRow({ enabled: true }));
+  bindProviderRows();
+});
+
+$('saveAiBtn').addEventListener('click', async () => {
+  const providers = [...$('providerList').querySelectorAll('.provider')].map(card => ({
+    id: card.getAttribute('data-provider-id') || undefined,
+    name: card.querySelector('[data-field="name"]').value.trim(),
+    baseUrl: card.querySelector('[data-field="baseUrl"]').value.trim(),
+    model: card.querySelector('[data-field="model"]').value.trim(),
+    apiKey: card.querySelector('[data-field="apiKey"]').value.trim(),
+    enabled: card.querySelector('[data-field="enabled"]').checked
+  }));
+  $('saveAiBtn').disabled = true;
+  const { data } = await api({ action: 'saveSettings', aiMode: $('aiMode').value, aiProviders: providers });
+  $('saveAiBtn').disabled = false;
+  if (data.ok) {
+    renderAi(data.settings || {});
+    showMsg('aiMsg', '✅ AI settings saved. Mode: ' + $('aiMode').value + '.', true);
+  } else {
+    showMsg('aiMsg', '⚠ ' + ((data && data.error) || 'Could not save AI settings.'), false);
   }
 });
 
