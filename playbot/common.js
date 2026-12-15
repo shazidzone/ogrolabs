@@ -126,7 +126,7 @@
     if (!siteKey) return { token: function () { return ''; }, reset: function () {} };
     function render() {
       if (widgetId !== null || !window.turnstile) return;
-      try { widgetId = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark', language: lang === 'bn' ? 'bn' : 'en' }); } catch (e) { /* widget failed; server will reject with captcha_failed */ }
+      try { widgetId = window.turnstile.render(box, { sitekey: siteKey, theme: 'light', language: lang === 'bn' ? 'bn' : 'en' }); } catch (e) { /* widget failed; server will reject with captcha_failed */ }
     }
     if (window.turnstile) render();
     else if (!tsScriptLoading) {

@@ -15,18 +15,6 @@ Object.assign(PB.T, {
   'verify.resend': ['Resend code', 'আবার কোড পাঠান'], 'verify.sent': ['A new code was sent to your email.', 'আপনার ইমেইলে নতুন কোড পাঠানো হয়েছে।'],
   'verify.done': ['Email verified. Welcome to PlayBot!', 'ইমেইল যাচাই হয়েছে। PlayBot-এ স্বাগতম!'],
   'verify.spam': ['No email? Check the spam folder, then resend. You can request a new code once a minute, up to 5 times a day.', 'ইমেইল পাননি? Spam ফোল্ডার দেখুন, তারপর আবার পাঠান। প্রতি মিনিটে একবার, দিনে সর্বোচ্চ ৫ বার নতুন কোড চাইতে পারবেন।'],
-  'auth.forgot': ['Forgot password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
-  'forgot.title': ['Forgot your password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
-  'forgot.body': ['Enter your account email. If an account exists, we will send a 6-digit reset code.', 'আপনার অ্যাকাউন্টের ইমেইল দিন। অ্যাকাউন্ট থাকলে আমরা ৬ অঙ্কের রিসেট কোড পাঠাব।'],
-  'forgot.submit': ['Send reset code', 'রিসেট কোড পাঠান'],
-  'reset.title': ['Reset your password', 'পাসওয়ার্ড রিসেট করুন'],
-  'reset.body': ['If an account with that email exists, a 6-digit code was sent to it. Enter the code and choose a new password. The code expires in 15 minutes.', 'ওই ইমেইলে অ্যাকাউন্ট থাকলে ৬ অঙ্কের কোড পাঠানো হয়েছে। কোডটি দিয়ে নতুন পাসওয়ার্ড বাছুন। কোডটির মেয়াদ ১৫ মিনিট।'],
-  'reset.code': ['Reset code', 'রিসেট কোড'],
-  'reset.new_password': ['New password', 'নতুন পাসওয়ার্ড'],
-  'reset.submit': ['Set new password', 'নতুন পাসওয়ার্ড বসান'],
-  'reset.done': ['Password changed. Log in with your new password.', 'পাসওয়ার্ড বদলেছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।'],
-  'reset.again': ['No code? Send again', 'কোড পাননি? আবার পাঠান'],
-  'err.captcha_failed': ['Security check failed. Please complete the verification and try again.', 'নিরাপত্তা যাচাই ব্যর্থ। যাচাইটি শেষ করে আবার চেষ্টা করুন।'],
   'auth.to_signup': ['No account? Sign up', 'অ্যাকাউন্ট নেই? সাইন আপ করুন'], 'auth.to_login': ['Have an account? Log in', 'অ্যাকাউন্ট আছে? লগইন করুন'],
 
   // nav
@@ -213,8 +201,6 @@ Object.assign(PB.T, {
   'land.promo': ['Have a promo code? Apply it on the payment page for an instant discount.', 'Promo code আছে? Payment page-এ apply করলেই সঙ্গে সঙ্গে discount পাবেন।'],
   'land.pricing': ['Simple pricing', 'সহজ pricing'],
   'land.see_price': ['Log in to see current prices and limits.', 'বর্তমান দাম ও limit দেখতে login করুন।'],
-  'land.per_month': ['/ month', '/ মাস'],
-  'land.limits': ['verifications/month · apps', 'verify/মাস · app'],
   'land.foot': ['PlayBot by Ogro Labs · Verify Google Play purchases with one API', 'Ogro Labs-এর PlayBot · এক API দিয়ে Google Play purchase verify করুন'],
 
   // promo codes (client)
@@ -235,14 +221,6 @@ Object.assign(PB.T, {
   'err.promo_plan_mismatch': ['This promo code does not apply to this plan.', 'এই promo code এই plan-এ প্রযোজ্য নয়।'],
   'err.promo_limit': ['You have already used this promo code the maximum number of times.', 'আপনি এই promo code সর্বোচ্চ বার ব্যবহার করে ফেলেছেন।'],
   'err.promo_per_client_limit': ['You have already used this promo code the maximum number of times.', 'আপনি এই promo code সর্বোচ্চ বার ব্যবহার করে ফেলেছেন।'],
-
-  'adm.delete_client': ['Delete permanently', 'স্থায়ীভাবে মুছুন'],
-  'adm.delete_q': ['PERMANENTLY delete {0} and ALL their data (keys, apps, purchases, payments)? This cannot be undone. Type the email to confirm:', '{0} এবং তার সব ডেটা (key, app, purchase, payment) স্থায়ীভাবে মুছবেন? এটা ফেরত আনা যাবে না। নিশ্চিত করতে ইমেইলটি লিখুন:'],
-  'adm.delete_mismatch': ['Email did not match. Nothing was deleted.', 'ইমেইল মেলেনি। কিছুই মোছা হয়নি।'],
-  'adm.delete_done': ['Deleted {0} permanently.', '{0} স্থায়ীভাবে মোছা হয়েছে।'],
-  'adm.reset_pw': ['Reset password', 'পাসওয়ার্ড রিসেট'],
-  'adm.reset_pw_q': ['Set a new password for {0} (at least 10 characters). They will be signed out everywhere. Tell them the password yourself:', '{0}-এর জন্য নতুন পাসওয়ার্ড বসান (কমপক্ষে ১০ অক্ষর)। সব জায়গা থেকে logout হয়ে যাবে। পাসওয়ার্ডটি নিজে জানিয়ে দিন:'],
-  'adm.reset_pw_done': ['Password reset for {0}.', '{0}-এর পাসওয়ার্ড রিসেট হয়েছে।'],
 
   // promo codes (admin)
   'adm.promos': ['Promo codes', 'Promo code'],
@@ -271,4 +249,93 @@ Object.assign(PB.T, {
   'adm.promo_never': ['never', 'কখনো নয়'],
   'adm.promo_unlimited': ['unlimited', 'unlimited'],
   'adm.promo_used_line': ['promo {0} (-${1})', 'promo {0} (-${1})'],
+});
+
+/* ---- Redesign additions (design kit, page subtitles, landing page, wizard polish). Existing keys above are unchanged. ---- */
+Object.assign(PB.T, {
+  // design kit
+  'ui.menu': ['Open menu', 'মেনু খুলুন'], 'ui.close': ['Close menu', 'মেনু বন্ধ করুন'], 'ui.nav': ['Main navigation', 'প্রধান নেভিগেশন'],
+  'ui.skip': ['Skip to content', 'মূল কনটেন্টে যান'], 'ui.show': ['Show', 'দেখান'], 'ui.hide': ['Hide', 'লুকান'],
+  'ui.optional': ['Optional', 'ঐচ্ছিক'], 'ui.current': ['Current plan', 'বর্তমান প্ল্যান'],
+  'nav.group_work': ['Workspace', 'ওয়ার্কস্পেস'], 'nav.group_account': ['Account', 'অ্যাকাউন্ট'], 'adm.group': ['Administration', 'অ্যাডমিনিস্ট্রেশন'],
+
+  // page subtitles
+  'ov.sub': ['Your plan, quota and verification activity at a glance.', 'আপনার প্ল্যান, কোটা ও verification কার্যক্রম এক নজরে।'],
+  'setup.sub': ['Connect your Google Play app in six guided steps.', 'ছয়টি ধাপে আপনার Google Play অ্যাপ যুক্ত করুন।'],
+  'keys.sub': ['Create keys for your server or bot. Revoke any key at any time.', 'আপনার server বা bot-এর জন্য key বানান। যেকোনো সময় key বাতিল করা যায়।'],
+  'hooks.sub': ['Get signed refund and cancel events pushed to your server.', 'Refund ও cancel ঘটনা signed অবস্থায় আপনার server-এ পেয়ে যান।'],
+  'pur.sub': ['The latest purchases verified through PlayBot.', 'PlayBot দিয়ে সর্বশেষ যে purchase-গুলো verify হয়েছে।'],
+  'bill.sub': ['Upgrade to Pro and pay in USDT through Binance.', 'Pro-তে আপগ্রেড করুন এবং Binance-এ USDT দিয়ে পেমেন্ট করুন।'],
+  'adm.sub_overview': ['Platform health and what to finish before taking money.', 'প্ল্যাটফর্মের অবস্থা এবং টাকা নেওয়ার আগে যা শেষ করতে হবে।'],
+  'adm.sub_clients': ['Search clients, change plans and suspend accounts.', 'ক্লায়েন্ট খুঁজুন, প্ল্যান বদলান ও অ্যাকাউন্ট suspend করুন।'],
+  'adm.sub_payments': ['Check each TxID on-chain, then approve or reject.', 'প্রতিটি TxID ব্লকচেইনে দেখে approve বা reject করুন।'],
+  'adm.sub_plans': ['Limits and monthly price for each plan.', 'প্রতিটি প্ল্যানের limit ও মাসিক দাম।'],
+  'adm.sub_binance': ['Wallet addresses that clients pay to.', 'যে wallet ঠিকানায় ক্লায়েন্টরা পেমেন্ট পাঠায়।'],
+  'adm.sub_promos': ['Discount codes for launch offers and partners.', 'লঞ্চ অফার ও পার্টনারদের জন্য discount code।'],
+  'adm.stats': ['At a glance', 'এক নজরে'], 'adm.check_progress': ['{0} of {1} ready', '{1}টির মধ্যে {0}টি তৈরি'],
+  'adm.no_clients': ['No clients match your search.', 'আপনার খোঁজার সাথে কোনো ক্লায়েন্ট মেলেনি।'],
+
+  // overview
+  'ov.of_month': ['of {0} this month', 'এই মাসে {0}-এর মধ্যে'], 'ov.left': ['{0} left', 'বাকি {0}টি'],
+  'ov.lim_rpm': ['Requests / min per key', 'প্রতি key-তে অনুরোধ / মিনিট'], 'ov.lim_keys': ['API keys', 'API key'],
+  'ov.lim_sas': ['Service accounts', 'Service account'], 'ov.lim_apps': ['Apps', 'অ্যাপ'], 'ov.next': ['Next step', 'পরের ধাপ'],
+  'ov.vs': ['{0} valid · {1} rejected', '{0}টি valid · {1}টি rejected'], 'ov.rate': ['Valid rate', 'Valid-এর হার'],
+  'ov.rate_sub': ['Share of valid verifications this month', 'এই মাসে valid verification-এর অংশ'],
+  'ov.chart_sub': ['Daily verifications - valid vs rejected', 'দৈনিক verification - valid বনাম rejected'],
+  'ov.hover': ['Hover or tap a bar for details.', 'বিস্তারিত দেখতে কোনো বারের ওপর হোভার বা ট্যাপ করুন।'],
+  'ov.no_data': ['No verifications in this period yet.', 'এই সময়ে এখনো কোনো verification নেই।'],
+
+  // setup + wizard
+  'setup.drop': ['Drop your JSON key here, or click to choose a file', 'JSON key এখানে ছেড়ে দিন, অথবা ক্লিক করে ফাইল বাছুন'],
+  'setup.drop_hint': ['.json file, up to 16 KB', '.json ফাইল, সর্বোচ্চ ১৬ KB'],
+  'setup.no_apps': ['No app connected to this key yet. Add a package name below.', 'এই key-তে এখনো কোনো অ্যাপ যুক্ত নেই। নিচে package name যোগ করুন।'],
+  'setup.none_p': ['Upload your first service account above. PlayBot tests it against Google before saving.', 'উপরে প্রথম service account আপলোড করুন। সেভ করার আগে PlayBot সেটি Google-এর সাথে পরীক্ষা করে।'],
+  'wiz.next': ['Up next', 'এখন করুন'], 'wiz.mark': ['Mark as done', 'সম্পন্ন চিহ্নিত করুন'], 'wiz.go_upload': ['Go to upload form', 'আপলোড ফর্মে যান'],
+
+  // keys / hooks / purchases / billing
+  'keys.none': ['No API keys yet', 'এখনো কোনো API key নেই'], 'keys.none_p': ['Create your first key above to start calling the API.', 'API ব্যবহার শুরু করতে উপরে প্রথম key বানান।'],
+  'hooks.no_events': ['No events delivered yet.', 'এখনো কোনো event পাঠানো হয়নি।'],
+  'pur.none_p': ['Verified purchases appear here as soon as your app calls /v1/verify.', 'আপনার অ্যাপ /v1/verify কল করলেই verify হওয়া purchase এখানে দেখা যাবে।'],
+  'bill.summary': ['Order summary', 'অর্ডার সারাংশ'],
+
+  // landing page
+  'land.nav_features': ['Features', 'ফিচার'], 'land.nav_pricing': ['Pricing', 'প্রাইসিং'],
+  'land.eyebrow': ['Google Play in-app purchase verification', 'Google Play in-app purchase verification'],
+  'land.feat_title': ['Everything between your app and Google Play', 'আপনার অ্যাপ আর Google Play-র মাঝের সবকিছু'],
+  'land.feat_sub': ['PlayBot verifies purchases on the server side, so a fake receipt never unlocks anything in your app.', 'PlayBot server-side-এ purchase verify করে, তাই ভুয়া receipt দিয়ে আপনার অ্যাপে কিছুই আনলক হয় না।'],
+  'land.f1t': ['Stops replayed tokens', 'Replay করা token আটকায়'], 'land.f2t': ['Refund alerts', 'Refund alert'],
+  'land.f3t': ['Keys stay secret', 'Key গোপন থাকে'], 'land.f4t': ['Telegram bot included', 'Telegram bot সাথেই'],
+  'land.how_title': ['Live in three steps', 'তিন ধাপেই চালু'],
+  'land.how_sub': ['Most teams are verifying real purchases within 15 minutes.', 'বেশিরভাগ টিম ১৫ মিনিটের মধ্যেই আসল purchase verify করতে শুরু করে।'],
+  'land.how1t': ['Connect Google Play', 'Google Play যুক্ত করুন'], 'land.how1': ['Upload a service account key and your package name. PlayBot tests it against Google.', 'Service account key ও package name দিন। PlayBot Google-এর সাথে সেটি পরীক্ষা করে নেয়।'],
+  'land.how2t': ['Create an API key', 'API key বানান'], 'land.how2': ['Create a key in the dashboard and put it in your server or Telegram bot.', 'Dashboard থেকে key বানিয়ে আপনার server বা Telegram bot-এ বসান।'],
+  'land.how3t': ['Call /v1/verify', '/v1/verify কল করুন'], 'land.how3': ['Send the purchase token and get a clear valid / not valid answer - once per token.', 'Purchase token পাঠান, পরিষ্কার valid / not valid উত্তর পান - প্রতিটি token একবারই।'],
+  'land.pricing_sub': ['Start free. Upgrade when real buyers arrive.', 'ফ্রি-তে শুরু করুন। আসল buyer এলে আপগ্রেড করুন।'],
+  'land.free_b1': ['Anti-replay verification API', 'Anti-replay verification API'], 'land.free_b2': ['Dashboard, API keys and purchase history', 'Dashboard, API key ও purchase history'],
+  'land.free_b3': ['Free monthly quota to get started', 'শুরু করার জন্য ফ্রি মাসিক কোটা'],
+  'land.pro_b1': ['Higher monthly quota and rate limit', 'বেশি মাসিক কোটা ও rate limit'], 'land.pro_b2': ['More apps, API keys and service accounts', 'আরও বেশি অ্যাপ, API key ও service account'],
+  'land.pro_b3': ['Pay in USDT via Binance - no card needed', 'Binance-এ USDT দিয়ে পেমেন্ট - card লাগে না'],
+  'land.pro_price': ['Pay in USDT', 'USDT-তে পেমেন্ট'], 'land.popular': ['For live apps', 'Live অ্যাপের জন্য'],
+  'land.cta_free': ['Start free', 'ফ্রি-তে শুরু করুন'], 'land.cta_pro': ['Get Pro', 'Pro নিন'],
+  'auth.forgot': ['Forgot password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
+  'forgot.title': ['Forgot your password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
+  'forgot.body': ['Enter your account email. If an account exists, we will send a 6-digit reset code.', 'আপনার অ্যাকাউন্টের ইমেইল দিন। অ্যাকাউন্ট থাকলে আমরা ৬ অঙ্কের রিসেট কোড পাঠাব।'],
+  'forgot.submit': ['Send reset code', 'রিসেট কোড পাঠান'],
+  'reset.title': ['Reset your password', 'পাসওয়ার্ড রিসেট করুন'],
+  'reset.body': ['If an account with that email exists, a 6-digit code was sent to it. Enter the code and choose a new password. The code expires in 15 minutes.', 'ওই ইমেইলে অ্যাকাউন্ট থাকলে ৬ অঙ্কের কোড পাঠানো হয়েছে। কোডটি দিয়ে নতুন পাসওয়ার্ড বাছুন। কোডটির মেয়াদ ১৫ মিনিট।'],
+  'reset.code': ['Reset code', 'রিসেট কোড'],
+  'reset.new_password': ['New password', 'নতুন পাসওয়ার্ড'],
+  'reset.submit': ['Set new password', 'নতুন পাসওয়ার্ড বসান'],
+  'reset.done': ['Password changed. Log in with your new password.', 'পাসওয়ার্ড বদলেছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।'],
+  'reset.again': ['No code? Send again', 'কোড পাননি? আবার পাঠান'],
+  'err.captcha_failed': ['Security check failed. Please complete the verification and try again.', 'নিরাপত্তা যাচাই ব্যর্থ। যাচাইটি শেষ করে আবার চেষ্টা করুন।'],
+  'land.per_month': ['/ month', '/ মাস'],
+  'land.limits': ['verifications/month · apps', 'verify/মাস · app'],
+  'adm.delete_client': ['Delete permanently', 'স্থায়ীভাবে মুছুন'],
+  'adm.delete_q': ['PERMANENTLY delete {0} and ALL their data (keys, apps, purchases, payments)? This cannot be undone. Type the email to confirm:', '{0} এবং তার সব ডেটা (key, app, purchase, payment) স্থায়ীভাবে মুছবেন? এটা ফেরত আনা যাবে না। নিশ্চিত করতে ইমেইলটি লিখুন:'],
+  'adm.delete_mismatch': ['Email did not match. Nothing was deleted.', 'ইমেইল মেলেনি। কিছুই মোছা হয়নি।'],
+  'adm.delete_done': ['Deleted {0} permanently.', '{0} স্থায়ীভাবে মোছা হয়েছে।'],
+  'adm.reset_pw': ['Reset password', 'পাসওয়ার্ড রিসেট'],
+  'adm.reset_pw_q': ['Set a new password for {0} (at least 10 characters). They will be signed out everywhere. Tell them the password yourself:', '{0}-এর জন্য নতুন পাসওয়ার্ড বসান (কমপক্ষে ১০ অক্ষর)। সব জায়গা থেকে logout হয়ে যাবে। পাসওয়ার্ডটি নিজে জানিয়ে দিন:'],
+  'adm.reset_pw_done': ['Password reset for {0}.', '{0}-এর পাসওয়ার্ড রিসেট হয়েছে।'],
 });
