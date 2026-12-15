@@ -1,0 +1,137 @@
+/* EN / বাংলা strings. Each entry: key: [English, বাংলা]. {0},{1}... are placeholders. */
+Object.assign(PB.T, {
+  // common
+  'copy': ['Copy', 'কপি'], 'copied': ['Copied', 'কপি হয়েছে'], 'copy_failed': ['Copy failed', 'কপি করা যায়নি'],
+  'saved': ['Saved', 'সেভ হয়েছে'], 'delete': ['Delete', 'মুছুন'], 'fatal': ['Something went wrong', 'কিছু একটা সমস্যা হয়েছে'],
+
+  // auth
+  'auth.login': ['Log in', 'লগইন'], 'auth.signup': ['Sign up', 'সাইন আপ'], 'auth.logout': ['Log out', 'লগআউট'],
+  'auth.login_title': ['Welcome back', 'আবার স্বাগতম'], 'auth.signup_title': ['Create your account', 'অ্যাকাউন্ট খুলুন'],
+  'auth.tag': ['Verify Google Play purchases with one simple API.', 'একটি সহজ API দিয়ে Google Play purchase যাচাই করুন।'],
+  'auth.email': ['Email', 'ইমেইল'], 'auth.password': ['Password', 'পাসওয়ার্ড'], 'auth.pw_hint': ['At least 10 characters.', 'কমপক্ষে ১০ অক্ষর।'],
+  'auth.to_signup': ['No account? Sign up', 'অ্যাকাউন্ট নেই? সাইন আপ করুন'], 'auth.to_login': ['Have an account? Log in', 'অ্যাকাউন্ট আছে? লগইন করুন'],
+
+  // nav
+  'nav.overview': ['Overview', 'ওভারভিউ'], 'nav.setup': ['Play setup', 'Play সেটআপ'], 'nav.keys': ['API keys', 'API কী'],
+  'nav.hooks': ['Webhooks & RTDN', 'ওয়েবহুক ও RTDN'], 'nav.purchases': ['Purchases', 'ক্রয়ের তালিকা'], 'nav.billing': ['Plan & payment', 'প্ল্যান ও পেমেন্ট'], 'nav.admin': ['Admin', 'অ্যাডমিন'],
+
+  // overview
+  'ov.plan': ['Your plan', 'আপনার প্ল্যান'], 'ov.upgrade': ['Upgrade to Pro', 'Pro-তে আপগ্রেড'], 'ov.expires': ['Pro active until {0}', 'Pro চালু থাকবে {0} পর্যন্ত'],
+  'ov.quota': ['This month: {0} of {1} verifications used - {2} left', 'এই মাসে {1}-এর মধ্যে {0}টি verify হয়েছে - বাকি {2}টি'],
+  'ov.limits': ['Rate limit {0}/min per key · {1} keys · {2} service account(s) · {3} app(s)', 'রেট লিমিট প্রতি কী-তে {0}/মিনিট · {1}টি কী · {2}টি service account · {3}টি অ্যাপ'],
+  'ov.today': ['Today', 'আজ'], 'ov.month': ['This month', 'এই মাস'], 'ov.valid': ['valid', 'valid'], 'ov.rejected': ['rejected', 'rejected'],
+  'ov.chart': ['Verifications - last 30 days', 'Verify - গত ৩০ দিন'],
+  'ov.mock': ['MOCK MODE: Google Play is simulated. Never use this in production.', 'MOCK MODE: Google Play সিমুলেট করা হচ্ছে। প্রোডাকশনে কখনো ব্যবহার করবেন না।'],
+  'ov.no_app': ['No app connected yet. Connect your Play service account first.', 'এখনো কোনো অ্যাপ যুক্ত হয়নি। আগে Play service account যুক্ত করুন।'], 'ov.go_setup': ['Go to setup', 'সেটআপে যান'],
+
+  // setup
+  'setup.guide': ['Setup guide (do all steps in order)', 'সেটআপ গাইড (সব ধাপ পরপর করুন)'],
+  'setup.warn': ['Uploading the JSON file is NOT enough. The service account must also be invited in Play Console with access to your app (step 3), and the package name must match exactly (step 5). Complete steps 1-5 first.',
+    'শুধু JSON ফাইল আপলোড করলেই হবে না। Service account-কে Play Console-এ আপনার অ্যাপের access দিয়ে invite করতে হবে (ধাপ ৩) এবং package name হুবহু মিলতে হবে (ধাপ ৫)। আগে ধাপ ১-৫ শেষ করুন।'],
+  'setup.s1t': ['Enable the Google Play Android Developer API', 'Google Play Android Developer API চালু করুন'],
+  'setup.s1': ['Google Cloud Console → pick or create a project → APIs & Services → enable “Google Play Android Developer API”.', 'Google Cloud Console → একটি প্রজেক্ট বাছুন বা বানান → APIs & Services → “Google Play Android Developer API” Enable করুন।'],
+  'setup.s2t': ['Create a service account and download its JSON key', 'Service account বানিয়ে JSON key ডাউনলোড করুন'],
+  'setup.s2': ['IAM & Admin → Service Accounts → Create. Open it → Keys → Add key → Create new key → JSON. Keep that file private.', 'IAM & Admin → Service Accounts → Create। সেটি খুলে Keys → Add key → Create new key → JSON। ফাইলটা গোপন রাখুন।'],
+  'setup.s3t': ['Give the service account access to your app in Play Console (required!)', 'Play Console-এ service account-কে আপনার অ্যাপের permission দিন (বাধ্যতামূলক!)'],
+  'setup.s3': ['Play Console → Users and permissions → Invite new users → paste the service account email (name@project.iam.gserviceaccount.com). Under App permissions add YOUR app and tick: View app information, View financial data, Manage orders and subscriptions. Then Invite user. Without this step Google rejects every call, even with a valid JSON.',
+    'Play Console → Users and permissions → Invite new users → service account-এর ইমেইল (name@project.iam.gserviceaccount.com) পেস্ট করুন। App permissions-এ আপনার অ্যাপ যোগ করে টিক দিন: View app information, View financial data, Manage orders and subscriptions। তারপর Invite user। এই ধাপ ছাড়া JSON ঠিক থাকলেও Google প্রতিটি call বাতিল করবে।'],
+  'setup.s4t': ['Wait for the permission to take effect', 'Permission কার্যকর হওয়া পর্যন্ত অপেক্ষা করুন'],
+  'setup.s4': ['Usually a few minutes, sometimes several hours (Google says up to 24h). If the upload below fails with “cannot access this app”, wait and try again.', 'সাধারণত কয়েক মিনিট, কখনো কয়েক ঘণ্টা (Google বলে ২৪ ঘণ্টা পর্যন্ত)। নিচের আপলোডে “cannot access this app” এলে অপেক্ষা করে আবার চেষ্টা করুন।'],
+  'setup.s5t': ['Use the exact package name', 'Package name হুবহু মেলান'],
+  'setup.s5': ['Enter the applicationId exactly as in Play Console (e.g. com.company.app). It must be the same app you granted access to in step 3 and the packageName your app sends. One package can belong to one PlayBot account only.',
+    'Play Console-এ থাকা applicationId হুবহু লিখুন (যেমন com.company.app)। এটি ধাপ ৩-এ access দেওয়া অ্যাপ এবং আপনার অ্যাপ যে packageName পাঠায় তার সাথে মিলতে হবে। একটি package শুধু একটি PlayBot অ্যাকাউন্টে থাকতে পারে।'],
+  'setup.s6t': ['Upload here - PlayBot tests it against Google', 'এখানে আপলোড করুন - PlayBot Google-এ টেস্ট করে দেখবে'],
+  'setup.s6': ['On upload PlayBot signs in with the key and makes a real test call for your package. It is saved only if both work. The key is encrypted (AES-GCM) and is never shown again.', 'আপলোডের সময় PlayBot key দিয়ে সাইন-ইন করে আপনার package-এর জন্য সত্যিকারের test call করে। দুটোই সফল হলে তবেই সেভ হয়। Key এনক্রিপ্ট (AES-GCM) করে রাখা হয় এবং আর কখনো দেখানো হয় না।'],
+  'setup.new': ['Add service account + app', 'Service account + অ্যাপ যোগ করুন'], 'setup.label': ['Label', 'লেবেল'], 'setup.pkg': ['Package name', 'Package name'],
+  'setup.pkg_hint': ['Exactly as in Play Console, e.g. com.company.app', 'Play Console-এর মতো হুবহু, যেমন com.company.app'],
+  'setup.json': ['Service account JSON file', 'Service account JSON ফাইল'], 'setup.paste': ['…or paste the JSON', '…অথবা JSON পেস্ট করুন'],
+  'setup.confirm': ['I invited the service account in Play Console with access to this app, and the package name is exact.', 'আমি Play Console-এ service account-কে এই অ্যাপের access দিয়ে invite করেছি এবং package name হুবহু দিয়েছি।'],
+  'setup.upload': ['Test & save', 'টেস্ট করে সেভ করুন'], 'setup.need_json': ['Choose the JSON file or paste its content.', 'JSON ফাইল বাছুন বা কনটেন্ট পেস্ট করুন।'],
+  'setup.too_big': ['File is too large for a service account key.', 'ফাইলটি service account key-র জন্য অনেক বড়।'], 'setup.loaded': ['Loaded: {0}', 'লোড হয়েছে: {0}'],
+  'setup.done': ['Verified with Google and saved', 'Google-এ যাচাই হয়ে সেভ হয়েছে'],
+  'setup.secure': ['The key is sent over HTTPS, encrypted with AES-GCM and can never be viewed again. To change it, delete and upload again.', 'Key HTTPS-এ পাঠানো হয়, AES-GCM দিয়ে এনক্রিপ্ট হয় এবং আর দেখা যায় না। বদলাতে চাইলে মুছে আবার আপলোড করুন।'],
+  'setup.none': ['No service account yet.', 'এখনো কোনো service account নেই।'], 'setup.added': ['Added {0}', 'যোগ হয়েছে {0}'],
+  'setup.add_app': ['Add package', 'Package যোগ করুন'], 'setup.del_sa_q': ['Delete this service account and its apps?', 'এই service account ও তার অ্যাপগুলো মুছবেন?'], 'setup.del_app_q': ['Remove this app and its purchase history?', 'এই অ্যাপ ও তার purchase history মুছবেন?'],
+
+  // keys
+  'keys.title': ['API keys', 'API কী'], 'keys.hint': ['Use a key in the Authorization header. Keys are stored hashed; you see the full key only once.', 'Authorization header-এ key ব্যবহার করুন। Key হ্যাশ করে রাখা হয়; সম্পূর্ণ key শুধু একবার দেখা যায়।'],
+  'keys.create': ['Create key', 'কী বানান'], 'keys.name': ['Name', 'নাম'], 'keys.key': ['Key', 'কী'], 'keys.status': ['Status', 'অবস্থা'], 'keys.last': ['Last used', 'শেষ ব্যবহার'],
+  'keys.revoke': ['Revoke', 'বাতিল'], 'keys.revoke_q': ['Revoke this key? Apps using it will stop working.', 'এই key বাতিল করবেন? যে অ্যাপ এটি ব্যবহার করছে সেটা কাজ করবে না।'],
+  'keys.once': ['Copy this key now. It will NOT be shown again.', 'এখনই key কপি করুন। এটি আর দেখানো হবে না।'], 'keys.quick': ['Quick start', 'দ্রুত শুরু'], 'keys.endpoints': ['Endpoints', 'Endpoint'],
+
+  // hooks
+  'hooks.wh_title': ['Your webhook', 'আপনার ওয়েবহুক'], 'hooks.wh_hint': ['PlayBot sends signed events (refund, cancel, renew…) to this HTTPS URL.', 'Refund, cancel, renew ইত্যাদি ঘটনা PlayBot এই HTTPS URL-এ signed হিসেবে পাঠায়।'],
+  'hooks.save': ['Save', 'সেভ'], 'hooks.test': ['Send test event', 'টেস্ট ইভেন্ট পাঠান'], 'hooks.test_ok': ['Delivered', 'পৌঁছেছে'], 'hooks.test_fail': ['Failed (HTTP {0})', 'ব্যর্থ (HTTP {0})'],
+  'hooks.rotate': ['New secret', 'নতুন secret'], 'hooks.rotate_q': ['Generate a new signing secret? The old one stops working.', 'নতুন signing secret বানাবেন? পুরোনোটা আর কাজ করবে না।'],
+  'hooks.secret_once': ['Signing secret - copy it now, it is shown only once.', 'Signing secret - এখনই কপি করুন, শুধু একবার দেখানো হয়।'],
+  'hooks.sig': ['Verify every request signature on your server:', 'আপনার সার্ভারে প্রতিটি request-এর signature যাচাই করুন:'], 'hooks.ev': ['Event', 'ইভেন্ট'], 'hooks.time': ['Time', 'সময়'],
+  'hooks.rtdn_title': ['Google real-time notifications (RTDN)', 'Google real-time notification (RTDN)'],
+  'hooks.rtdn_hint': ['Lets Google tell PlayBot about refunds, cancellations and renewals instantly.', 'Refund, cancel ও renew হলে Google সঙ্গে সঙ্গে PlayBot-কে জানাতে পারে।'],
+  'hooks.rtdn_s1': ['Google Cloud → Pub/Sub → create a topic. Grant google-play-developer-notifications@system.gserviceaccount.com the “Pub/Sub Publisher” role on it.', 'Google Cloud → Pub/Sub → একটি topic বানান। এতে google-play-developer-notifications@system.gserviceaccount.com-কে “Pub/Sub Publisher” role দিন।'],
+  'hooks.rtdn_s2': ['Create a Push subscription on that topic with the PlayBot URL below as endpoint. Recommended: enable authentication with a service account and set the Audience shown below.', 'ওই topic-এ একটি Push subscription বানান, endpoint হবে নিচের PlayBot URL। প্রস্তাবিত: service account দিয়ে authentication চালু করে নিচের Audience বসান।'],
+  'hooks.rtdn_s3': ['Play Console → your app → Monetize → Monetization setup → Real-time developer notifications → paste the topic name → Send test notification.', 'Play Console → আপনার অ্যাপ → Monetize → Monetization setup → Real-time developer notifications → topic name পেস্ট করুন → Send test notification।'],
+  'hooks.rtdn_s4': ['Events are relayed only for purchases verified through PlayBot. Each Pub/Sub messageId is processed once; duplicates are ignored.', 'শুধু PlayBot-এ verify হওয়া purchase-এর ইভেন্ট পাঠানো হয়। প্রতিটি Pub/Sub messageId একবারই প্রসেস হয়; ডুপ্লিকেট উপেক্ষা করা হয়।'],
+  'hooks.status': ['Status', 'অবস্থা'], 'hooks.rtdn_gen': ['Generate RTDN URL', 'RTDN URL বানান'], 'hooks.rtdn_rotate': ['Rotate RTDN URL', 'RTDN URL বদলান'],
+  'hooks.rtdn_rotate_q': ['Generate a new URL? You must update the Pub/Sub subscription afterwards.', 'নতুন URL বানাবেন? এরপর Pub/Sub subscription আপডেট করতে হবে।'],
+  'hooks.rtdn_once': ['Push endpoint URL - copy it now, it is shown only once.', 'Push endpoint URL - এখনই কপি করুন, শুধু একবার দেখানো হয়।'],
+  'hooks.oidc_title': ['Extra check: Google OIDC token', 'বাড়তি যাচাই: Google OIDC token'], 'hooks.oidc_hint': ['Enter the service account used for push authentication. PlayBot will then reject any push without Google’s valid signed token.', 'Push authentication-এর service account লিখুন। তখন Google-এর বৈধ signed token ছাড়া কোনো push গ্রহণ করা হবে না।'],
+  'hooks.audience': ['Audience', 'Audience'], 'hooks.oidc_email': ['Push service account email (optional)', 'Push service account ইমেইল (ঐচ্ছিক)'],
+
+  // purchases
+  'pur.title': ['Recent verifications', 'সাম্প্রতিক verify'], 'pur.order': ['Order ID', 'Order ID'], 'pur.product': ['Product', 'প্রোডাক্ট'], 'pur.time': ['Time', 'সময়'], 'pur.more': ['Load more', 'আরও দেখুন'], 'pur.none': ['Nothing here yet.', 'এখনো কিছু নেই।'],
+
+  // billing
+  'bill.month': ['month', 'মাস'], 'bill.months': ['{0} month(s)', '{0} মাস'], 'bill.lim': ['{0} verifications/month · {1} requests/min · {2} apps', 'মাসে {0}টি verify · {1} request/মিনিট · {2}টি অ্যাপ'],
+  'bill.unavailable': ['Paid plans are not available right now.', 'পেইড প্ল্যান এখন চালু নেই।'], 'bill.pay_title': ['Pay with USDT (Binance)', 'USDT দিয়ে পেমেন্ট (Binance)'],
+  'bill.net_warn_title': ['Network warning - read before sending', 'নেটওয়ার্ক সতর্কতা - পাঠানোর আগে পড়ুন'],
+  'bill.net_warn': ['We accept USDT ONLY on: {0}. Sending on any other network (or any other coin) loses the funds permanently. Funds sent on a wrong network CANNOT be recovered or refunded, and the responsibility is entirely yours as the sender.', 'আমরা শুধুমাত্র এই নেটওয়ার্কে USDT নিই: {0}। অন্য কোনো নেটওয়ার্কে (বা অন্য কয়েনে) পাঠালে টাকা স্থায়ীভাবে হারিয়ে যায়। ভুল নেটওয়ার্কে পাঠানো টাকা উদ্ধার বা ফেরত দেওয়া সম্ভব নয় এবং এর সম্পূর্ণ দায় প্রেরক হিসেবে আপনার।'],
+  'bill.s1': ['Choose the period and the network below. The address shown belongs to that exact network.', 'নিচে মেয়াদ ও নেটওয়ার্ক বাছুন। যে ঠিকানা দেখাবে সেটি ঠিক ওই নেটওয়ার্কের।'],
+  'bill.s2': ['In Binance: Wallet → Withdraw → USDT. Select the SAME network, paste the address and send the exact total.', 'Binance-এ: Wallet → Withdraw → USDT। একই নেটওয়ার্ক বাছুন, ঠিকানা পেস্ট করুন এবং পুরো অঙ্ক পাঠান।'],
+  'bill.s3': ['After sending, copy the transaction ID (TxID / hash).', 'পাঠানোর পর transaction ID (TxID / hash) কপি করুন।'],
+  'bill.s4': ['Paste the TxID below and confirm. An admin verifies it on-chain and activates Pro. Each TxID can be used only once.', 'নিচে TxID পেস্ট করে নিশ্চিত করুন। অ্যাডমিন অন-চেইনে যাচাই করে Pro চালু করবে। প্রতিটি TxID শুধু একবারই ব্যবহার করা যায়।'],
+  'bill.send_to': ['Send USDT on the {0} network ONLY, to this address:', 'শুধুমাত্র {0} নেটওয়ার্কে এই ঠিকানায় USDT পাঠান:'],
+  'bill.period': ['Period', 'মেয়াদ'], 'bill.network': ['Network', 'নেটওয়ার্ক'], 'bill.total': ['Total to send: {0} USDT for {1} month(s)', 'মোট পাঠাতে হবে: {0} USDT ({1} মাস)'],
+  'bill.txid_hint': ['A TxID can be submitted only once. Duplicates are rejected.', 'একটি TxID শুধু একবারই জমা দেওয়া যায়। ডুপ্লিকেট বাতিল হয়।'],
+  'bill.confirm': ['I sent USDT on the network selected above. I understand that sending on a wrong network loses the funds permanently and that this is my own responsibility.', 'আমি উপরে বাছাই করা নেটওয়ার্কেই USDT পাঠিয়েছি। আমি বুঝি যে ভুল নেটওয়ার্কে পাঠালে টাকা স্থায়ীভাবে হারিয়ে যায় এবং এর দায় আমার নিজের।'],
+  'bill.submit': ['Submit TxID', 'TxID জমা দিন'], 'bill.sent': ['Submitted. Waiting for admin approval.', 'জমা হয়েছে। অ্যাডমিনের অনুমোদনের অপেক্ষায়।'],
+  'bill.history': ['Your payments', 'আপনার পেমেন্ট'], 'bill.none': ['No payments yet.', 'এখনো কোনো পেমেন্ট নেই।'], 'bill.date': ['Date', 'তারিখ'], 'bill.amount': ['Amount', 'পরিমাণ'],
+
+  // statuses
+  'st.valid': ['valid', 'valid'], 'st.pending': ['pending', 'অপেক্ষমান'], 'st.refunded': ['refunded', 'refunded'], 'st.expired': ['expired', 'মেয়াদ শেষ'], 'st.canceled': ['canceled', 'canceled'],
+  'st.rejected': ['rejected', 'প্রত্যাখ্যাত'], 'st.approved': ['approved', 'অনুমোদিত'], 'st.active': ['active', 'সক্রিয়'], 'st.delivered': ['delivered', 'পৌঁছেছে'], 'st.failed': ['failed', 'ব্যর্থ'],
+  'st.free': ['free', 'free'], 'st.pro': ['pro', 'pro'], 'st.revoked': ['revoked', 'বাতিল'], 'st.suspended': ['suspended', 'স্থগিত'], 'st.skipped': ['skipped', 'বাদ'],
+
+  // errors
+  'err.network': ['Cannot reach the server. Check your connection.', 'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।'],
+  'err.invalid_credentials': ['Wrong email or password.', 'ইমেইল বা পাসওয়ার্ড ভুল।'], 'err.email_taken': ['This email is already registered.', 'এই ইমেইল আগেই নিবন্ধিত।'],
+  'err.too_many_attempts': ['Too many attempts. Please wait and try again later.', 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।'], 'err.rate_limited': ['Too many requests. Slow down.', 'অনেক বেশি request। একটু ধীরে করুন।'],
+  'err.txid_used': ['This TxID was already submitted and cannot be used again.', 'এই TxID আগেই জমা দেওয়া হয়েছে, আবার ব্যবহার করা যাবে না।'],
+  'err.network_not_confirmed': ['Please confirm the network warning checkbox.', 'নেটওয়ার্ক সতর্কতার বক্সটি টিক দিয়ে নিশ্চিত করুন।'],
+  'err.no_package_access': ['Google says this service account cannot access this app. In Play Console → Users and permissions, invite the service account email and grant access to this exact app (View app information, View financial data, Manage orders and subscriptions). Wait a few minutes and try again.',
+    'Google বলছে এই service account এই অ্যাপে access পায়নি। Play Console → Users and permissions-এ service account-এর ইমেইল invite করে ঠিক এই অ্যাপের access দিন (View app information, View financial data, Manage orders and subscriptions)। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।'],
+  'err.service_account_rejected': ['Google rejected this key. Use an active JSON key from a service account whose project has the Google Play Android Developer API enabled.', 'Google এই key গ্রহণ করেনি। যে প্রজেক্টে Google Play Android Developer API চালু, তার service account-এর সক্রিয় JSON key ব্যবহার করুন।'],
+  'err.invalid_service_account': ['This is not a valid service account JSON key.', 'এটি বৈধ service account JSON key নয়।'],
+  'err.package_taken': ['This package name is already registered to an account.', 'এই package name আগেই একটি অ্যাকাউন্টে নিবন্ধিত।'],
+  'err.csrf_invalid': ['Session check failed. Reload the page and try again.', 'সেশন যাচাই ব্যর্থ। পেজ রিলোড করে আবার চেষ্টা করুন।'], 'err.bad_origin': ['Request blocked (origin not allowed).', 'Request আটকানো হয়েছে (origin অনুমোদিত নয়)।'],
+  'err.unauthenticated': ['Please log in.', 'অনুগ্রহ করে লগইন করুন।'], 'err.account_suspended': ['This account is suspended. Contact support.', 'এই অ্যাকাউন্ট স্থগিত। সাপোর্টে যোগাযোগ করুন।'],
+  'err.master_key_mismatch': ['Uploads are temporarily disabled by the administrator.', 'অ্যাডমিন সাময়িকভাবে আপলোড বন্ধ রেখেছেন।'], 'err.upstream_unavailable': ['Google is temporarily unavailable. Try again shortly.', 'Google সাময়িকভাবে পাওয়া যাচ্ছে না। একটু পরে চেষ্টা করুন।'],
+
+  // admin
+  'adm.overview': ['Overview', 'ওভারভিউ'], 'adm.clients': ['Clients', 'ক্লায়েন্ট'], 'adm.payments': ['Payments', 'পেমেন্ট'], 'adm.plans': ['Plans & pricing', 'প্ল্যান ও দাম'], 'adm.binance': ['Binance payment', 'Binance পেমেন্ট'], 'adm.back': ['Dashboard', 'ড্যাশবোর্ড'],
+  'adm.mk_bad': ['DANGER: MASTER_KEY does not match the key used for stored data. Stored service accounts cannot be decrypted. Restore the original key from your backup NOW.', 'বিপদ: MASTER_KEY সংরক্ষিত ডেটার key-র সাথে মেলে না। Service account ডিক্রিপ্ট করা যাচ্ছে না। এখনই ব্যাকআপ থেকে আসল key ফিরিয়ে আনুন।'],
+  'adm.mk_ok': ['Master encryption key check: OK', 'Master encryption key যাচাই: ঠিক আছে'], 'adm.pro_active': ['Active Pro', 'সক্রিয় Pro'], 'adm.suspended': ['Suspended', 'স্থগিত'],
+  'adm.pending_pay': ['Pending payments', 'অপেক্ষমান পেমেন্ট'], 'adm.verifies_today': ['Verifications today', 'আজকের verify'], 'adm.verifies_month': ['Verifications this month', 'এ মাসের verify'],
+  'adm.search': ['Search by email…', 'ইমেইল দিয়ে খুঁজুন…'], 'adm.pro_days': ['Pro days:', 'Pro-এর দিন:'], 'adm.email': ['Email', 'ইমেইল'], 'adm.plan': ['Plan', 'প্ল্যান'], 'adm.usage': ['Month (total / valid)', 'মাস (মোট / valid)'], 'adm.keys_apps': ['Keys / apps', 'কী / অ্যাপ'],
+  'adm.suspend': ['Suspend', 'স্থগিত করুন'], 'adm.unsuspend': ['Unsuspend', 'চালু করুন'], 'adm.set_pro': ['Set Pro', 'Pro দিন'], 'adm.set_free': ['Set Free', 'Free করুন'],
+  'adm.f_pending': ['Pending only', 'শুধু অপেক্ষমান'], 'adm.f_all': ['All', 'সব'], 'adm.net_ok': ['network confirmed by client', 'ক্লায়েন্ট নেটওয়ার্ক নিশ্চিত করেছে'], 'adm.net_no': ['no network confirmation', 'নেটওয়ার্ক নিশ্চিত করেনি'],
+  'adm.approve': ['Approve', 'অনুমোদন'], 'adm.approve_q': ['Approve {0}: ${1} on {2}? Check the TxID on-chain first.', '{0}-কে অনুমোদন দেবেন: ${1} ({2})? আগে অন-চেইনে TxID দেখে নিন।'], 'adm.reject': ['Reject', 'বাতিল'], 'adm.reject_note': ['Reason (shown to the client):', 'কারণ (ক্লায়েন্টকে দেখানো হবে):'],
+  'adm.pay_hint': ['Verify each TxID on the blockchain (amount, network, receiving address) before approving. A TxID can never be reused.', 'অনুমোদনের আগে প্রতিটি TxID ব্লকচেইনে যাচাই করুন (অঙ্ক, নেটওয়ার্ক, প্রাপক ঠিকানা)। TxID আর কখনো ব্যবহার করা যায় না।'],
+  'adm.plans_hint': ['Limits and prices are stored in the database. Changes apply to all clients within about a minute.', 'Limit ও দাম ডেটাবেসে থাকে। পরিবর্তন প্রায় এক মিনিটের মধ্যে সব ক্লায়েন্টের জন্য কার্যকর হয়।'],
+  'adm.f_rpm': ['Requests / minute / key', 'Request / মিনিট / কী'], 'adm.f_monthly': ['Verifications / month', 'Verify / মাস'], 'adm.f_keys': ['Max API keys', 'সর্বোচ্চ API কী'], 'adm.f_sas': ['Max service accounts', 'সর্বোচ্চ service account'], 'adm.f_apps': ['Max apps', 'সর্বোচ্চ অ্যাপ'], 'adm.f_price': ['Price (USDT / month)', 'দাম (USDT / মাস)'],
+  'adm.binance_hint': ['USDT wallets and Binance UID / Pay ID shown to clients on the payment page. Stored in the database - no redeploy needed. Double-check every address: clients send real money to these.', 'পেমেন্ট পেজে ক্লায়েন্টরা যে USDT wallet ও Binance UID / Pay ID দেখবে। ডেটাবেসে থাকে - redeploy লাগবে না। প্রতিটি ঠিকানা ভালো করে মিলিয়ে নিন: ক্লায়েন্টরা এখানেই আসল টাকা পাঠাবে।'],
+  'adm.binance_env': ['Currently showing values from environment variables. Saving here overrides them.', 'এখন environment variable-এর মান দেখাচ্ছে। এখানে সেভ করলে সেটাই প্রাধান্য পাবে।'],
+  'adm.wallet_addr': ['USDT deposit address', 'USDT deposit ঠিকানা'], 'adm.wallet_add': ['Add network', 'নেটওয়ার্ক যোগ করুন'],
+  'adm.pay_id': ['Binance UID / Pay ID (optional)', 'Binance UID / Pay ID (ঐচ্ছিক)'],
+  'adm.pay_id_hint': ['Shown on the payment page. Leave empty to hide it.', 'পেমেন্ট পেজে দেখানো হয়। লুকাতে চাইলে খালি রাখুন।'],
+  'adm.signin': ['Sign in on the dashboard first', 'আগে ড্যাশবোর্ডে লগইন করুন'],
+});
