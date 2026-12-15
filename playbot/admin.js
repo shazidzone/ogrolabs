@@ -25,7 +25,8 @@
     box.append(
       d.masterKey === 'mismatch' ? h('div', { class: 'alert err big', text: t('adm.mk_bad') }) : h('div', { class: 'alert ok', text: t('adm.mk_ok') }),
       h('div', { class: 'grid c3' }, stat(s.clients, t('adm.clients')), stat(s.pro, t('adm.pro_active')), stat(s.suspended, t('adm.suspended')),
-        stat(s.pendingPayments, t('adm.pending_pay')), stat(s.today, t('adm.verifies_today')), stat(s.month, t('adm.verifies_month'))));
+        stat(s.pendingPayments, t('adm.pending_pay')), stat(s.today, t('adm.verifies_today')), stat(s.month, t('adm.verifies_month')),
+        stat(s.emailVerified ?? 0, t('adm.email_verified')), stat(s.emailUnverified ?? 0, t('adm.email_unverified'))));
   }
 
   async function clients(box) {
@@ -35,7 +36,7 @@
     async function load() {
       const d = await api('GET', '/api/admin/clients?q=' + encodeURIComponent(q.value.trim()));
       mountBody(body, h('tbody', null, d.clients.map((c) => h('tr', null,
-        h('td', null, h('div', { text: c.email }), c.isAdmin ? h('span', { class: 'badge pro', text: 'admin' }) : null),
+        h('td', null, h('div', { text: c.email }), c.isAdmin ? h('span', { class: 'badge pro', text: 'admin' }) : null, c.emailVerified ? null : h('span', { class: 'badge pending', text: t('adm.email_unverified') })),
         h('td', null, badge(c.plan), c.planExpiresAt ? h('div', { class: 'mute small', text: dt(c.planExpiresAt) }) : null),
         h('td', null, badge(c.status)),
         h('td', { text: num(c.monthTotal) + ' / ' + num(c.monthValid) }),

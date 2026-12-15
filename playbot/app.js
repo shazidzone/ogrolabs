@@ -32,6 +32,35 @@
         h('p', { class: 'center small' }, h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showAuth(mode === 'login' ? 'signup' : 'login'); } }, t(mode === 'login' ? 'auth.to_signup' : 'auth.to_login'))))));
   }
 
+  // ------------------------------------------------------------------ email verification
+  let verifying = false;
+  function showVerify() {
+    verifying = true;
+    const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', required: true, maxlength: 6, placeholder: '123456' });
+    const msg = h('div');
+    const btn = h('button', { class: 'btn', type: 'submit' }, t('verify.submit'));
+    const resendBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => {
+      mount(msg, h('span'));
+      busy(resendBtn, () => api('POST', '/api/auth/resend-code', {}))
+        .then((r) => { if (r.emailVerified) { verifying = false; boot(); } else mount(msg, alertBox('ok', t('verify.sent'))); },
+              (e) => mount(msg, errBox(e)));
+    } }, t('verify.resend'));
+    const logoutBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => api('POST', '/api/auth/logout').then(() => { me = null; verifying = false; PB.setCsrf(''); showAuth(); }, (e) => toast(errText(e), true)) }, t('auth.logout'));
+    const form = h('form', {
+      onsubmit: (ev) => {
+        ev.preventDefault();
+        mount(msg, h('span'));
+        busy(btn, () => api('POST', '/api/auth/verify-email', { code: code.value.trim() }))
+          .then(() => { verifying = false; toast(t('verify.done')); boot(); }, (e) => mount(msg, errBox(e)));
+      },
+    }, field(t('verify.code'), code), msg, h('div', { class: 'row' }, btn, resendBtn, logoutBtn));
+    mount(root, h('div', { class: 'wrap' },
+      h('div', { class: 'row' }, h('span', { class: 'logo' }, 'Play', h('b', null, 'Bot')), h('span', { class: 'sp' }), langButton()),
+      h('div', { class: 'auth card' }, h('h1', { text: t('verify.title') }),
+        h('p', { class: 'mute', text: t('verify.body', me.client.email) }), form,
+        h('p', { class: 'mute small', text: t('verify.spam') }))));
+  }
+
   // ------------------------------------------------------------------ shell
   function shell(active) {
     const view = PB.safeAppend(h('div', { class: 'wrap', id: 'view' }));
@@ -288,6 +317,7 @@
   const VIEWS = { overview, setup, keys, hooks, purchases, billing };
   async function route() {
     if (!me) return;
+    if (me.client.verificationRequired) { showVerify(); return; }
     const want = location.hash.replace('#/', '');
     const name = VIEWS[want] ? want : 'overview';
     const box = shell(name);
@@ -297,7 +327,7 @@
     }
   }
   window.addEventListener('hashchange', route);
-  PB.onLang = () => (me ? route() : showAuth());
+  PB.onLang = () => (verifying && me ? showVerify() : me ? route() : showAuth());
 
   async function boot() {
     try {

@@ -9,6 +9,12 @@ Object.assign(PB.T, {
   'auth.login_title': ['Welcome back', 'আবার স্বাগতম'], 'auth.signup_title': ['Create your account', 'অ্যাকাউন্ট খুলুন'],
   'auth.tag': ['Verify Google Play purchases with one simple API.', 'একটি সহজ API দিয়ে Google Play purchase যাচাই করুন।'],
   'auth.email': ['Email', 'ইমেইল'], 'auth.password': ['Password', 'পাসওয়ার্ড'], 'auth.pw_hint': ['At least 10 characters.', 'কমপক্ষে ১০ অক্ষর।'],
+  'verify.title': ['Verify your email', 'ইমেইল যাচাই করুন'],
+  'verify.body': ['We sent a 6-digit code to {0}. Enter it below to activate your account. The code expires in 15 minutes.', 'আমরা {0}-এ একটি ৬ অঙ্কের কোড পাঠিয়েছি। অ্যাকাউন্ট চালু করতে নিচে কোডটি দিন। কোডটির মেয়াদ ১৫ মিনিট।'],
+  'verify.code': ['Verification code', 'যাচাই কোড'], 'verify.submit': ['Verify', 'যাচাই করুন'],
+  'verify.resend': ['Resend code', 'আবার কোড পাঠান'], 'verify.sent': ['A new code was sent to your email.', 'আপনার ইমেইলে নতুন কোড পাঠানো হয়েছে।'],
+  'verify.done': ['Email verified. Welcome to PlayBot!', 'ইমেইল যাচাই হয়েছে। PlayBot-এ স্বাগতম!'],
+  'verify.spam': ['No email? Check the spam folder, then resend. You can request a new code once a minute, up to 5 times a day.', 'ইমেইল পাননি? Spam ফোল্ডার দেখুন, তারপর আবার পাঠান। প্রতি মিনিটে একবার, দিনে সর্বোচ্চ ৫ বার নতুন কোড চাইতে পারবেন।'],
   'auth.to_signup': ['No account? Sign up', 'অ্যাকাউন্ট নেই? সাইন আপ করুন'], 'auth.to_login': ['Have an account? Log in', 'অ্যাকাউন্ট আছে? লগইন করুন'],
 
   // nav
@@ -102,6 +108,10 @@ Object.assign(PB.T, {
   'st.free': ['free', 'free'], 'st.pro': ['pro', 'pro'], 'st.revoked': ['revoked', 'বাতিল'], 'st.suspended': ['suspended', 'স্থগিত'], 'st.skipped': ['skipped', 'বাদ'],
 
   // errors
+  'err.email_not_verified': ['Verify your email first: enter the 6-digit code we sent you.', 'আগে ইমেইল যাচাই করুন: পাঠানো ৬ অঙ্কের কোডটি দিন।'],
+  'err.invalid_code': ['Wrong code. Check the email and try again.', 'ভুল কোড। ইমেইল দেখে আবার চেষ্টা করুন।'],
+  'err.code_expired': ['This code has expired. Request a new one.', 'কোডটির মেয়াদ শেষ। নতুন কোড চান।'],
+  'err.email_send_failed': ['We could not send the email right now. Try again in a minute.', 'এখন ইমেইল পাঠানো যাচ্ছে না। এক মিনিট পরে আবার চেষ্টা করুন।'],
   'err.network': ['Cannot reach the server. Check your connection.', 'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট দেখুন।'],
   'err.invalid_credentials': ['Wrong email or password.', 'ইমেইল বা পাসওয়ার্ড ভুল।'], 'err.email_taken': ['This email is already registered.', 'এই ইমেইল আগেই নিবন্ধিত।'],
   'err.too_many_attempts': ['Too many attempts. Please wait and try again later.', 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।'], 'err.rate_limited': ['Too many requests. Slow down.', 'অনেক বেশি request। একটু ধীরে করুন।'],
@@ -133,5 +143,6 @@ Object.assign(PB.T, {
   'adm.wallet_addr': ['USDT deposit address', 'USDT deposit ঠিকানা'], 'adm.wallet_add': ['Add network', 'নেটওয়ার্ক যোগ করুন'],
   'adm.pay_id': ['Binance UID / Pay ID (optional)', 'Binance UID / Pay ID (ঐচ্ছিক)'],
   'adm.pay_id_hint': ['Shown on the payment page. Leave empty to hide it.', 'পেমেন্ট পেজে দেখানো হয়। লুকাতে চাইলে খালি রাখুন।'],
+  'adm.email_verified': ['Email verified', 'ইমেইল যাচাই হয়েছে'], 'adm.email_unverified': ['Email unverified', 'ইমেইল যাচাই হয়নি'],
   'adm.signin': ['Sign in on the dashboard first', 'আগে ড্যাশবোর্ডে লগইন করুন'],
 });
