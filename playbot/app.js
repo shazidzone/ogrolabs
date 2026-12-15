@@ -26,6 +26,17 @@
       },
     },
     field(t('auth.email'), email), field(t('auth.password'), pw, mode === 'signup' ? t('auth.pw_hint') : null), msg, h('div', { class: 'row' }, btn));
+    const freeLimits = h('p', { class: 'small mute' });
+    const proLimits = h('p', { class: 'small mute', text: t('land.see_price') });
+    const proPrice = h('div', { class: 'price' });
+    api('GET', '/api/public/plans').then((r) => {
+      const lim = (p) => num(p.monthly) + ' ' + t('land.limits').split(' · ')[0] + ' · ' + num(p.maxApps) + ' ' + t('land.limits').split(' · ')[1];
+      if (r.plans && r.plans.free) freeLimits.textContent = lim(r.plans.free);
+      if (r.plans && r.plans.pro) {
+        proPrice.textContent = '$' + r.plans.pro.priceUsdt + ' ' + t('land.per_month');
+        proLimits.textContent = lim(r.plans.pro);
+      }
+    }).catch(() => {});
     mount(root, h('div', null,
       h('header', { class: 'top' }, h('div', { class: 'in' }, h('span', { class: 'logo' }, 'Play', h('b', null, 'Bot')), h('span', { class: 'sp' }), langButton())),
       h('div', { class: 'hero' }, h('div', { class: 'hero-grid' },
@@ -36,8 +47,8 @@
           h('div', { class: 'code-chip', text: 'POST /v1/verify  →  { "valid": true }' }),
           h('h2', { text: t('land.pricing') }),
           h('div', { class: 'grid c2' },
-            h('div', { class: 'card' }, h('h3', null, t('land.free_t'), ' ', badge('free')), h('div', { class: 'price' }, '$0'), h('p', { class: 'mute small', text: t('land.free_d') })),
-            h('div', { class: 'card featured' }, h('h3', null, t('land.pro_t'), ' ', badge('pro')), h('p', { class: 'mute small', text: t('land.pro_d') }), h('p', { class: 'small mute', text: t('land.see_price') }))),
+            h('div', { class: 'card' }, h('h3', null, t('land.free_t'), ' ', badge('free')), h('div', { class: 'price' }, '$0'), h('p', { class: 'mute small', text: t('land.free_d') }), freeLimits),
+            h('div', { class: 'card featured' }, h('h3', null, t('land.pro_t'), ' ', badge('pro')), proPrice, h('p', { class: 'mute small', text: t('land.pro_d') }), proLimits)),
           h('div', { class: 'promo-hint', text: t('land.promo') })),
         h('div', { class: 'auth card featured' }, h('h1', { text: t(mode === 'login' ? 'auth.login_title' : 'auth.signup_title') }), h('p', { class: 'mute', text: t('auth.tag') }), form,
           h('p', { class: 'center small' }, h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showAuth(mode === 'login' ? 'signup' : 'login'); } }, t(mode === 'login' ? 'auth.to_signup' : 'auth.to_login'))))))),

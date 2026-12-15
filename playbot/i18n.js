@@ -201,6 +201,8 @@ Object.assign(PB.T, {
   'land.promo': ['Have a promo code? Apply it on the payment page for an instant discount.', 'Promo code আছে? Payment page-এ apply করলেই সঙ্গে সঙ্গে discount পাবেন।'],
   'land.pricing': ['Simple pricing', 'সহজ pricing'],
   'land.see_price': ['Log in to see current prices and limits.', 'বর্তমান দাম ও limit দেখতে login করুন।'],
+  'land.per_month': ['/ month', '/ মাস'],
+  'land.limits': ['verifications/month · apps', 'verify/মাস · app'],
   'land.foot': ['PlayBot by Ogro Labs · Verify Google Play purchases with one API', 'Ogro Labs-এর PlayBot · এক API দিয়ে Google Play purchase verify করুন'],
 
   // promo codes (client)
