@@ -1,7 +1,7 @@
 /* PlayBot client dashboard (static site at ogrolabs.dev/playbot). Talks to the API in PLAYBOT_CONFIG.API_BASE. */
 (function () {
   'use strict';
-  const { t, h, api, toast, errText, num, dt, mount, badge, busy, copy, langButton, secretBox } = PB;
+  const { t, h, api, toast, errText, num, dt, mount, badge, busy, copy, langButton, secretBox, turnstile } = PB;
   const root = document.getElementById('app');
   let me = null;
   const TABS = [['overview', 'nav.overview'], ['setup', 'nav.setup'], ['keys', 'nav.keys'], ['hooks', 'nav.hooks'], ['purchases', 'nav.purchases'], ['billing', 'nav.billing']];
@@ -11,21 +11,27 @@
   const errBox = (e) => alertBox('err', errText(e));
 
   // ------------------------------------------------------------------ auth
+  let authMode = 'login';
   function showAuth(mode) {
     mode = mode || 'login';
+    authMode = mode;
     const email = h('input', { type: 'email', autocomplete: 'email', required: true, maxlength: 254 });
     const pw = h('input', { type: 'password', autocomplete: mode === 'login' ? 'current-password' : 'new-password', required: true, maxlength: 128 });
     const msg = h('div');
+    const tsBox = h('div', { class: 'ts-box' });
+    const ts = turnstile(tsBox);
     const btn = h('button', { class: 'btn', type: 'submit' }, t(mode === 'login' ? 'auth.login' : 'auth.signup'));
     const form = h('form', {
       onsubmit: (ev) => {
         ev.preventDefault();
         mount(msg, h('span'));
-        busy(btn, () => api('POST', mode === 'login' ? '/api/auth/login' : '/api/auth/signup', { email: email.value.trim(), password: pw.value }))
-          .then(() => boot(), (e) => mount(msg, errBox(e)));
+        busy(btn, () => api('POST', mode === 'login' ? '/api/auth/login' : '/api/auth/signup', { email: email.value.trim(), password: pw.value, turnstile_token: ts.token() }))
+          .then(() => boot(), (e) => { ts.reset(); mount(msg, errBox(e)); });
       },
     },
-    field(t('auth.email'), email), field(t('auth.password'), pw, mode === 'signup' ? t('auth.pw_hint') : null), msg, h('div', { class: 'row' }, btn));
+    field(t('auth.email'), email), field(t('auth.password'), pw, mode === 'signup' ? t('auth.pw_hint') : null),
+    mode === 'login' ? h('p', { class: 'small' }, h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showForgot(email.value.trim()); } }, t('auth.forgot'))) : null,
+    tsBox, msg, h('div', { class: 'row' }, btn));
     const freeLimits = h('p', { class: 'small mute' });
     const proLimits = h('p', { class: 'small mute', text: t('land.see_price') });
     const proPrice = h('div', { class: 'price' });
@@ -53,6 +59,56 @@
         h('div', { class: 'auth card featured' }, h('h1', { text: t(mode === 'login' ? 'auth.login_title' : 'auth.signup_title') }), h('p', { class: 'mute', text: t('auth.tag') }), form,
           h('p', { class: 'center small' }, h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showAuth(mode === 'login' ? 'signup' : 'login'); } }, t(mode === 'login' ? 'auth.to_signup' : 'auth.to_login'))))))),
       h('footer', { class: 'foot' }, h('span', { text: t('land.foot') })));
+  }
+
+  // ------------------------------------------------------------------ forgot / reset password
+  function authShell(card) {
+    mount(root, h('div', null,
+      h('header', { class: 'top' }, h('div', { class: 'in' }, h('span', { class: 'logo' }, 'Play', h('b', null, 'Bot')), h('span', { class: 'sp' }), langButton())),
+      h('div', { class: 'wrap' }, card),
+      h('footer', { class: 'foot' }, h('span', { text: t('land.foot') }))));
+  }
+  function showForgot(prefill) {
+    authMode = 'forgot';
+    const email = h('input', { type: 'email', autocomplete: 'email', required: true, maxlength: 254, value: prefill || '' });
+    const msg = h('div');
+    const tsBox = h('div', { class: 'ts-box' });
+    const ts = turnstile(tsBox);
+    const btn = h('button', { class: 'btn', type: 'submit' }, t('forgot.submit'));
+    const form = h('form', {
+      onsubmit: (ev) => {
+        ev.preventDefault();
+        mount(msg, h('span'));
+        busy(btn, () => api('POST', '/api/auth/forgot-password', { email: email.value.trim(), turnstile_token: ts.token() }))
+          .then(() => showReset(email.value.trim()), (e) => { ts.reset(); mount(msg, errBox(e)); });
+      },
+    }, field(t('auth.email'), email), tsBox, msg, h('div', { class: 'row' }, btn));
+    authShell(h('div', { class: 'auth card featured' }, h('h1', { text: t('forgot.title') }),
+      h('p', { class: 'mute', text: t('forgot.body') }), form,
+      h('p', { class: 'center small' }, h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showAuth('login'); } }, t('auth.to_login')))));
+  }
+  function showReset(emailAddr) {
+    authMode = 'reset';
+    const email = h('input', { type: 'email', autocomplete: 'email', required: true, maxlength: 254, value: emailAddr || '' });
+    const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', required: true, maxlength: 6, placeholder: '123456' });
+    const pw = h('input', { type: 'password', autocomplete: 'new-password', required: true, maxlength: 128 });
+    const msg = h('div');
+    const btn = h('button', { class: 'btn', type: 'submit' }, t('reset.submit'));
+    const form = h('form', {
+      onsubmit: (ev) => {
+        ev.preventDefault();
+        mount(msg, h('span'));
+        busy(btn, () => api('POST', '/api/auth/reset-password', { email: email.value.trim(), code: code.value.trim(), newPassword: pw.value }))
+          .then(() => { toast(t('reset.done')); showAuth('login'); }, (e) => mount(msg, errBox(e)));
+      },
+    }, field(t('auth.email'), email), h('div', { class: 'otp' }, field(t('reset.code'), code)),
+    field(t('reset.new_password'), pw, t('auth.pw_hint')), msg, h('div', { class: 'row' }, btn));
+    authShell(h('div', { class: 'auth card featured' }, h('h1', { text: t('reset.title') }),
+      h('p', { class: 'mute', text: t('reset.body') }), form,
+      h('p', { class: 'mute small', text: t('verify.spam') }),
+      h('p', { class: 'center small' },
+        h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showForgot(email.value.trim()); } }, t('reset.again')), ' · ',
+        h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); showAuth('login'); } }, t('auth.to_login')))));
   }
 
   // ------------------------------------------------------------------ email verification
@@ -445,7 +501,7 @@
     }
   }
   window.addEventListener('hashchange', route);
-  PB.onLang = () => (verifying && me ? showVerify() : me ? route() : showAuth());
+  PB.onLang = () => (verifying && me ? showVerify() : me ? route() : authMode === 'forgot' ? showForgot() : authMode === 'reset' ? showReset() : showAuth(authMode));
 
   async function boot() {
     try {

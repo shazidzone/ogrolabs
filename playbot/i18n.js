@@ -15,6 +15,18 @@ Object.assign(PB.T, {
   'verify.resend': ['Resend code', 'আবার কোড পাঠান'], 'verify.sent': ['A new code was sent to your email.', 'আপনার ইমেইলে নতুন কোড পাঠানো হয়েছে।'],
   'verify.done': ['Email verified. Welcome to PlayBot!', 'ইমেইল যাচাই হয়েছে। PlayBot-এ স্বাগতম!'],
   'verify.spam': ['No email? Check the spam folder, then resend. You can request a new code once a minute, up to 5 times a day.', 'ইমেইল পাননি? Spam ফোল্ডার দেখুন, তারপর আবার পাঠান। প্রতি মিনিটে একবার, দিনে সর্বোচ্চ ৫ বার নতুন কোড চাইতে পারবেন।'],
+  'auth.forgot': ['Forgot password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
+  'forgot.title': ['Forgot your password?', 'পাসওয়ার্ড ভুলে গেছেন?'],
+  'forgot.body': ['Enter your account email. If an account exists, we will send a 6-digit reset code.', 'আপনার অ্যাকাউন্টের ইমেইল দিন। অ্যাকাউন্ট থাকলে আমরা ৬ অঙ্কের রিসেট কোড পাঠাব।'],
+  'forgot.submit': ['Send reset code', 'রিসেট কোড পাঠান'],
+  'reset.title': ['Reset your password', 'পাসওয়ার্ড রিসেট করুন'],
+  'reset.body': ['If an account with that email exists, a 6-digit code was sent to it. Enter the code and choose a new password. The code expires in 15 minutes.', 'ওই ইমেইলে অ্যাকাউন্ট থাকলে ৬ অঙ্কের কোড পাঠানো হয়েছে। কোডটি দিয়ে নতুন পাসওয়ার্ড বাছুন। কোডটির মেয়াদ ১৫ মিনিট।'],
+  'reset.code': ['Reset code', 'রিসেট কোড'],
+  'reset.new_password': ['New password', 'নতুন পাসওয়ার্ড'],
+  'reset.submit': ['Set new password', 'নতুন পাসওয়ার্ড বসান'],
+  'reset.done': ['Password changed. Log in with your new password.', 'পাসওয়ার্ড বদলেছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।'],
+  'reset.again': ['No code? Send again', 'কোড পাননি? আবার পাঠান'],
+  'err.captcha_failed': ['Security check failed. Please complete the verification and try again.', 'নিরাপত্তা যাচাই ব্যর্থ। যাচাইটি শেষ করে আবার চেষ্টা করুন।'],
   'auth.to_signup': ['No account? Sign up', 'অ্যাকাউন্ট নেই? সাইন আপ করুন'], 'auth.to_login': ['Have an account? Log in', 'অ্যাকাউন্ট আছে? লগইন করুন'],
 
   // nav
@@ -223,6 +235,14 @@ Object.assign(PB.T, {
   'err.promo_plan_mismatch': ['This promo code does not apply to this plan.', 'এই promo code এই plan-এ প্রযোজ্য নয়।'],
   'err.promo_limit': ['You have already used this promo code the maximum number of times.', 'আপনি এই promo code সর্বোচ্চ বার ব্যবহার করে ফেলেছেন।'],
   'err.promo_per_client_limit': ['You have already used this promo code the maximum number of times.', 'আপনি এই promo code সর্বোচ্চ বার ব্যবহার করে ফেলেছেন।'],
+
+  'adm.delete_client': ['Delete permanently', 'স্থায়ীভাবে মুছুন'],
+  'adm.delete_q': ['PERMANENTLY delete {0} and ALL their data (keys, apps, purchases, payments)? This cannot be undone. Type the email to confirm:', '{0} এবং তার সব ডেটা (key, app, purchase, payment) স্থায়ীভাবে মুছবেন? এটা ফেরত আনা যাবে না। নিশ্চিত করতে ইমেইলটি লিখুন:'],
+  'adm.delete_mismatch': ['Email did not match. Nothing was deleted.', 'ইমেইল মেলেনি। কিছুই মোছা হয়নি।'],
+  'adm.delete_done': ['Deleted {0} permanently.', '{0} স্থায়ীভাবে মোছা হয়েছে।'],
+  'adm.reset_pw': ['Reset password', 'পাসওয়ার্ড রিসেট'],
+  'adm.reset_pw_q': ['Set a new password for {0} (at least 10 characters). They will be signed out everywhere. Tell them the password yourself:', '{0}-এর জন্য নতুন পাসওয়ার্ড বসান (কমপক্ষে ১০ অক্ষর)। সব জায়গা থেকে logout হয়ে যাবে। পাসওয়ার্ডটি নিজে জানিয়ে দিন:'],
+  'adm.reset_pw_done': ['Password reset for {0}.', '{0}-এর পাসওয়ার্ড রিসেট হয়েছে।'],
 
   // promo codes (admin)
   'adm.promos': ['Promo codes', 'Promo code'],

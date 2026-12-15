@@ -63,7 +63,21 @@
           c.isAdmin ? null : h('button', { class: 'btn sm ' + (c.status === 'active' ? 'danger' : 'ghost'), type: 'button',
             onclick: () => api('POST', '/api/admin/clients/' + c.id + '/' + (c.status === 'active' ? 'suspend' : 'unsuspend')).then(() => { toast(t('saved')); load(); }, (e) => toast(errText(e), true)) }, t(c.status === 'active' ? 'adm.suspend' : 'adm.unsuspend')),
           h('button', { class: 'btn ghost sm', type: 'button', onclick: () => api('POST', '/api/admin/clients/' + c.id + '/plan', { plan: 'pro', days: Number(days.value) }).then(() => { toast(t('saved')); load(); }, (e) => toast(errText(e), true)) }, t('adm.set_pro')),
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => api('POST', '/api/admin/clients/' + c.id + '/plan', { plan: 'free' }).then(() => { toast(t('saved')); load(); }, (e) => toast(errText(e), true)) }, t('adm.set_free'))))))));
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => api('POST', '/api/admin/clients/' + c.id + '/plan', { plan: 'free' }).then(() => { toast(t('saved')); load(); }, (e) => toast(errText(e), true)) }, t('adm.set_free')),
+          c.isAdmin ? null : h('button', { class: 'btn ghost sm', type: 'button', onclick: () => {
+            const pw = prompt(t('adm.reset_pw_q', c.email));
+            if (pw === null) return;
+            if (pw.length < 10) { toast(t('auth.pw_hint'), true); return; }
+            api('POST', '/api/admin/clients/' + c.id + '/reset-password', { password: pw })
+              .then(() => toast(t('adm.reset_pw_done', c.email)), (e) => toast(errText(e), true));
+          } }, t('adm.reset_pw')),
+          c.isAdmin ? null : h('button', { class: 'btn danger sm', type: 'button', onclick: () => {
+            const typed = prompt(t('adm.delete_q', c.email));
+            if (typed === null) return;
+            if (typed.trim().toLowerCase() !== c.email.toLowerCase()) { toast(t('adm.delete_mismatch'), true); return; }
+            api('DELETE', '/api/admin/clients/' + c.id)
+              .then(() => { toast(t('adm.delete_done', c.email)); load(); }, (e) => toast(errText(e), true));
+          } }, t('adm.delete_client'))))))));
     }
     let tmr = 0;
     q.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => load().catch((e) => toast(errText(e), true)), 300); });

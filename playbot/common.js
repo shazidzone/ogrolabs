@@ -117,7 +117,35 @@
       h('div', { class: 'row', 'data-x': '1' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: function () { copy(value); } }, t('copy'))));
   }
 
-  var PB = { safeAppend: safeAppend, API: API, t: t, T: T, h: h, mount: mount, toast: toast, api: api, errText: errText, setCsrf: setCsrf, num: num, dt: dt, copy: copy, langButton: langButton, badge: badge, busy: busy, secretBox: secretBox, setLang: setLang, getLang: function () { return lang; }, onLang: null };
+  // Cloudflare Turnstile widget (login/signup/forgot). No site key in config.js
+  // = no widget and token() is '' (Worker skips verification without its secret).
+  var tsScriptLoading = false;
+  function turnstile(box) {
+    var siteKey = String(CFG.TURNSTILE_SITE_KEY || '');
+    var widgetId = null;
+    if (!siteKey) return { token: function () { return ''; }, reset: function () {} };
+    function render() {
+      if (widgetId !== null || !window.turnstile) return;
+      try { widgetId = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark', language: lang === 'bn' ? 'bn' : 'en' }); } catch (e) { /* widget failed; server will reject with captcha_failed */ }
+    }
+    if (window.turnstile) render();
+    else if (!tsScriptLoading) {
+      tsScriptLoading = true;
+      window.__pbTurnstileReady = function () { document.querySelectorAll('.cf-turnstile-box').forEach(function (el) { if (el.__pbRender) el.__pbRender(); }); };
+      var sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__pbTurnstileReady';
+      sc.async = true; sc.defer = true;
+      if (document.head) document.head.appendChild(sc);
+    }
+    box.className = (box.className ? box.className + ' ' : '') + 'cf-turnstile-box';
+    box.__pbRender = render;
+    return {
+      token: function () { try { return widgetId !== null && window.turnstile ? window.turnstile.getResponse(widgetId) || '' : ''; } catch (e) { return ''; } },
+      reset: function () { try { if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId); } catch (e) { /* ignore */ } },
+    };
+  }
+
+  var PB = { safeAppend: safeAppend, API: API, t: t, T: T, h: h, mount: mount, toast: toast, api: api, errText: errText, setCsrf: setCsrf, num: num, dt: dt, copy: copy, langButton: langButton, badge: badge, busy: busy, secretBox: secretBox, turnstile: turnstile, setLang: setLang, getLang: function () { return lang; }, onLang: null };
   window.PB = PB;
   document.documentElement.lang = lang;
 })();
